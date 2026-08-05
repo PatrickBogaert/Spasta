@@ -8,7 +8,7 @@
 
 ## Getting started
 
-Download first the zip archive and unzip it at the place you wish in your file system. Make sure that the unzipped directory is named `Spasta`, as this is required for a proper installation. Change its name if it is not the case and start Julia.
+Download first the [zip archive](https://github.com/PatrickBogaert/Spasta/archive/refs/heads/master.zip) and unzip it at the place you wish in your file system. Make sure that the unzipped directory is named `Spasta`, as this is required for a proper installation. Change its name if it is not the case and start Julia.
 
 To use **Spasta.jl**, you just have to include in Julia the corresponding file for the module, with 
 ```julia
