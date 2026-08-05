@@ -1,0 +1,33 @@
+### A Pluto.jl notebook ###
+# v1.0.1
+
+using Markdown
+using InteractiveUtils
+
+# ╔═╡ 1ada27d8-0a73-43f4-bb39-b348ef1964b7
+md"""Ceci est du texte"""
+
+# ╔═╡ 636c68ea-f4ca-4c8b-9ed0-92f1ebb57b73
+pwd()
+
+# ╔═╡ 00000000-0000-0000-0000-000000000001
+PLUTO_PROJECT_TOML_CONTENTS = """
+[deps]
+"""
+
+# ╔═╡ 00000000-0000-0000-0000-000000000002
+PLUTO_MANIFEST_TOML_CONTENTS = """
+# This file is machine-generated - editing it directly is not advised
+
+julia_version = "1.12.6"
+manifest_format = "2.0"
+project_hash = "71853c6197a6a7f222db0f1978c7cb232b87c5ee"
+
+[deps]
+"""
+
+# ╔═╡ Cell order:
+# ╟─1ada27d8-0a73-43f4-bb39-b348ef1964b7
+# ╠═636c68ea-f4ca-4c8b-9ed0-92f1ebb57b73
+# ╟─00000000-0000-0000-0000-000000000001
+# ╟─00000000-0000-0000-0000-000000000002
