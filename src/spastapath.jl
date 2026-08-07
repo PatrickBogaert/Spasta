@@ -1,9 +1,9 @@
-# Utilities : spastapath - get the full path of the Spasta directory
+# Utilities : spastapath - get the full path of the Spasta package
 
 """ 
     path=spastapath()
 
-Build the path to the Spasta directory. This function locates the directory 
+Build the path to the directory for the Spasta package. This function locates the directory 
 and builds a valid path with the right delimiter for the operating system 
 in use (e.g., Windows, MacOS, Linux...)
 

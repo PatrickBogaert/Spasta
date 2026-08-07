@@ -8,21 +8,17 @@
 
 ## Getting started
 
-Download first the [zip archive](https://github.com/PatrickBogaert/Spasta/archive/refs/heads/master.zip) and unzip it at the place you wish in your file system. Make sure that the unzipped directory is named `Spasta`, as this is required for a proper installation. Change its name if it is not the case and start Julia.
+Download first the [zip archive](https://github.com/PatrickBogaert/Spasta/archive/refs/heads/master.zip) and unzip it at the place you wish in your file system. Make sure that the unzipped directory is named `Spasta`, as this is required for a proper installation (change its name if it is not the case).
 
-To use **Spasta.jl**, you just have to include in Julia the corresponding file for the module, with 
+Start Julia now. To use **Spasta.jl**, you just have to add it as a package. Type first `]` to enter the package mode and add it with 
 ```julia
-julia> include("dirpath/Spasta/src/Spasta.jl")
+pkg> add dirpath/Spasta
 ```
-where `dirpath` is the path where the `Spasta` directory is located in your file system. When this is done, load the module with
+where `dirpath` is the place where the `Spasta` directory is located in your file system. When this is done, leave the package mode (type backspace) and load the package in Julia with
 ```julia
-julia> using Main.Spasta
+julia> using Spasta
 ```
-If case you need to automatically get the `path` string to the `Spasta` directory, type
-```julia
-julia> path=spastapath()
-```
-You can get an overview of the themes and functionalities that **Spasta.jl** is covering by typing
+You can now get an overview of the themes and functionalities that **Spasta.jl** is covering by typing
 ```julia
 julia> content();
 ```
