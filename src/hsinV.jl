@@ -1,4 +1,4 @@
-# Models : hsinC - hole sinus variogram model
+# Models : hsinV - hole sinus variogram model
 
 """ 
     va=hsinV(d,v,r)

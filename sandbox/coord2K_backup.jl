@@ -26,7 +26,7 @@ coordinates contained in the arrays c1 and c2 using a specified
 The idx1 and idx2 vectors can contain any mixture of positive integer values ranging 
 from 1 to nv, where nv is the number of variables involved in the multivariate case.
 
-See the `coregfit` function for more details about the way A is encoding the dependence
+See the `coregfit()` function for more details about the way A is encoding the dependence
 between the nv variables in the multivariate case. The first parameter (i.e., the variance)
 of (the possibly nested) (co)variogram model as specified in modpar is thus 
 neglected, as the variance/covariance values are now encoded in A.

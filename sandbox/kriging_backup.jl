@@ -52,7 +52,7 @@ each coordinate in ck, while the idx vector specifies which variable is known at
 coordinate in c. Ihese indexes can contain any mixture of integer values ranging 
 from 1 to nv, where nv is the number of variables involved in the multivariate case.
 
-See the `coregfit` function for more details about the way A is encoding the dependence
+See the `coregfit()` function for more details about the way A is encoding the dependence
 between the nv variables in the multivariate case. The first parameter (i.e., the variance)
 of (the possibly nested) (co)variogram model as specified in modpar is thus neglected, 
 as the variance/covariance values are now encoded in A.

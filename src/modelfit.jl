@@ -5,7 +5,7 @@
 
 Estimate the parameters of a (possibly nested) (cross-)(co)variogram model
 using an iterative weighted least squares procedure based on the method-of-moments 
-estimate obtained from the `(cross)(co)variogram` functions.
+estimate obtained from the `(cross)(co)variogram()` functions.
 
 ### Arguments and returns
 
@@ -17,10 +17,10 @@ estimate obtained from the `(cross)(co)variogram` functions.
 * modpar0 : vector (k) -- vectors of estimated parameters values 
 * hnew : object -- new handle to the plot for subsequent use (only if h is not missing)
 
-See the `(cross)(co)variogram(1D)` functions for details about the 
+See the `(cross)(co)variogram(1D)()` functions for details about the 
 estimation of the (cross-)(co)variogram and the corresponding parameters d,vaco,o. 
 
-See the `model` function for details about the (cross-)(co)variogram model names 
+See the `model()` function for details about the (cross-)(co)variogram model names 
 and parameters encoding in modname and modpar. 
 
 ### Optional arguments
@@ -29,9 +29,9 @@ and parameters encoding in modname and modpar.
 * r : scalar -- initial scaling factor for the search pattern (default value is 0.2)
 * tol : scalar -- maximum admissible estimation error for the parameters (default value is 1e-6)
 * nit : scalar -- maximum number of iterations before stopping the search algorithm (default value is 200)
-* verb : boolean -- verbose mode ; if true, print the results at each iteration (default value is false)
+* verb : boolean -- verbose mode; if true, print the results at each iteration (default value is false)
 * disp : boolean -- true for drawing the estimated model (default value is false)
-* h : object -- handle to the plot coming from the `(cross)(co)variogram` function (default value is missing)
+* h : object -- handle to the plot coming from the `(cross)(co)variogram()` function (default value is missing)
 
 The weights w must all be positive and finite. Classical choices are :
     
@@ -39,7 +39,7 @@ The weights w must all be positive and finite. Classical choices are :
 * w=o : weights are proportional to the number of pairs
 * w=o./d : weights are linearly decreasing with the distance as well (default choice when w=missing)
 
-See also the `funcmultmin` function for details about the default direct search algorithm 
+See also the `funcmultmin()` function for details about the default direct search algorithm 
 and the corresponding optional parameters (r,tol).
 
 ### Examples

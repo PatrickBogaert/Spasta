@@ -5,9 +5,9 @@
 
 Estimate jointly the (cross-)(co)variograms using a set of samples from
 spatial random variables. For doing separate estimations for each 
-(pair of) variable(s), see the various `(cross)(co)variogram` functions.
+(pair of) variable(s), see the various `(cross)(co)variogram()` functions.
 
-If needed, see the `noidx2idx` function for converting pairs of (ci,zi) 
+If needed, see the `noidx2idx()` function for converting pairs of (ci,zi) 
 coordinates and values for distinct variables to single array of coordinates, 
 vector of values and index.
 
@@ -47,11 +47,11 @@ distance on the figure for the (cross-)covariograms.
 
 ### Examples
 
-* See the various `(cross)(co)variogram` functions for a detailed description of 
+* See the various `(cross)(co)variogram()` functions for a detailed description of 
   the various arguments and for the various results found in D[i,j],VaCo[i,j] and
   O[i,j]. Note that d=[D[i,j]...], va/co=[VaCo[i,j]...] and o=[O[i,j]...] are
   the return that would have been obtained by calling separately the corresponding 
-  `(cross)variogram`/`(cross)covariogram` functions.
+  `(cross)variogram()`/`(cross)covariogram()` functions.
 
 ### Dates & authors
 
@@ -144,7 +144,7 @@ end
 """
     _coregplot(...)
 
-Undocumented function used by the `coreg` function only.
+Undocumented function used by the `coreg()` function only.
 
 """
 function _coregplot(c,z,idx,cl,D,VaCo,output)

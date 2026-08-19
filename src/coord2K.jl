@@ -15,7 +15,7 @@ coordinates contained in the arrays c1 and c2 using a specified
 * modpar : vector (k) -- parameters of the corresponding model(s)
 * K  : array (n1,n2) -- (co)variogram values
 
-See the `model` function for details about the (co)variogram model names 
+See the `model()` function for details about the (co)variogram model names 
 and parameters encoding in modname and modpar.
 
 ### Optional arguments
@@ -29,7 +29,7 @@ and parameters encoding in modname and modpar.
 The idx1 and idx2 vectors can contain any mixture of positive integer values ranging 
 from 1 to nv, where nv is the number of variables involved in the multivariate case.
 
-See the `coregfit` function for more details about the way A is encoding the dependence
+See the `coregfit()` function for more details about the way A is encoding the dependence
 between the nv variables in the multivariate case. The first parameter (i.e., the variance)
 of (the possibly nested) (co)variogram model as specified in modpar is thus 
 neglected, as the variance/covariance values are now encoded in A.

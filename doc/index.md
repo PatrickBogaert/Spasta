@@ -104,7 +104,7 @@ Doing stochastic predictions and simulations involves converting space(-time) co
 
 * `modname`: a vector of strings, where each string contains the name of a basic (co)variogram model as encoded in a dedicated function (see section before);
 * `modpar`: a vector of vectors, where each each inner vector contains the values of the parameters for the corresponding (co) variogram model as listed in `modname`;
-* `A`: in the multivariate case, a vector of positive definite arrays that encode the (co)variances matrices of the Linear Model of Coregionalization (LMC; see `coregfit` for more details).
+* `A`: in the multivariate case, a vector of positive definite arrays that encode the (co)variances matrices of the Linear Model of Coregionalization (LMC; see the `coregfit()` function for more details).
 
 The content of the `modname`, `modpar` and `A` arguments covers a wide range of distinct cases, this including arbitrary combinations of the following ones:
 
@@ -166,7 +166,7 @@ is a purely spatial exponential covariogram, while
 
 is a purely temporal Gaussian covariogram. Both cases lead here to non valid (i.e. not positive definite) covariogram models, but doing so is relevant when purely spatial and temporal models are combined with other models (see next section).
 
-For a non-separable space-time model, the previous discussion is not relevant, of course, and one should thus directly refers to a dedicated function. For the sake of illustration, let us consider the `gaussCST` function with parameters `v=1, rs=2, rt=3`. This gives
+For a non-separable space-time model, the previous discussion is not relevant, of course, and one should thus directly refers to a dedicated function. For the sake of illustration, let us consider the `gaussCST()` function with parameters `v=1, rs=2, rt=3`. This gives
 
 * `modname="gaussCST"`
 * `modpar=[1,2,3]`

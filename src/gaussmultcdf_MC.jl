@@ -11,7 +11,7 @@ standard deviation on the computed cdf value F is given by sqrt(F*(1-F)/n)).
 
 * ub : vector (ndim) -- upper bounds for computing the cdf
 * F : scalar -- multivariate integral of the pdf from -Inf to ub values
-* verb : boolean -- verbose mode ; if true, print value and  (default value is false)
+* verb : boolean -- verbose mode; if true, print value and  (default value is false)
 
 ### Optional arguments
 

@@ -10,21 +10,23 @@
 [example 3](./example3.md)&nbsp;| 
 [example 4](./example4.md)&nbsp;| 
 [example 5](./example5.md)&nbsp;| 
+[example 6](./example6.md)&nbsp;| 
+[example 7](./example7.md)&nbsp;| 
 
 ## Spatial prediction: optimal stochastic methods (example 4)
 
-In this fourth example, the user is invited to get familar with an optimal prediction method named (co)kriging, also known as the Best Linear Unbiased Predictor (BLUP). The aim is to predict at best the value of a variable at unsampled locations based on neighbouring known values. The simplest case is the situation where a single variable is at hand (univariate case). This is easily generalized to the case of several variables (multivariate case). Although there is no standardized way of conducting such predictions, typical steps prior to using (co)kriging involve:
+In this example, the user is invited to get familar with an optimal prediction method named (co)kriging, also known as the Best Linear Unbiased Predictor (BLUP). The aim is to predict at best the value of a variable at unsampled locations based on neighbouring known values. The simplest case is the situation where a single variable is at hand (univariate case). This is easily generalized to the case of several variables (multivariate case). Although there is no standardized way of conducting such predictions, typical steps prior to using (co)kriging involve:
 
 * estimating the spatial dependence using (cross-)(co)variograms
 * modeling (jointly) this spatial dependence
 * defining a prediction grid
 
-These steps have been illustrated in [example n°2](./example2.md) and [example n°3](./example3.md). The corresponding lines of code will be included here for the sake of completeness, but they will not be discussed anymore. 
+These steps have been illustrated in [example 2](./example2.md) and [example 3](./example3.md). The corresponding lines of code will be included here for the sake of completeness, but they will not be discussed anymore. 
 
 ### The univariate case
 
 [&uarr;](#top)
-As for the case of stationary data in [example n°3](./example3.md), let us first focus on chromium concentrations from the [Swiss Jura](../datasets/index.md#swiss-jura) dataset:
+As for the case of stationary data in [example 3](./example3.md), let us first focus on chromium concentrations from the [Swiss Jura](../datasets/index.md#swiss-jura) dataset:
 
 ```julia
 julia> filepath=datasetpath("SwissJura.csv");
@@ -62,7 +64,8 @@ What is sought for are the predictions `zk` at locations `ck` based on known val
 julia> dmax=Inf;     # select all locations whatever their distance
        nmax=15;      # but keep only the 15 closest ones
        poly=0;       # use ordinary kriging (i.e., the mean is a constant)
-       (zk,vk)=kriging(ck,c,z,modname,modpar,dmax,nmax;poly);    
+       verb=true     # print the count of predicted values
+       (zk,vk)=kriging(ck,c,z,modname,modpar,dmax,nmax;poly,verb);    
 ```
 where `vk` is the prediction variance. Maps for `zk` and `vk` values can now be drawn:
 ```julia
@@ -93,7 +96,7 @@ julia> Zk=reshape(zk,ny,nx);
 ### The multivariate case
 
 [&uarr;](#top)
-As for the case of multivariate data in [example n°3](./example3.md), let us now focus on cobalt and chromium concentrations from the [Swiss Jura](../datasets/index.md#swiss-jura) dataset:
+As for the case of multivariate data in [example 3](./example3.md), let us now focus on cobalt and chromium concentrations from the [Swiss Jura](../datasets/index.md#swiss-jura) dataset:
 
 ```julia
 julia> filepath=datasetpath("SwissJura.csv");
@@ -119,7 +122,7 @@ julia> nk=size(ck,1);          # get the number of grid nodes
        idxk=Int.(2*ones(nk));  # chromium values are predicted for all nodes
        dmax=Inf;               # select all locations whatever their distance
        nmax=30;                # but keep only the 30 closest ones
-       (zk2,vk2)=kriging(ck,cz,z,modname,modpar,dmax,nmax;idxk,idx,A);
+       (zk2,vk2)=kriging(ck,cz,z,modname,modpar,dmax,nmax;idxk,idx,A,verb);
 ```
 Drawing the map by neutralizing predicted values with high prediction variances is done with
 ```julia
@@ -136,6 +139,7 @@ Clearly, maps of predicted values and prediction variances for kriging and cokri
 
 ### Going further
 
+[&uarr;](#top)
 The `kriging()` function is covering other cases that are going far beyond the simple distinction between the univariate and multivariate cases that were illustrated here. See the corresponding help for more information. Other functions for optimal prediction are also available for dedicated tasks. Type
 ```julia
 julia> content();

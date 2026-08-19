@@ -24,7 +24,7 @@ the result.
 * tol : scalar -- maximum relative difference of function value for successive iterations (default value is 1e-4)
 * r : scalar -- length for the initial simplex, defined as a fraction of xi (default value is 0.2)
 * nit : scalar -- maximum number of iterations before stopping the search algorithm (default value is 200)
-* verb : boolean -- verbose mode ; if true, print the results at each iteration (default value is false)
+* verb : boolean -- verbose mode; if true, print the results at each iteration (default value is false)
 
 The nit value is multiplied by ndim, as the number of iterations needed to reach the minimum 
 of a ndim-variate function is expected to increase with ndim. Note too that value of r can 

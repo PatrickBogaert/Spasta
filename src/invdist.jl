@@ -1,7 +1,7 @@
 # Prediction : invdist - predict using inverse distance weighting
 
 """ 
-    zk=invdist(ck,c,z,dmax,nmax,pow;st=false,sc=missing)
+    zk=invdist(ck,c,z,dmax,nmax,pow;st=false,sc=missing,verb=false)
 
 Inverse distance weighting prediction at a set of locations using 
 surrounding values in a neighbourhood. Weights are proportional to 
@@ -31,6 +31,7 @@ arithmetic average methods, respectively. Do refer to the
 * sc : scalar -- scaling factor used when st=true, so that space-time distance is 
        now d=ds+sc*dt, with ds the spatial Euclidean distance, dt the time increment, 
        and d<=dmax to be fulfilled (default value is missing)
+* verb : boolean -- verbose mode; if true, print the count of predicted values (default value is false)
 
 ### Examples
 
@@ -65,11 +66,11 @@ julia> zk=invdist(ck,c,z,dmax,nmax,0)
 
 ### Dates & authors
 
-* Modified July 14, 2026 -- Created February 10, 2026
+* Modified August 10, 2026 -- Created February 10, 2026
 * Patrick Bogaert
 
 """ 
-    function invdist(ck,c,z,dmax,nmax,pow;st=false,sc=missing)
+    function invdist(ck,c,z,dmax,nmax,pow;st=false,sc=missing,verb=false)
 
     ### Check for issues with parameters
 
@@ -86,6 +87,11 @@ julia> zk=invdist(ck,c,z,dmax,nmax,0)
     ### Loop over prediction locations
 
     for i in 1:nk
+
+        if verb==true 
+            printcount(i,nk;msg="invdist")
+        end
+
         c0=ck[i,:]          # extract coordinates of ith location
         c0=reshape(c0,1,:)  # make sure this is 1 by ndim array (ndim not specified)
         (idx,d)=neighbours(c0,c,dmax,nmax;st,sc)

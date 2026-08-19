@@ -1,4 +1,4 @@
-# Utilities : duplicate - find the indexes of repeated/identical coordinates
+# Data : duplicate - find the indexes of repeated/identical coordinates
 
 """ 
     (idx1,idx2)=duplicate(c)

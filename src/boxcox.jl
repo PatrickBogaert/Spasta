@@ -25,14 +25,14 @@ julia> z=exp.(randn(1000)); zbox=boxcox(z,0);
 ```
 
 * The transform is monotonic and can be inverted. The following call of the 
-  inverse transform (see the `boxcoxinv` function) yields values that are 
+  inverse transform (see the `boxcoxinv()` function) yields values that are 
   identical to the original ones (up to the rounding errors) :
 ```julia-repl
 julia> zz=boxcoxinv(zbox,0); display([z zz])
 ```
 
 * Estimate the value of the power so that the skewness of the sample is as  
-  close as possible to 0 (see the `bowleygalton` and `funcsolve` functions) : 
+  close as possible to 0 (see the `bowleygalton` and `funcsolve()` functions) : 
 ```julia-repl
 julia> f=(pow,z) -> bowleygalton(boxcox(z,pow)); a=-2; b=2; powest=funcsolve(f,a,b,z)
 ```

@@ -11,7 +11,7 @@ This simulation method is especially recommended for simulating random vectors
 over a large set of coordinates, as it does not involve a large amount of memory 
 requirement thanks to the sequential approach. For obvious efficiency reasons, 
 the same shuffling is used for all simulations if several of them are required. 
-See also the `simuchol` function for an alternative simulation algorithm.
+See also the `simuchol()` function for an alternative simulation algorithm.
 
 ### Arguments and returns
 
@@ -22,7 +22,7 @@ See also the `simuchol` function for an alternative simulation algorithm.
 * nmax : scalar -- maximum number of closest locations to consider at each simulation step
 * z : vector (n) -- simulated values at coordinates c
 
-See the `model` function for details about the covariogram model names 
+See the `model()` function for details about the covariogram model names 
 and parameters encoding in modname and modpar. This function requires that 
 modname only contains covariogram models.
 
@@ -52,14 +52,14 @@ corresponds to one simulated random vector.
 The idx vector can contain any mixture of positive integer values ranging from 1 to nv, 
 where nv is the number of variables involved in the multivariate case.
 
-See the `coregfit` function for more details about the way A is encoding the dependence
+See the `coregfit()` function for more details about the way A is encoding the dependence
 between the nv variables in the multivariate case. The first parameter (i.e., the variance)
 of (the possibly nested) (co)variogram model as specified in modpar is thus 
 neglected, as the variance/covariance values are now encoded in A.
 
 ### Examples
 
-* See the `simuchol` function for some examples ; this function only uses dmax and nmax
+* See the `simuchol()` function for some examples ; this function only uses dmax and nmax
   as additional arguments.
 
 ### Dates & authors

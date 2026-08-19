@@ -4,7 +4,7 @@
     z=boxcoxinv(zbox,pow)
 
 Apply the inverse Box-Cox monotonic power transform to a vector 
-of values. See the `boxcox` function for information about the 
+of values. See the `boxcox()` function for information about the 
 initial transform.
 
 ### Arguments and returns

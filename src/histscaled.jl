@@ -28,7 +28,7 @@ respectively, where range=max(z...)-min(z...).
 * kwargsplot : named tuple -- list of optional attributes for the plots (see below) (default value is [])
 
 Typical weights are those coming from a spatial/space-time declustering
-procedure. See, e.g., the `decluster` function. If no weights are specified, 
+procedure. See, e.g., the `decluster()` function. If no weights are specified, 
 they are chosen as equal for all values.
 
 This function uses the default GR backend for the Plots package. The chosen 
@@ -42,7 +42,7 @@ Type `plotattr(:Series)`, `plotattr(:Plot)` and `? bar` for a list of attributes
 julia> z=randn(1000); (cl,fr,h)=histscaled(z;disp=true);
 ```
 
-* Use the `bar` function for drawing the histogram :
+* Use the `bar()` function for drawing the histogram :
 ```julia-repl 
 julia> bar((cl[1:end-1]+cl[2:end])/2,fr)
 ```

@@ -1,4 +1,4 @@
-# Utilities : datacheck - check typical properties and values in a data set
+# Data: datacheck - check typical properties and values in a data set
 
 """
     out=datacheck(c,z;idx=missing,verb=true,lookfor="all")
@@ -7,13 +7,13 @@ Check the occurrence of various typical values in a (set of) sample(s), along
 with the occurrence of duplicate/collocated coordinates.
 
 All coordinates and values need to be provided as a single array and vector
-whatever the number of variables. See the `noidx2idx` function for merging 
+whatever the number of variables. See the `noidx2idx()` function for merging 
 coordinates and values of several variables as a single set of coordinates, 
 values and index.
 
 Note that elements in z with a type equal to Nothing cannot be processed 
 further by this function (an early stopping is provoked after indexing these
-elements). See the `datapurge` function for solving this issue.
+elements). See the `datapurge()` function for solving this issue.
 
 ### Arguments and returns
 
@@ -38,7 +38,7 @@ pair of the relevant lines in the c coordinates.
 ### Optional arguments
 
 * idx : vector (n) -- positive integer values for indexing variables in z (default value is missing)
-* verb : boolean -- verbose mode ; if true, print the results (default value is true)
+* verb : boolean -- verbose mode; if true, print the results (default value is true)
 * lookfor : string -- specifies which property is looked for in c,z,idx.
   Possible strings are :
     * "all" : all the properties below, when feasible (default value)

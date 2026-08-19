@@ -21,7 +21,7 @@ function for an alternative simulation algorithm.
 * modpar : vector (k) -- parameters of the corresponding model(s)
 * z : vector (n) -- simulated values at coordinates c
 
-See the `model` function for details about the covariogram model names 
+See the `model()` function for details about the covariogram model names 
 and parameters encoding in modname and modpar. This function requires that 
 modname only contains covariogram models.
 
@@ -50,14 +50,14 @@ the idxi vector specifies which variable is known at each coordinate in ci. Ihes
 indexes can contain any mixture of integer values ranging from 1 to nv, where nv is 
 the number of variables involved in the multivariate case.
 
-See the `coregfit` function for more details about the way A is encoding the dependence
+See the `coregfit()` function for more details about the way A is encoding the dependence
 between the nv variables in the multivariate case. The first parameter (i.e., the variance)
 of (the possibly nested) (co)variogram model as specified in modpar is thus 
 neglected, as the variance/covariance values are now encoded in A.
 
 ### Examples
 
-* See the `simuchol` function for some examples ; this function only uses ci, zi
+* See the `simuchol()` function for some examples ; this function only uses ci, zi
   and idxi as additional arguments.
 
 ### Dates & authors

@@ -39,7 +39,7 @@ function gaussmultpdf(z;m=missing,V=missing)
     ### Check for inputs
 
     if isa(z,Number) || isa(z,Vector)
-        @error("gaussmultpdf : z must be an array ; use the `gausspdf` function for a single variable.")
+        @error("gaussmultpdf : z must be an array ; use the `gausspdf()` function for a single variable.")
         return
     end
 

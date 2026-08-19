@@ -19,7 +19,7 @@ interval using a simple bisection method.
 * kwargsf : named tuple -- keywords arguments as additional parameters for f (see below) (default value is [])
 * tol : scalar -- maximum absolute estimation error for the location (default value is 1e-6)
 * nit : scalar -- maximum number of iterations before stopping the search algorithm (default value is 100)
-* verb : boolean -- verbose mode ; if true, print the results at each iteration (default value is false)
+* verb : boolean -- verbose mode; if true, print the results at each iteration (default value is false)
 
 ### Examples
 

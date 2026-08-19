@@ -1,7 +1,7 @@
 # Prediction : kriging - predict using a best linear unbiased predictor
 
 """ 
-    (zk,vk)=kriging(ck,c,z,modname,modpar,dmax,nmax;poly=0,idxk=missing,idx=missing,A=missing,filtmean=true,filtmod=missing,st=false,sc=missing)
+    (zk,vk)=kriging(ck,c,z,modname,modpar,dmax,nmax;poly=0,idxk=missing,idx=missing,A=missing,filtmean=true,filtmod=missing,st=false,sc=missing,verb=false)
 
 Kriging linear prediction at a set of locations using surrounding values 
 in a neighbourhood. Weights are obtained by solving a linearly constrained 
@@ -22,7 +22,7 @@ system of linear equations.
 For prediction locations with an empty neighbourhood, predicted 
 values and variances are set to missing. 
 
-See the `model` function for details about the (co)variogram model names 
+See the `model()` function for details about the (co)variogram model names 
 and parameters encoding in modname and modpar.
 
 Note that this function covers a variety of distinct cases, these
@@ -43,6 +43,7 @@ and filtered kriging, as specified by the optional arguments if required.
 * sc : scalar -- scaling factor used when st=true, so that space-time distance is 
        now d=ds+sc*dt, with ds the spatial Euclidean distance, dt the time increment, 
        and d<=dmax to be fulfilled (default value is missing)
+* verb : boolean -- verbose mode; if true, print the count of predicted values (default value is false)
 
 Do note that sc is only used here for the selection of the space-time neighbourhood 
 in combination with dmax and nmax, while spatial distances and time increments are
@@ -64,7 +65,7 @@ each coordinate in ck, while the idx vector specifies which variable is known at
 coordinate in c. Ihese indexes can contain any mixture of integer values ranging 
 from 1 to nv, where nv is the number of variables involved in the multivariate case.
 
-See the `coregfit` function for more details about the way A is encoding the dependence
+See the `coregfit()` function for more details about the way A is encoding the dependence
 between the nv variables in the multivariate case. The first parameter (i.e., the variance)
 of (the possibly nested) (co)variogram model as specified in modpar is thus neglected, 
 as the variance/covariance values are now encoded in A.
@@ -120,11 +121,11 @@ julia>  (zk_krig,_)=kriging(ck,c[u.==1],z[u.==1],modname,modpar,dmax,nmax);
 
 ### Dates & authors
 
-* Modified July 14, 2026 -- Created June 08, 2026
+* Modified August 10, 2026 -- Created June 08, 2026
 * Patrick Bogaert
 
 """ 
-function kriging(ck,c,z,modname,modpar,dmax,nmax;poly=0,idxk=missing,idx=missing,A=missing,filtmean=true,filtmod=missing,st=false,sc=missing)
+function kriging(ck,c,z,modname,modpar,dmax,nmax;poly=0,idxk=missing,idx=missing,A=missing,filtmean=true,filtmod=missing,st=false,sc=missing,verb=false)
 
     ### Do unit tests and get dimensions
 
@@ -199,6 +200,10 @@ function kriging(ck,c,z,modname,modpar,dmax,nmax;poly=0,idxk=missing,idx=missing
     ### Loop over prediction locations
 
     for i in 1:nk
+
+        if verb==true 
+            printcount(i,nk;msg="kriging")
+        end
 
         c0=ck[i,:]          # extract coordinates of ith prediction location
         c0=reshape(c0,1,:)  # make sure this is 1 by ndim array (ndim not specified)

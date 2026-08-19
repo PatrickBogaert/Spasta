@@ -1,7 +1,7 @@
 # Prediction : kernelsmoothing - predict using a Gaussian kernel smoother
 
 """ 
-    zk=kernelsmoothing(ck,c,z,dmax,nmax,s;st=false,sc=missing)
+    zk=kernelsmoothing(ck,c,z,dmax,nmax,s;st=false,sc=missing,verb=false)
 
 Kernel smoothing prediction at a set of locations using known 
 values of the variable in a spatial neighbourhood. Weights 
@@ -34,6 +34,7 @@ predicted values are set to missing.
 * sc : scalar -- scaling factor used when st=true, so that space-time distance is 
        now d=ds+sc*dt, with ds the spatial Euclidean distance, dt the time increment, 
        and d<=dmax to be fulfilled (default value is missing)
+* verb : boolean -- verbose mode; if true, print the count of predicted values (default value is false)
 
 ### Examples
 
@@ -57,25 +58,25 @@ julia> zk=kernelsmoothing(ck,c,z,Inf,nmax,s)
 
 * Note that the simple moving average prediction and the nearest neighbour prediction
   are limit cases when s tends to Inf and to 0, respectively (s=Inf and s=0 cannot
-  be used here and an error is issued). See the `invdist` function for these cases.
+  be used here and an error is issued). See the `invdist()` function for these cases.
 
 ### Dates & authors
 
-* Modified July 14, 2026 -- Created February 11, 2026
+* Modified August 10, 2026 -- Created February 11, 2026
 * Patrick Bogaert
 
 """ 
-function kernelsmoothing(ck,c,z,dmax,nmax,s;st=false,sc=missing)
+function kernelsmoothing(ck,c,z,dmax,nmax,s;st=false,sc=missing,verb=false)
 
     ### Check for values of s
 
     if isinf(s)
-        @error("kernelsmoothing : s=Inf is the nearest-neighbour method ; see the `invdist` function.")
+        @error("kernelsmoothing : s=Inf is the nearest-neighbour method ; see the `invdist()` function.")
         return
     end
 
     if iszero(s)
-        @error("kernelsmoothing : s=0 is the moving arithmetic average method ; see the `invdist` function.")
+        @error("kernelsmoothing : s=0 is the moving arithmetic average method ; see the `invdist()` function.")
         return
     end
 
@@ -88,6 +89,11 @@ function kernelsmoothing(ck,c,z,dmax,nmax,s;st=false,sc=missing)
     ### Loop over prediction locations
 
     for i in 1:nk
+
+        if verb==true 
+            printcount(i,nk;msg="kernelsmoothing")
+        end
+
         c0=ck[i,:]                      # extract coordinates of ith location
         c0=reshape(c0,1,:)              # make sure this is 1 by ndim array (ndim not specified)
         (idx,d)=neighbours(c0,c,dmax,nmax;st,sc)  # select neighbourhood

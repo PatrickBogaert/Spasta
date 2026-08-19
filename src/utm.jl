@@ -32,7 +32,7 @@ more elaborate formulas (ellipsoid, grid-to-ground scale factor, etc.).
 As far as distances and relative (not absolute) coordinates are involved, 
 the quality of the sphere approximation is deemed sufficient. Using the `coord2dist` 
 function with these UTM projected latitudes and longitudes and comparing with 
-results from the `latlon2dist` function, the relative error for the distance 
+results from the `latlon2dist()` function, the relative error for the distance 
 is below 1e-4 for a latitude difference of 1° at the equator.
 
 ### Examples

@@ -10,10 +10,12 @@
 [example 3](./example3.md)&nbsp;| 
 [example 4](./example4.md)&nbsp;| 
 [example 5](./example5.md)&nbsp;| 
+[example 6](./example6.md)&nbsp;| 
+[example 7](./example7.md)&nbsp;| 
 
 ## Spatial dependence estimation and modeling (example 3)
 
-In this third example, the user is invited to get familar with the assessment of spatial dependence in a dataset by using variograms and covariograms. The classical estimators are assuming that data can reasonably be considered as first-order stationary (i.e., the mean is spatially constant). When this is not the case, the mean needs to be estimated and substracted first before processing further. Both situations will be illustrated. Finally, the estimation and modeling of the (co)variograms will be extended to the multivariate case, i.e., when several variables are at hand at the same time.
+In this example, the user is invited to get familar with the assessment of spatial dependence in a dataset by using variograms and covariograms. The classical estimators are assuming that data can reasonably be considered as first-order stationary (i.e., the mean is spatially constant). When this is not the case, the mean needs to be estimated and substracted first before processing further. Both situations will be illustrated. Finally, the estimation and modeling of the (co)variograms will be extended to the multivariate case, i.e., when several variables are at hand at the same time.
 
 * [The case of stationary data](#the-case-of-stationary-data)
 * [The case of nonstationary data (1/2)](#the-case-of-nonstationary-data-12)
@@ -24,7 +26,6 @@ In this third example, the user is invited to get familar with the assessment of
 
 [&uarr;](#top)
 Let us load the [Swiss Jura](../datasets/index.md#swiss-jura) dataset by focusing on the chromium concentrations first:
-
 ```julia
 julia> filepath=datasetpath("SwissJura.csv");
        (df,M,head)=csv2cleandata(filepath);
@@ -49,6 +50,7 @@ As there is no indication of a spatially non constant mean, (co)variograms can b
 
 #### Estimating (co)variograms
 
+[&uarr;](#top)
 Let us start by the estimation of the covariogram:
 
 ```julia
@@ -67,6 +69,7 @@ julia> (d,va,o,h)=variogram(c,z,cl;disp);  # estimate variogram (stored in h)
 
 #### Modeling (co)variograms
 
+[&uarr;](#top)
 Modeling variograms and covariograms requires choosing basic models that appropriately reproduce the behaviour of the corresponding estimates. Let us choose a combination of nugget effect `nugV()` and exponential `expoV()` variogram models, along with initial guesses `modpari` for the parameters:
 
 ```julia
@@ -218,7 +221,7 @@ julia> cl=collect(0:0.1:2);   # set classes limits
        output="va";           # (cross)variograms are wanted
        (D,Va,O,h)=coreg(cz,z,idx,cl;output,disp);  # estimate them (stored in object h)
 ```
-Although one could fit separately the cobalt and chromium variograms as done before, this is not a good idea if the goal is to use them jointly in a prediction method like cokriging (see next [example n°4](example4.md)). Indeed, doing so will generally lead to non valid joint (co)variogram models. Building a valid joint model can be done by relying on the Linear Model of Coregionalization (LMC). Let us choose a nugget effect `nugV()` and two distinct spherical `spherV()` variogram models with ranges equal to 0.5 km and 1.3 km, respectively. The LMC is then directly estimated with
+Although one could fit separately the cobalt and chromium variograms as done before, this is not a good idea if the goal is to use them jointly in a prediction method like cokriging (see next [example 4](example4.md)). Indeed, doing so will generally lead to non valid joint (co)variogram models. Building a valid joint model can be done by relying on the Linear Model of Coregionalization (LMC). Let us choose a nugget effect `nugV()` and two distinct spherical `spherV()` variogram models with ranges equal to 0.5 km and 1.3 km, respectively. The LMC is then directly estimated with
  ```julia
 julia> modname=["nugV","spherV","spherV"]   # set the content of modname for variograms
        modpar=[1,[1,0.5],[1,1.3]]           # set the initial values for parameters 
@@ -231,6 +234,7 @@ The resulting `A`  vector will now be used jointly with `modname` and `modpar` f
 
 ### Going further
 
+[&uarr;](#top)
 There are numerous functions that are dedicated to the estimation of variograms and covariograms in various situations. Type
  ```julia
  julia> content();

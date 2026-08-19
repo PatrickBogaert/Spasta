@@ -1,7 +1,7 @@
 # Prediction : nearestneigh - predict using the nearest-neighbour method
 
 """ 
-    zk=nearestneigh(ck,c,z,st=false,sc=missing)
+    zk=nearestneigh(ck,c,z,st=false,sc=missing,verb=false)
 
 Nearest-neighbour prediction at a set of locations by using the closest
 value as predicted value.
@@ -20,6 +20,7 @@ value as predicted value.
 * sc : scalar -- scaling factor used when st=true, so that space-time distance is 
        now d=ds+sc*dt, with ds the spatial Euclidean distance and dt the time increment. 
        (default value is missing)
+* verb : boolean -- verbose mode; if true, print the count of predicted values (default value is false)
 
 ### Examples
 
@@ -43,11 +44,11 @@ julia> zk=nearestneigh(ck,c,z;sc=1)
 
 ### Dates & authors
 
-* Modified July 14, 2026 -- Created July 07, 2026
+* Modified August 10, 2026 -- Created July 07, 2026
 * Patrick Bogaert
 
 """ 
-    function nearestneigh(ck,c,z;st=false,sc=missing)
+    function nearestneigh(ck,c,z;st=false,sc=missing,verb=false)
 
     ### Do unit tests and get dimensions
 
@@ -58,6 +59,11 @@ julia> zk=nearestneigh(ck,c,z;sc=1)
     ### Loop over prediction locations
 
     for i in 1:nk
+
+        if verb==true 
+            printcount(i,nk;msg="nearestneigh")
+        end
+
         c0=ck[i,:]          # extract coordinates of ith location
         c0=reshape(c0,1,:)  # make sure this is 1 by ndim array (ndim not specified)
 

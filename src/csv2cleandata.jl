@@ -1,4 +1,4 @@
-# Utilities : csv2cleandata - read a csv file with replacement of missing-equivalent elements
+# Data : csv2cleandata - read a csv file with replacement of missing-equivalent elements
 
 """ 
     (df,M,head)=csv2cleandata(filepath;missingstring=nothing)
@@ -6,7 +6,7 @@
 Read a comma-separated values (csv) file and replace all missing-equivalent 
 elements with the Julia "missing" element. 
 
-This function requires the `CSV.read` and `Matrix` functions from the CSV.jl 
+This function requires the `CSV.read()` and `Matrix()` functions from the CSV.jl 
 and DataFrames.jl packages, respectively. Do refer to them too for handling
 more elaborate cases when processing csv files.
 

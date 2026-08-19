@@ -18,7 +18,7 @@ d and will return co of same dimensions.
 
 As this model is infinitely differentiable, it can yield poorly conditioned 
 covariance matrix. As a regularization trick, consider combining it with 
-a small amount of nugget effect (see the `nugC` function). 
+a small amount of nugget effect (see the `nugC()` function). 
 
 ### Examples
 

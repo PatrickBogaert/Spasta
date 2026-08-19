@@ -1,4 +1,4 @@
-# Utilities : datamerge - merge values at duplicate locations in a data set
+# Data : datamerge - merge values at duplicate locations in a data set
 
 """
     (cnew,znew,idxnew)=datamerge(c,z;idx=missing,f=mean)
@@ -8,8 +8,8 @@ each location is unique and is associated with a single value.
 
 Prior to using this function, it is highly recommended to purge the data
 from all contagious and non-processable values among {NaN,Inf,missing,nothing}
-(see the `datapurge` function for that goal). See also the `datacheck` and 
-`datastats` functions for a detailed diagnostic about the content of the sample(s).
+(see the `datapurge()` function for that goal). See also the `datacheck()` and 
+`datastats()` functions for a detailed diagnostic about the content of the sample(s).
 
 ### Arguments and returns
 

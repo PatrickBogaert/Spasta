@@ -1,4 +1,4 @@
-# Utilities : pairsindex - build the index vectors of all possible pairs of coordinates
+# Data : pairsindex - build the index vectors of all possible pairs of coordinates
 
 """ 
     (idx1,idx2)=pairsindex(n)
@@ -26,42 +26,18 @@ Function with two methods :
 ### Examples
 
 * Index vectors with only pairs for which i<j :
-
 ```julia-repl
 julia> n=3; (idx1,idx2)=pairsindex(n); display([idx1 idx2]);
-3×2 Matrix{Int64}:
- 1  2
- 1  3
- 2  3
 ```
 
 * Index vectors with all (i,j) pairs (i,j=1,...,n) :
-
 ```julia-repl
 julia> n=3; (idx1,idx2)=pairsindex(n,n); display([idx1 idx2]);
-9×2 Matrix{Int64}:
- 1  1
- 1  2
- 1  3
- 2  1
- 2  2
- 2  3
- 3  1
- 3  2
- 3  3
 ```
 
 * Index vectors with all (i,j) pairs (i=1,...,n1 ; j=1...,n2) :
-
 ```julia-repl
 julia> n1=2; n2=3; (idx1,idx2)=pairsindex(n1,n2); display([idx1 idx2]);
-6×2 Matrix{Int64}:
- 1  1
- 1  2
- 1  3
- 2  1
- 2  2
- 2  3
 ```
 
 ### Dates & authors

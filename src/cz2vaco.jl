@@ -4,7 +4,7 @@
     (d,vaco,o)=cz2vaco(c,z,cl,f)
 
 Barebone computation of the variogram, covariogram (or other functionals)
-without the bells and whistles of the `variogram` and `covariogram` functions 
+without the bells and whistles of the `variogram()` and `covariogram()` functions 
 (no unit tests for the arguments, no angle interval in 2D, no space-time case).
 
 As this function is using a double loop over the pairs of locations and 
@@ -34,7 +34,7 @@ on the right, i.e. with (cl[i],cl[i+1]] for the ith interval.
 
 ### Examples
 
-* For the variogram estimation, e.g., the `variogram` and `cz2vaco` functions 
+* For the variogram estimation, e.g., the `variogram()` and `cz2vaco()` functions 
   yield the same returns : 
 ```julia-repl
 julia> c=rand(100,2); z=randn(100); cl=collect(0:0.1:0.6);

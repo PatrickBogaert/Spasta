@@ -40,7 +40,7 @@ length is then equal to one whatever the length of modname.
 
 ### Examples
 
-* The `kriging` function checks for the compatibility of the arguments 
+* The `kriging()` function checks for the compatibility of the arguments 
   that contain the definition of the space(-time) model with the following 
   call : (modname,modpar,A,nmod)=UT_modA("kriging",modname,modpar,A).
 

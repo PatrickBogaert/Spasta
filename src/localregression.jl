@@ -1,7 +1,7 @@
 # Prediction : localregression - predict using a Savitzky-Golay filter
 
 """ 
-    (zk,vk)=localregression(ck,c,z,dmax,nmax,s,deg;st=false,sc=missing)
+    (zk,vk)=localregression(ck,c,z,dmax,nmax,s,deg;st=false,sc=missing,verb=false)
 
 Local weighted least squares regression using a multivariate polynomial 
 linear regression model. Weights are proportional to the values of the 
@@ -21,7 +21,7 @@ Formally, this is equivalent to LOESS and Savitzky-Golay filtering.
 * zk : vector (nk) -- predicted values at ck locations 
 * vk : vector (nk) -- estimated variances for predicted values zk
 
-See the `designmatrix` function for the way deg should be defined.
+See the `designmatrix()` function for the way deg should be defined.
 
 The length scale parameter corresponds to the standard deviation
 of the Gaussian pdf. Setting dmax=4*s is thus reasonable as weights 
@@ -38,6 +38,7 @@ predicted values and estimated variances are set to missing.
 * sc : scalar -- scaling factor used when st=true, so that space-time distance is 
        now d=ds+sc*dt, with ds the spatial Euclidean distance, dt the time increment, 
        and d<=dmax to be fulfilled (default value is missing)
+* verb : boolean -- verbose mode; if true, print the count of predicted values (default value is false)
 
 ### Examples
 
@@ -61,7 +62,7 @@ julia> s=1; (zk,vk)=localregression(ck,c,z,dmax,nmax,s,deg); display([zk vk]);
 
 * Note that using a deg array filled only with 0's coresponds to the use of a
   single constant (i.e. a zero-degree polynomial) for the regression model. This 
-  yields the same result as the `kernelsmoothing` function :
+  yields the same result as the `kernelsmoothing()` function :
 
 ```julia-repl
 julia> deg=[0 0;0 0]; 
@@ -72,11 +73,11 @@ julia> deg=[0 0;0 0];
 
 ### Dates & authors
 
-* Modified July 14, 2026 -- Created February 19, 2026
+* Modified August 10, 2026 -- Created February 19, 2026
 * Patrick Bogaert
 
 """ 
-function localregression(ck,c,z,dmax,nmax,s,deg;st=false,sc=missing)
+function localregression(ck,c,z,dmax,nmax,s,deg;st=false,sc=missing,verb=false)
 
     ### Do unit tests and get dimensions
 
@@ -88,6 +89,11 @@ function localregression(ck,c,z,dmax,nmax,s,deg;st=false,sc=missing)
     ### Loop over prediction locations
 
     for i in 1:nk
+
+        if verb==true 
+            printcount(i,nk;msg="localregression")
+        end
+
         c0=ck[i,:]                      # extract coordinates of ith location
         c0=reshape(c0,1,:)              # make sure this is 1 by ndim array (ndim not specified)
         (idx,d)=neighbours(c0,c,dmax,nmax;st,sc)  # select neighbourhood

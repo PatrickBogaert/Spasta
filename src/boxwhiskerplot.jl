@@ -25,7 +25,7 @@ The idxname argument is used to label the subplots. The name associated with
 idx[i] is idxname[idx[i]]. The maximum value in idx thus cannot exceed the 
 length of idxname.
 
-If needed, see the `noidx2idx` function for converting pairs of (ci,zi) 
+If needed, see the `noidx2idx()` function for converting pairs of (ci,zi) 
 coordinates and values for distinct variables to single array of coordinates, 
 vector of values and index.
 

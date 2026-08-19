@@ -1,4 +1,4 @@
-# Utilities : datastats - summarize classical statistics for a data set
+# Data : datastats - summarize classical statistics for a data set
 
 """
     out=datastats(c,z;idx=missing,verb=true)
@@ -6,11 +6,11 @@
 Compute the main classical univariate (multivariate) statistics that briefly
 summarize the information content in a (set of) sample(s). Contagious and 
 non-processable values {nothing, missing, NaN, Inf} are automatically 
-removed from the data. See also the `datacheck` function for additional 
+removed from the data. See also the `datacheck()` function for additional 
 information about the content of the (set of) sample(s).
 
 All coordinates and values need to be provided as a single array and vector
-whatever the number of variables. See the `noidx2idx` function for merging 
+whatever the number of variables. See the `noidx2idx()` function for merging 
 coordinates and values of several variables as a single set of coordinates, 
 values and index.
 
@@ -38,7 +38,7 @@ of including c (and idx, see below) depends on the requested statistics :
 ### Optional arguments
 
 * idx : vector (n) -- positive integer values for indexing variables in z (default value is missing)
-* verb : boolean -- verbose mode ; if true, print the results (default value is true)
+* verb : boolean -- verbose mode; if true, print the results (default value is true)
 
 ### Examples
 

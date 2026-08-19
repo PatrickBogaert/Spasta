@@ -5,7 +5,7 @@
 
 Method-of-moments cross-variogram estimation from the samples of two spatial 
 random variables in any dimension. For regularly spaced values in 1D, see 
-the much faster `crossvariogram1D` function.
+the much faster `crossvariogram1D()` function.
 
 ### Arguments and returns
 
@@ -48,7 +48,7 @@ julia> c=rand(100,2); z1=randn(100); z2=randn(100); cl=collect(0:0.05:0.5);
        (d,va,o)=crossvariogram(c,z1,z2,cl;disp=true); display([d va o]);
 ```
 
-See also the `pairsplot2D` function for some examples about the use of amin and amax.
+See also the `pairsplot2D()` function for some examples about the use of amin and amax.
 
 ### Dates & authors
 

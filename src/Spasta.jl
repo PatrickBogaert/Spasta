@@ -41,7 +41,7 @@ coreg,coregfit,datacheck,datastats,datapurge,datamerge,UT_c,UT_z,UT_idx,UT_c1c2,
 cz2vaco,lincc,gaussmultmom_MC,colorplot,bubbleplot,valplot,scatterplot,histscaled,czidx2coll,
 csv2cleandata,content,boxwhiskerplot,loglike,boxcox,boxcoxinv,coll2czidx,UT_idxidxname,
 qqgaussplot,UT_modelCV,kriging,krigingME,modelST,gaussCST,nugCST,UT_modA,pause,spastapath,
-nearestneigh
+nearestneigh,printcount,BDFgauss,BDF2ME,codeblocks
 
 include("coord2dist.jl"); include("neighbours.jl"); include("grid2D.jl");
 include("invdist.jl"); include("gausspdf.jl"); include("gausscdf.jl");
@@ -75,11 +75,12 @@ include("cz2vaco.jl"); include("lincc.jl"); include("gaussmultmom_MC.jl");
 include("colorplot.jl"); include("bubbleplot.jl"); include("valplot.jl");
 include("scatterplot.jl"); include("histscaled.jl"); include("czidx2coll.jl");
 include("csv2cleandata.jl"); include("content.jl"); include("boxwhiskerplot.jl");
-include("loglike.jl");include("boxcox.jl");include("boxcoxinv.jl");
-include("coll2czidx.jl");include("UT_idxidxname.jl");include("qqgaussplot.jl");
-include("UT_modelCV.jl");include("kriging.jl");include("krigingME.jl");
-include("modelST.jl");include("gaussCST.jl");include("nugCST.jl");
-include("UT_modA.jl");include("pause.jl");include("spastapath.jl");
-include("nearestneigh.jl");
+include("loglike.jl"); include("boxcox.jl"); include("boxcoxinv.jl");
+include("coll2czidx.jl"); include("UT_idxidxname.jl"); include("qqgaussplot.jl");
+include("UT_modelCV.jl"); include("kriging.jl"); include("krigingME.jl");
+include("modelST.jl"); include("gaussCST.jl"); include("nugCST.jl");
+include("UT_modA.jl"); include("pause.jl"); include("spastapath.jl");
+include("nearestneigh.jl"); include("printcount.jl"); include("BDFgauss.jl");
+include("BDF2ME.jl"); include("codeblocks.jl")
 
 end # end of module

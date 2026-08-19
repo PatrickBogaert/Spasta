@@ -20,7 +20,7 @@ function requires that modname only contains covariogram models.
 * vk : vector (nk) -- variances of predicted values 
 
 Except for the additional v argument, this functions uses the same arguments 
-as the `kriging.m` function.
+as the `kriging()` function.
 
 As a special case, when v is a null vector, the `krigingME.m` and `kriging.m` 
 functions yield exactly the same result. However, this does not hold true if 

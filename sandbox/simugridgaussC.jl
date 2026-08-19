@@ -5,7 +5,7 @@
 
 Fast simulations of zero-mean Gaussian-distributed values of a 2D random 
 process at the nodes of a grid, where the spatial dependence corresponds 
-to a Gaussiancovariogram. See the `gaussC` function for the corresponding 
+to a Gaussiancovariogram. See the `gaussC()` function for the corresponding 
 parameters.
 
 This function takes advantage of (i) the separability for the 2D Gaussian 
@@ -30,7 +30,7 @@ arbitrarily chosen.
 
 For X and Y arrays, x coordinates are read linewise from left to
 right and y coordinates are read columnwise from top to bottom.
-See also the `grid2D` function. The ith simulation can be plotted
+See also the `grid2D()` function. The ith simulation can be plotted
 as a surface at x and y coordinates using surface(x,y,Z[:,:,i]).
 
 ### Optional arguments

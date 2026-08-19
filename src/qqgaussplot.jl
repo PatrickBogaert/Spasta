@@ -6,7 +6,7 @@
 Plot the quantile-quantile diagram using the standardized Gaussian distribution,
 along with the line y=m+s*z and the 95% confidence bounds, where m and s are the 
 mean and standard deviation of the sample values, respectively. See also the 
-`qqgauss` function to obtain the transformed values.
+`qqgauss()` function to obtain the transformed values.
 
 ### Arguments and returns
 

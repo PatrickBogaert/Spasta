@@ -10,6 +10,7 @@ Few datasets are included in **Spasta.jl** for the sake of illustration and trai
 [Swiss Jura](#swiss-jura)&nbsp;|
 [Belgian temperature](#belgian-temperature)&nbsp;| 
 [Wolfcamp aquifer](#wolfcamp-aquifer)&nbsp;| 
+[Virginia water](#virginia-water)&nbsp;| 
 
 ## Dyle river
 
@@ -98,3 +99,25 @@ In a study conducted in the eighties by the U.S. Department of Energy, piezometr
 
 * Harper, W.V. and Furr, J.M. Geostatistical analysis of potentiometric data in the Wolfcamp Aquifer of the Palo Duro Basin, Texas. Technical Report BMI/ONWI-587, Bettelle Memorial Institute, Columbus, OH, 1986.
 * Cressie, N.A.C. Statistics for Spatial Data. Wiley, New York, pp. 212-214, 1993.
+
+## Virginia water
+
+[&uarr;](#top)
+As calcium concentration and pH are key variables for multiple chemical processes in freshwater environments, their values have been compiled for lakes and rivers in Canada and the continental USA. This dataset focus on the state of Virginia. Only locations including at least two measurements at distinct dates have been kept. The means and standard deviations quantify the variability of calcium concentrations and pH values at each location over time. 
+
+* files: [VirginiaWater_Ca.csv](VirginiaWater_Ca.csv), [VirginiaWater_pH.csv](VirginiaWater_pH.csv)
+
+### Content
+
+* lat: latitude (in decimal degrees)
+* lon: longitude (in decimal degrees)
+* dates: number of distinct dates of measurements (with dates>=2)
+* records: number of distinct measurements (with records>=dates)
+* mean: mean of the measurements (in mg/L for Ca, unitless for pH)
+* std: standard deviation of the measurements (in mg/L for Ca, unitless for pH)
+
+### References
+
+* Guerin, A., Weise, A., Chu, J.W.F., Wilcox, M.A., Greene, E.S. and Therriault, Th.W. High-resolution freshwater dissolved calcium and pH data layers for Canada and the United States. Scientific data, Vol. 11, No. 370, 2024.
+
+

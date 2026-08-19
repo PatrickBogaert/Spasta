@@ -5,9 +5,9 @@
 
 Convert coordinates from an anisotropic space to an isotropic space in 2D
 or 3D, so that ellipses and ellipsoids are converted to circles and spheres,
-respectively. See the `iso2aniso` function for the inverse transformation.
+respectively. See the `iso2aniso()` function for the inverse transformation.
 
-See the `(cross)(co)variogram` functions for the spatial dependence estimation
+See the `(cross)(co)variogram()` functions for the spatial dependence estimation
 in 2D when geometric (i.e. elliptical) anisotropy estimation is suspected ; 
 this function permits to transform the coordinates for negating such an 
 anisotropy.

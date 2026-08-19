@@ -5,8 +5,8 @@
 
 Method-of-moments variogram estimation from a sample of a spatial 
 random variable in any dimension. For regularly spaced values in 1D, 
-see the much faster `variogram1D` function. For large data sets, see 
-the less demanding `cz2vaco` function.
+see the much faster `variogram1D()` function. For large data sets, see 
+the less demanding `cz2vaco()` function.
 
 ### Arguments and returns
 

@@ -26,19 +26,17 @@ automatically enforced on the fly).
 
 ### Examples
 
-See the `designmatrix` function for some examples of regression models 
+See the `designmatrix()` function for some examples of regression models 
 and the way X is built from X=designmatrix(c,deg).
 
 * For obtaining the OLS estimated value corresponding to c, use directly
-  the output of the `designmatrix` and `leastsquares` functions : 
+  the output of the `designmatrix()` and `leastsquares()` functions : 
 ```julia-repl
-
 julia> X=designmatrix(c,deg); (b,Vb,s2)=leastsquares(X,z); zest=X*b
 ```
 
 * For obtaining the OLS estimated value corresponding to another line vector c0, 
   build a new design matrix X0 :
-
 ```julia-repl
 julia> X=designmatrix(c,deg); (b,Vb,s2)=leastsquares(X,z); X0=designmatrix(c0,deg); zest0=X0*b
 ```

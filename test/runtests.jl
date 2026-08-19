@@ -2556,7 +2556,7 @@ str=("--------- Test for pause -----------")
 
 if isequal(funcname,"pause") || isequal(funcname,"all") println(str)
 
-display("test currently not active to avoid useless stopping")
+display("test currently not active to avoid meaningless stopping here")
 # pause()
 # pause(color=:red)
 # pause(msg="Waiting for Enter...")
@@ -2573,7 +2573,7 @@ if isequal(funcname,"nearestneigh") || isequal(funcname,"all") println(str)
   ck=0;
   c=[1;2;3];
   z=[pi;1;2];
-  zkIDW=invdist(ck,c,z,dmax,nmax,pow);
+  zkIDW=invdist(ck,c,z,dmax,nmax,pow;);
   zkNN=nearestneigh(ck,c,z)
   display([zkIDW zkNN]);
 
@@ -2598,6 +2598,61 @@ if isequal(funcname,"nearestneigh") || isequal(funcname,"all") println(str)
   zkIDW=invdist(ck,c,z,dmax,nmax,pow;st,sc=1);
   zkNN=nearestneigh(ck,c,z;st,sc=1)
   display([zkIDW zkNN]);
+
+end
+
+str=("--------- Test for printcount -----------")
+
+if isequal(funcname,"printcount") || isequal(funcname,"all") println(str)
+
+  n=100;
+  for i in 1:n 
+    sleep(0.01);
+    printcount(i,n) 
+  end
+
+  delay=0.01;
+  msg="iteration";
+  color=:red;
+  for i in 1:n 
+    printcount(i,n;delay,msg,color) 
+  end
+
+end
+
+str=("--------- Test for BDFgauss -----------")
+
+if isequal(funcname,"BDFgauss") || isequal(funcname,"all") println(str)
+
+  m=1;v=2;mc=[2;3];vc=[0.5;0.5];disp=true; 
+  (mf,vf)=BDFgauss(m,v,mc,vc;disp);
+
+  m=1;v=2;mc=[2;3;-0.25];vc=[0.5;0.5;0.9];disp=true; 
+  (mf,vf)=BDFgauss(m,v,mc,vc;disp);
+
+end
+
+str=("--------- Test for BDF2ME -----------")
+
+if isequal(funcname,"BDF2ME") || isequal(funcname,"all") println(str)
+
+  m=1;v=1;mf=1.1;vf=0.9;disp=true; 
+  (me,ve)=BDF2ME(m,v,mf,vf;disp);
+
+end
+
+str=("--------- Test for codeblocks -----------")
+
+if isequal(funcname,"codeblocks") || isequal(funcname,"all") println(str)
+
+  funcinfo=content(;verb=false);
+  n=size(funcinfo,1)
+  for i in 1:20
+    if !occursin("codeblocks",funcinfo[i,2]) && !occursin("Spasta.jl",funcinfo[i,2])
+      display("===== i=$i - $(funcinfo[i,2])")
+      codeblocks(funcinfo[i,2] * ".jl");
+    end
+  end
 
 end
 

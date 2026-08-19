@@ -1,11 +1,11 @@
-# Utilities : datapurge - purge a data set from contagious and non-processable values
+# Data : datapurge - purge a data set from contagious and non-processable values
 
 """
     (cnew,znew,idxnew)=datapurge(c,z;idx=missing,del="all")
 
 Purge a (set of) sample(s) from all contagious and non-processable values 
 among the set {NaN,Inf,missing,nothing}. Prior to using this function, see 
-the `datacheck` and `datastats` functions for a detailed diagnostic about 
+the `datacheck()` and `datastats()` functions for a detailed diagnostic about 
 the content of the sample(s).
 
 Note that elements in z with a type equal to Nothing are automatically deleted 

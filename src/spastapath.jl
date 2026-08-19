@@ -1,4 +1,4 @@
-# Utilities : spastapath - get the full path of the Spasta package
+# Utilities : spastapath - get the full installation path of the Spasta package
 
 """ 
     path=spastapath()

@@ -5,7 +5,7 @@
 
 Plot sample values as text at a set of 2D coordinates.   
 
-If needed, see the `noidx2idx` function for converting pairs of (ci,zi) 
+If needed, see the `noidx2idx()` function for converting pairs of (ci,zi) 
 coordinates and values for distinct variables to single array of coordinates, 
 vector of values and index.
 

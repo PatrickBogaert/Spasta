@@ -8,8 +8,8 @@ intervals (CI) per distance interval for the null hypothesis (H0) using
 a sample from a spatial random variable, where H0 is the lack of spatial 
 dependence (i.e., a pure nugget effect).
 
-For speed improvement, this function uses the `cz2vaco` function instead
-of the `covariogram` function.
+For speed improvement, this function uses the `cz2vaco()` function instead
+of the `covariogram()` function.
 
 ### Arguments and returns
 

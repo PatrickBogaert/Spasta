@@ -35,34 +35,16 @@ julia> c0=[0 0]; c=[1 0; 2 0 ; 2 1];
  * When considering spatial coordinates with at most 2 closest locations with distances <=1 : 
  ```julia-repl
 julia> (idx,d)=neighbours(c0,c,1,2); display(idx); display(d);
-1-element Vector{Int64}:
- 1
-1-element Vector{Float64}:
- 1.0
 ```
 
 * When considering spatial coordinates with 2 closest locations whatever the distances :
  ```julia-repl
 julia> (idx,d)=neighbours(c0,c,Inf,2); display(idx); display(d);
-2-element Vector{Int64}:
- 1
- 2
-2-element Vector{Float64}:
- 1.0
- 2.0
 ```
 
 * When considering space-time coordinates with all locations and a scaling factor sc=2 :
 ```julia-repl
 julia> (idx,d)=neighbours(c0,c,Inf,Inf;st=true,sc=2); display(idx); display(d);
-3-element Vector{Int64}:
- 1
- 2
- 3
-3-element Vector{Float64}:
- 1.0
- 2.0
- 4.0
 ```
 
 ### Dates & authors

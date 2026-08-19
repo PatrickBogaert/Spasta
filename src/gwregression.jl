@@ -1,7 +1,7 @@
 # Prediction : gwregression - predict using geographically weighted regression
 
 """ 
-    (zk,vk)=gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg;st=false,sc=missing)
+    (zk,vk)=gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg;st=false,sc=missing,verb=false)
 
 Geographically weighted least squares regression using a multivariate 
 polynomial linear regression model. Weights are proportional to the 
@@ -23,7 +23,7 @@ explanatory and response variables are at hand.
 * zk : vector (nk) -- predicted values at ck locations 
 * vk : vector (nk) -- estimated variances for predicted values zk
 
-See the `designmatrix` function for the way deg should be defined.
+See the `designmatrix()` function for the way deg should be defined.
 
 The length scale parameter corresponds to the standard deviation
 of the Gaussian pdf. Setting dmax=4*s is thus reasonable as weights 
@@ -40,6 +40,7 @@ predicted values and estimated variances are set to missing.
 * sc : scalar -- scaling factor used when st=true, so that space-time distance is 
        now d=ds+sc*dt, with ds the spatial Euclidean distance, dt the time increment, 
        and d<=dmax to be fulfilled (default value is missing)
+* verb : boolean -- verbose mode; if true, print the count of predicted values (default value is false)
 
 ### Examples
 
@@ -67,7 +68,7 @@ julia> s=1; nmax=dmax=Inf;
 ```
 
 * Note that when coordinates are used as explanatory variables, this 
-  yields the same result as the `localregression` function. E.g. :
+  yields the same result as the `localregression()` function. E.g. :
 
 ```julia-repl
 julia> Yk=ck; Y=c; 
@@ -78,11 +79,11 @@ julia> Yk=ck; Y=c;
 
 ### Dates & authors
 
-* Modified July 14, 2026 -- Created February 20, 2026
+* Modified August 10, 2026 -- Created February 20, 2026
 * Patrick Bogaert
 
 """ 
-function gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg;st=false,sc=missing)
+function gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg;st=false,sc=missing,verb=false)
 
     ### Do unit tests and get dimensions
 
@@ -94,6 +95,11 @@ function gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg;st=false,sc=missing)
     ### Loop over prediction locations
 
     for i in 1:nk
+
+        if verb==true 
+            printcount(i,nk;msg="gwregression")
+        end
+        
         c0=ck[i,:]                      # extract coordinates of ith location
         c0=reshape(c0,1,:)              # make sure this is 1 by ndim array (ndim not specified)
         (idx,d)=neighbours(c0,c,dmax,nmax;st,sc)  # select neighbourhood

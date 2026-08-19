@@ -10,16 +10,18 @@
 [example 3](./example3.md)&nbsp;| 
 [example 4](./example4.md)&nbsp;| 
 [example 5](./example5.md)&nbsp;| 
+[example 6](./example6.md)&nbsp;| 
+[example 7](./example7.md)&nbsp;| 
 
 ## Stochastic simulations (example 5)
 
-In this fifth example, the user is invited to get familar with stochastic methods for simulating spatial data. The aim is to generate realistic realizations of a random field by accounting for the spatial dependence as modeled by (cross-)covariograms. The simplest case occurs where the only information to be accounted for is the spatial dependence (unconditional simulation). A more elaborate case occurs where conditioning on known values at a set of locations is also needed (conditional simulations). Although there is no standardized way of conducting simulations in general, typical prior steps involve:
+In this example, the user is invited to get familar with stochastic methods for simulating spatial data. The aim is to generate realistic realizations of a random field by accounting for the spatial dependence as modeled by (cross-)covariograms. The simplest case occurs where the only information to be accounted for is the spatial dependence (unconditional simulation). A more elaborate case occurs where conditioning on known values at a set of locations is also needed (conditional simulations). Although there is no standardized way of conducting simulations in general, typical prior steps involve:
 
 * estimating the spatial dependence using (cross-)(co)variograms
 * modeling (jointly) this spatial dependence
 * defining a simulation grid (if relevant)
 
-These steps have been illustrated in [example n°4](./example4.md) when using optimal stochastic prediction methods. The corresponding lines of code will be included here for the sake of completeness, but they will not be discussed anymore. 
+These steps have been illustrated in [example 4](./example4.md) when using optimal stochastic prediction methods. The corresponding lines of code will be included here for the sake of completeness, but they will not be discussed anymore. 
 
 ### Unconditional simulations
 
@@ -59,10 +61,10 @@ julia> h1=plot(layout=(2,3));      # set up figures with 2 by 3 subplots
           Zsim2i=reshape(zsim2[:,i],ny,nx);
           heatmap!(h1,subplot=i,x,y,Zsim1i;
                    colorbar=false,
-                   title="expoC() - simulation n°$i");
+                   title="expoC() - simulation $i");
           heatmap!(h2,subplot=i,x,y,Zsim2i;
                    colorbar=false,
-                   title="gaussC() - simulation n°$i");          
+                   title="gaussC() - simulation $i");          
        end
        plot!(h1,size=(1200,800));   # change the size of the figures
        plot!(h2,size=(1200,800));
@@ -77,7 +79,7 @@ and look at the **MODELS** section for a list of available covariogram models.
 ### Conditional simulations
 
 [&uarr;](#top)
-As in [example n°2](./example2.md), let us load the [Dyle river](../datasets/index.md#dyle-river) dataset by focusing on the mean calcium concentrations over the various years:
+As in [example 2](./example2.md), let us load the [Dyle river](../datasets/index.md#dyle-river) dataset by focusing on the mean calcium concentrations over the various years:
 
 ```julia
 julia> filepath=datasetpath("DyleRiver_Ca.csv");
@@ -114,7 +116,8 @@ For the sake of reference, let us draw the map of predicted calcium concentratio
 julia> dmax=Inf;     # select all locations whatever their distance
        nmax=Inf;     # keep all of them
        poly=0;       # use ordinary kriging (i.e., the mean is a constant)
-       (zk,vk)=kriging(ck,c,z,modname,modpar,dmax,nmax;poly);    
+       verb=true
+       (zk,vk)=kriging(ck,c,z,modname,modpar,dmax,nmax;poly,verb);    
        Zk=reshape(zk,ny,nx);
        h=heatmap(x,y,Zk;kwargs...,
                  title="Ca - predicted values", 
@@ -138,7 +141,7 @@ julia> h=plot(layout=(2,3));       # set up a figure with 2 by 3 subplots
           Zsimi=reshape(zsim[:,i],ny,nx);
           heatmap!(h,subplot=i,x,y,Zsimi;kwargs,
                    colorbar=false,
-                   title="simulation n°$i");
+                   title="simulation $i");
           scatter!(h,subplot=i,c[:,1],c[:,2];markercolor=:green,legend=false);
        end
        plot!(h,size=(1200,800));   # change the size of the figure
@@ -157,4 +160,5 @@ julia> msim=mean(zsim,dims=2);     #  average over the columns of zsim
 
 ### Going further
 
+[&uarr;](#top)
 For the sake of brevity, unconditional and conditional simulations have been illustrated here using only the `simuchol()` and `simucholcond()` functions, respectively. Both functions rely on computationally demanding Choleky decompositions of covariance matrices, that can become untractable when a large number of locations is involved. In these cases, the `simuseq()` and `simuseqcond()` functions are useful alternatives, thanks to their sequential handling of the simulation procedure.

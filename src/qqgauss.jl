@@ -5,7 +5,7 @@
 
 Empirical transfrom from a sample of an arbitrary distribution 
 to corresponding quantiles of the standard Gaussian distribution.
-See also the `qqgaussplot` function for drawing the quantile-quantile
+See also the `qqgaussplot()` function for drawing the quantile-quantile
 diagram.
 
 ### Arguments and returns

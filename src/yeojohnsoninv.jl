@@ -4,7 +4,7 @@
     z=yeojohnsoninv(zyeo,pow)
 
 Apply the inverse Yeo-Johnson monotonic power transform to a vector 
-of values. See the `yeojohnson` function for information about the 
+of values. See the `yeojohnson()` function for information about the 
 initial transform.
 
 ### Arguments and returns

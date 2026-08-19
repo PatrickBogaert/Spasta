@@ -1,20 +1,23 @@
-# Utilities : content - print the content of Spasta.jl as its list of functions
+# Utilities : content - get the content of Spasta.jl as a list of functions
 
 """
-    funcinfo=content()
+    funcinfo=content(;verb=true)
 
-Display the functions in Spasta.jl as a formatted list organized by themes, 
-and return an array of information for all functions.
+Get the functions included in Spasta.jl as a formatted list organized by theme.
 
 ### Arguments and returns
 
 * funcinfo : array (n,3) -- strings related to the n functions, with :
-    * funcinfo[:,1] : theme to which the functions are related
-    * funcinfo[:,2] : name of the functions (sorted in alphabetical order)
-    * funcinfo[:,3] : short description of the functions' goal
+    * funcinfo[:,1] : themes to which the functions are related
+    * funcinfo[:,2] : names of the functions (sorted in alphabetical order)
+    * funcinfo[:,3] : short descriptions of the functions' goal
+
+### Optional arguments
+
+verb : boolean -- verbose mode; if true, print the formatted list of files
 
 The proper functioning of this function relies on the fact that each function 
-is in a distinct *.jl files in the /src folder located at the root of the Spasta 
+is in a distinct *.jl file in the /src folder located at the root of the Spasta 
 directory, with the same file name as the function name and with a first line 
 in the *.jl file that respects the following syntax :
 
@@ -30,15 +33,15 @@ julia> content();
 
 ### Dates & authors
 
-* Modified April 14, 2026 -- Created April 08, 2026
+* Modified August 19, 2026 -- Created April 08, 2026
 * Patrick Bogaert
 
 """
-function content()
+function content(;verb=true)
 
-    ### Swith to the right folder (content.jl is in same folder as all other *.jl files)
+    ### Switch to the right folder (content.jl is in the same folder as Spasta.jl module)
 
-    contentdir=@__DIR__     # get the path to the "content.jl" function (see also @__FILE__)
+    contentdir=@__DIR__     # get the path to the "content.jl" function
     currentdir=pwd()        # store the current path
     cd(contentdir)          # switch to the right folder
 
@@ -93,20 +96,22 @@ function content()
     themes=sort(themes)
     funcname=sort(funcname)
 
-    ### Display the file names by themes
+    ### If requested, display the file names by themes
 
-    println()
-    for i in eachindex(themes)
-        printstyled(uppercase(themes[i]),color=:blue)
+    if verb==true
         println()
-        idx=findall(isequal.(functhem,themes[i]))
-        funcnamei=funcname[idx]
-        funcgoali=funcgoal[idx]
-        for j in eachindex(idx)
-            difflength=maxlength-length(funcnamei[j])
-            blk=repeat(" ",difflength)
-            print("   "*funcnamei[j]*blk)
-            println(" - ",funcgoali[j])
+        for i in eachindex(themes)
+            printstyled(uppercase(themes[i]),color=:blue)
+            println()
+            idx=findall(isequal.(functhem,themes[i]))
+            funcnamei=funcname[idx]
+            funcgoali=funcgoal[idx]
+            for j in eachindex(idx)
+                difflength=maxlength-length(funcnamei[j])
+                blk=repeat(" ",difflength)
+                print("   "*funcnamei[j]*blk)
+                println(" - ",funcgoali[j])
+            end
         end
     end
 

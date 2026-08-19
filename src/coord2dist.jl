@@ -31,27 +31,13 @@ When st=true, the condition ndim>1 must be true.
 
 ### Examples
 
-* When st=false (default value), compute Euclidean distances (in 2D)
-
+* When st=false (default value), compute Euclidean distances (in 2D here)
 ```julia-repl
-julia> c=[1 0; 2 0 ; 2 1]; D=coord2dist(c,c)
-3×3 Matrix{Float64}:
- 0.0      1.0  1.41421
- 1.0      0.0  1.0
- 1.41421  1.0  0.0
+julia> c=[1 0; 2 0 ; 2 1]; D=coord2dist(c,c); display(D);
 ```
 * When st=true, compute Euclidean distances (in 1D) and time increments
-
 ```julia-repl
 julia> c=[1 0; 2 0 ; 2 1]; D=coord2dist(c,c); (Ds,Dt)=coord2dist(c,c,st=true); display(Ds); display(Dt);
-3×3 Matrix{Float64}:
- 0.0  1.0  1.0
- 1.0  0.0  0.0
- 1.0  0.0  0.0
-3×3 Matrix{Float64}:
- 0.0  0.0  1.0
- 0.0  0.0  1.0
- 1.0  1.0  0.0
 ```
 
 ### Dates & authors

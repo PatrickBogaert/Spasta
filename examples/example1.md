@@ -10,6 +10,8 @@
 [example 3](./example3.md)&nbsp;| 
 [example 4](./example4.md)&nbsp;| 
 [example 5](./example5.md)&nbsp;| 
+[example 6](./example6.md)&nbsp;| 
+[example 7](./example7.md)&nbsp;| 
 
 ## Exploratory data analysis (example 1)
 
@@ -17,7 +19,8 @@ In this first example, the user is invited to get familiar with few functions fo
 
 ### Loading data
 
-Let us first load the [Belgian temperature](../datasets/index.md#belgian-temperature) dataset (please copy the commands after the `julia>` prompt and paste them in the interactive command-line REPL):
+[&uarr;](#top)
+Let us first load the [Belgian temperature](../datasets/index.md#belgian-temperature) dataset:
 ```julia
 julia> filepath=datasetpath("BelgianTemp.csv");
        (df,M,head)=csv2cleandata(filepath);
@@ -33,6 +36,7 @@ julia> c=M[:,2:3]/1000; alt=M[:,4]; temp=M[:,5];
 
 ### Getting information about data
 
+[&uarr;](#top)
 We can get a summary of the most essential statistics separately for each variable:
 ```julia
 julia> datastats(c,alt;verb=true);
@@ -54,6 +58,7 @@ Using either (`cz`,`z`,`idx`) or using separately (`c`,`alt`) and (`c`,`temp`), 
 
 ### Vizualizing data
 
+[&uarr;](#top)
 Let us explore the spatial organization of `temp`. We will defining first some general information about our various figures:
 ```julia
 julia> kwargs=(title="Temperature",aspect_ratio=:equal, 
@@ -72,8 +77,8 @@ julia> h=plot(;kwargs...);             # this creates first an empty plot
 ```
 where `h` is a Plots object that can be modified afterwards if needed. Coming back now to the distribution of the `temp` values, their histogram is obtained with
 ```julia
-julia> h=histogram(temp;xlabel="Temperature [°C]",legend=false);  # this is a Plots object
-       display(h);   # this displays the object
+julia> h=histogram(temp;xlabel="Temperature [°C]",legend=false);  # h is a Plots object
+       display(h);   # this displays the object h
 ``` 
 while the box-plot and the quantile-quantile plot are obtained with
 ```julia
@@ -88,4 +93,5 @@ for evidencing the negative linear relationship between `temp` and `alt`.
 
 ### Going further
 
+[&uarr;](#top)
 The main graphical functions have been illustrated above. See also `histscaled()` for density-scaled histograms. Other useful functions for data manipulations are available too. Use the regular `?` help in Julia REPL for accessing the documentation about `decluster()`, `utm()`, `boxcox()`, `yeojohnson()`, `coll2czidx()`, `czidx2coll()`, `datamerge()`, `datapurge()`, `duplicate()`.

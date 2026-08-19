@@ -1,11 +1,11 @@
-# Utilities : coll2czidx - reshape collocated information to triplet
+# Data : coll2czidx - reshape collocated information to triplet
 
 """
     (cvec,zvec,idx)=coll2czidx(c,Z)
 
 Reshape collocated information to a (c,z,idx) triplet. 
 
-See also the `czidx2coll` function for the reverse operation that 
+See also the `czidx2coll()` function for the reverse operation that 
 reshapes the (c,z,idx) triplet to collocated information.
 
 ### Arguments and returns

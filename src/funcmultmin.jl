@@ -24,7 +24,7 @@ the result.
 * r : scalar -- initial scaling factor for the search pattern (see algo below ; default value is 0.2)
 * tol : scalar -- maximum admissible error for the location (see algo below ; default value is 1e-6)
 * nit : scalar -- maximum number of iterations before stopping the search algorithm (default value is 200)
-* verb : boolean -- verbose mode ; if true, print the results at each iteration (default value is false)
+* verb : boolean -- verbose mode; if true, print the results at each iteration (default value is false)
 * algo : string -- algorithm used for the minimization (default value is "neldermead")
     * algo="neldermead" : use the Nelder-Mead simplex algorithm [1,2], with ndim+1 function evaluations 
       by iteration, where r is the scaling factor for the initial simplex (defined as a fraction of xi),  
@@ -99,7 +99,7 @@ end
 """
     _neldermead(...)
 
-Undocumented function used by the `funcmultmin` function only.
+Undocumented function used by the `funcmultmin()` function only.
 Arguments and returns are the same as for `funcmultmin`.
 
 """
@@ -235,7 +235,7 @@ end
 """
     _factorialstar(...)
 
-Undocumented function used by the `funcmultmin` function only.
+Undocumented function used by the `funcmultmin()` function only.
 Arguments and returns are the same as for `funcmultmin`.
 
 """
@@ -287,7 +287,7 @@ function _factorialstar(f,xi,argsf...;r,tol,nit,verb,kwargsf...)
         end
 
         if verb==true
-            printstyled("funcmultmin [factorialstar] - iter n° ",it,"\n";color = :blue)
+            printstyled("funcmultmin [factorialstar] - iter ",it,"\n";color = :blue)
             println("x=$x0")
             println("f(x)=$fx0  error=$r")
         end

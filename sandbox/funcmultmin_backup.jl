@@ -23,7 +23,7 @@ using other initial guess values if there are any doubts about the result.
 * r : scalar -- radius for the search pattern, defined as a fraction of xi (default value is 0.2)
 * tol : scalar -- maximum absolute estimation error for the location (default value is 1e-4)
 * nit : scalar -- maximum number of iterations before stopping the search algorithm (default value is 200)
-* verb : boolean -- verbose mode ; if true, print the results at each iteration (default value is false)
+* verb : boolean -- verbose mode; if true, print the results at each iteration (default value is false)
 
 The nit value is multiplied by ndim, as the number of iterations needed to reach the minimum 
 of a ndim-variate function is expected to increase with ndim. Note too that value of r can 

@@ -4,16 +4,16 @@
     (A,hnew)=coregfit(D,VaCo,O,modname,modpar;tol=1e-6,nit=50,verb=false,h=missing)
 
 Estimate the Linear Model of Coregionalization (LMC) from a set of
-(cross-)(co)variograms estimates as returned by the `coreg` function.
+(cross-)(co)variograms estimates as returned by the `coreg()` function.
 The algorithm is an iterative minimization of a weighted least squares 
 error loss function. See [1] for more information.
 
-The `coregfit` and `coreg` functions are usually intended to be run in a row.
+The `coregfit()` and `coreg()` functions are usually intended to be run in a row.
 When using covariograms models, `coregfit` might mutate the D,VaCo,O 
 arguments in specific circumstances that depend on the models and on the 
 collocated properties for the variables. If any change is done for the 
-covariogram models in modname, do run again the `coreg` function prior 
-to running the `coregfit` function for avoiding potential issues. 
+covariogram models in modname, do run again the `coreg()` function prior 
+to running the `coregfit()` function for avoiding potential issues. 
 
 ### Arguments and returns
 
@@ -29,7 +29,7 @@ to running the `coregfit` function for avoiding potential issues.
 * A : vector (k)-- positive definite arrays (nv,nv) that encode the (co)variances
 * hnew : object -- new handle to the plot for subsequent use (only if h is not missing)
 
-See the `coreg` function for a detailed description of the D,VaCo,O arguments. See the `model`
+See the `coreg()` function for a detailed description of the D,VaCo,O arguments. See the `model()`
 function for a detailed description of the (modname,modpar) arguments.
 
 The A vector is encoding the dependence between the nv variables in the multivariate case. 
@@ -44,14 +44,14 @@ can be extracted from A and modpar with [[A[1][i,j],modpar[1][2:end]],...,[A[k][
 Note that for cross-covariogram models, a nugget effect cannot be directly estimated if there 
 are no collocated values. This is checked and an error message is returned if "nugC" is included 
 in modname while a pair of variable (i,j) has no collocated values, i.e., when VaCo[i,j][1] is missing. 
-See also the `crosscovariogram` function for more information about collocated values.
+See also the `crosscovariogram()` function for more information about collocated values.
 
 ### Optional arguments
 
 * tol : scalar -- maximum relative difference for estimates for two successive iterations (default value is 1e-6)
 * nit : scalar -- maximum number of iterations before stopping the search algorithm (default value is 50)
-* verb : boolean -- verbose mode ; if true, print the results at each iteration (default value is false)
-* h : object -- handle to the plot coming from the `coreg` function (default value is missing)
+* verb : boolean -- verbose mode; if true, print the results at each iteration (default value is false)
+* h : object -- handle to the plot coming from the `coreg()` function (default value is missing)
 
 The relative difference of estimates for two successive iterations is computed as the
 ratio of the Frobenius norm of the A's differences between two successive iterations and
@@ -65,8 +65,8 @@ and a new handle hnew is returned.
 
 ### Examples
 
-* The `coregfit` function is intimately linked to the `coreg` function, as the returns 
-  for `coreg` are part of the arguments for `coregfit`. 
+* The `coregfit()` function is intimately linked to the `coreg()` function, as the returns 
+  for `coreg()` are part of the arguments for `coregfit()`. 
 
 ### References
 
@@ -321,7 +321,7 @@ end
 """
     _coregfitmodel(...)
 
-Undocumented function used by the `coregfit` function only.
+Undocumented function used by the `coregfit()` function only.
 
 """
 function _coregfitmodel(D,modname,modpar,A)
@@ -370,7 +370,7 @@ end
 """
     _coregfitplot(...)
 
-Undocumented function used by the `coregfit` function only.
+Undocumented function used by the `coregfit()` function only.
 
 """
 function _coregfitplot(D,VaCo,A,modname,modpar,h)

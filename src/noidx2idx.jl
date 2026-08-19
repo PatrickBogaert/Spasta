@@ -1,4 +1,4 @@
-# Utilities : noidx2idx - stack vertically arrays/vectors of coordinates/values
+# Data : noidx2idx - stack vertically arrays/vectors of coordinates/values
 
 """
     (c,z,idx)=noidx2idx(c1,z1,c2,z2,more...)

@@ -1,6 +1,6 @@
 name = "Spasta"
 uuid = "a5fff2a2-ba9f-455d-9beb-1bb98002c8c3"
-version = "0.1.0"
+version = "0.2.0"
 authors = ["Patrick Bogaert"]
 
 [deps]

@@ -23,7 +23,7 @@ return co with same dimensions.
 
 As this model is infinitely differentiable, it can yield poorly conditioned 
 covariance matrix. As a regularization trick, consider combining it with 
-a small amount of space-time nugget effect (see the `nugCST` function). 
+a small amount of space-time nugget effect (see the `nugCST()` function). 
 
 ### Examples
 

@@ -11,7 +11,7 @@ This simulation method is especially recommended for simulating random vectors
 over a large set of coordinates, as it does not involve a large amount of memory 
 requirement thanks to the sequential approach. For obvious efficiency reasons, 
 the same shuffling is used for all simulations if several of them are required. 
-See also the `simuchol` function for an alternative simulation algorithm.
+See also the `simuchol()` function for an alternative simulation algorithm.
 
 ### Arguments and returns
 
@@ -22,7 +22,7 @@ See also the `simuchol` function for an alternative simulation algorithm.
 * nmax : scalar -- maximum number of closest locations to consider at each simulation step
 * z : vector (n) -- simulated values at coordinates c
 
-See the `model` function for details about the covariogram model names 
+See the `model()` function for details about the covariogram model names 
 and parameters encoding in modname and modpar. This function requires that 
 modname only contains covariogram models.
 
@@ -41,7 +41,7 @@ values for nmax and dmax directly impact the speed of the algorithm.
 * sc : scalar -- scaling factor used when st=true, so that space-time distance is 
        now d=ds+sc*dt, with ds the spatial Euclidean distance, dt the time increment, 
        and d<=dmax to be fulfilled (default value is missing)
-* verb : boolean -- verbose mode ; if true, print the progression (default value is false)
+* verb : boolean -- verbose mode; if true, print the count of simulated values (default value is false)
 
 Do note that sc is only used here for the selection of the space-time neighbourhood 
 in combination with dmax and nmax, while spatial distances and time increments are
@@ -53,19 +53,19 @@ corresponds to one simulated random vector.
 The idx vector can contain any mixture of positive integer values ranging from 1 to nv, 
 where nv is the number of variables involved in the multivariate case.
 
-See the `coregfit` function for more details about the way A is encoding the dependence
+See the `coregfit()` function for more details about the way A is encoding the dependence
 between the nv variables in the multivariate case. The first parameter (i.e., the variance)
 of (the possibly nested) (co)variogram model as specified in modpar is thus 
 neglected, as the variance/covariance values are now encoded in A.
 
 ### Examples
 
-* See the `simuchol` function for some examples ; this function only uses dmax and nmax
+* See the `simuchol()` function for some examples ; this function only uses dmax and nmax
   as additional arguments.
 
 ### Dates & authors
 
-* Modified July 15, 2026 -- Created March 16, 2026
+* Modified August 10, 2026 -- Created March 16, 2026
 * Patrick Bogaert
 
 """
@@ -113,6 +113,10 @@ function simuseq(c,modname,modpar,dmax,nmax;nsim=1,idx=missing,A=missing,st=fals
 
     for i in 1:n-1
 
+        if verb==true
+            printcount(i+1,n;msg="simuseq")
+        end
+
         c0=c[i+1,:]                                     # set ith+1 shuffled location as target c0
         c0=reshape(c0,1,:)                              # make sure this is 1 by ndim array (ndim not specified)
         (inn,d)=neighbours(c0,c[1:i,:],dmax,nmax;st,sc) # identify neighbourhood of c0
@@ -154,12 +158,6 @@ function simuseq(c,modname,modpar,dmax,nmax;nsim=1,idx=missing,A=missing,st=fals
 
         else
             z[i+1,:]=randn(1,nsim)*sqrt(K00)  # random draws from marginal Gaussian
-        end
-        
-        ### Display progression if requested
-
-        if verb==true
-            printstyled("simuseq - location $(i+1)/$n \n";color = :blue)
         end
 
     end

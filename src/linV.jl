@@ -17,7 +17,7 @@ The function operates on scalar, vector and array of any dimensions for
 d and will return va of same dimensions.
 
 Note that the linear variogram is a special case of the power variogram model. 
-See the `powV` function.
+See the `powV()` function.
 
 ### Examples
 

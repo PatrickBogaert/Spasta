@@ -5,8 +5,8 @@
 
 Method-of-moments covariogram estimation from a sample of a spatial 
 random variable in any dimension. For regularly spaced values in 1D, 
-see  the much faster `covariogram1D` function. For large data sets, see 
-the less demanding `cz2vaco` function.
+see  the much faster `covariogram1D()` function. For large data sets, see 
+the less demanding `cz2vaco()` function.
 
 ### Arguments and returns
 
@@ -48,7 +48,7 @@ julia> c=rand(100,2); z=randn(100); cl=collect(0:0.05:0.5);
        (d,co,o)=covariogram(c,z,cl,disp=true); display([d co o]);
 ```
 
-See also the `pairsplot2D` function for some examples about the use of amin and amax.
+See also the `pairsplot2D()` function for some examples about the use of amin and amax.
 
 ### Dates & authors
 

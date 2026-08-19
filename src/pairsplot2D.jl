@@ -1,7 +1,7 @@
 # Plots : pairsplot2D - plot pairs of points for intervals of distance and angle in 2D
 
 """ 
-    (idx1,idx2,h)=pairsplot2D(c,dmin,dmax;amin=missing,amax=missing)
+    (idx1,idx2,h)=pairsplot2D(c,dmin,dmax;amin=missing,amax=missing,kwargsplot...)
 
 Plot the pairs of points separated by an Euclidean distance (and 
 possibly with an angle) that belongs to a specified interval, and 
@@ -26,6 +26,10 @@ in c that corresponds to one of the pair.
 
 * amin : scalar -- minimum angle (in degrees) for the pairs of points (default value is missing)
 * amax : scalar -- maximum angle (in degrees) for the pairs of points (default value is missing)
+* kwargsplot : named tuple -- optional keywords attributes for the plot (default value is [])
+
+This function uses the default GR backend for the Plots package. Type `plotattr(:Plot)` 
+for a list of existing attributes.
 
 For the pairs selection, the angle interval is open on the left 
 and closed on the right, i.e. (amin,amax], with amin,amax in [-90°,90°].
@@ -69,11 +73,11 @@ julia> dmin=0; dmax=0.25; amin=70; amax=-70; pairsplot2D(c,dmin,dmax;amin,amax);
 
 ### Dates & authors
 
-* Modified April 23, 2026 -- Created March 01, 2026
+* Modified August 17, 2026 -- Created March 01, 2026
 * Patrick Bogaert
 
 """ 
-function pairsplot2D(c,dmin,dmax;amin=missing,amax=missing)
+function pairsplot2D(c,dmin,dmax;amin=missing,amax=missing,kwargsplot...)
 
     ### Do unit tests and get dimensions
 
@@ -131,17 +135,15 @@ function pairsplot2D(c,dmin,dmax;amin=missing,amax=missing)
 
     ### Plot pairs
 
+    h=plot(;kwargsplot...)
     if nOK==0
         @warn("pairsplot2D : no pairs of points exist for these distance and angle intervals.")
-        h=scatter(
+        scatter!(h,
             c[:,1],c[:,2],
-            markercolor=:blue,
-            alpha=0.5,
-            legend=false
+            legend=false,
         )
         display(h)
     else
-        h=plot()
         for i in 1:nOK
             plot!(h,
                 [c[idx1[i],1];c[idx2[i],1]],[c[idx1[i],2];c[idx2[i],2]],
@@ -151,8 +153,10 @@ function pairsplot2D(c,dmin,dmax;amin=missing,amax=missing)
         end
         scatter!(h,
             c[:,1],c[:,2],
-            markercolor=:red,
-            legend=false
+            legend=false,
+            marker=:circle,
+            markersize=4,
+            markercolor=:red
         )
         display(h)
     end

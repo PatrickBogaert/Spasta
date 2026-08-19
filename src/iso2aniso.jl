@@ -6,7 +6,7 @@
 Convert back coordinates from an isotropic space to an anisotropic space in 2D
 or 3D, so that circles and spheres are converted back to ellipses and ellipsoids,
 respectively. This function is applying the inverse transformation as done by 
-the `aniso2iso` function, so that angles and ratios are those specified for the 
+the `aniso2iso()` function, so that angles and ratios are those specified for the 
 initial transform when using `aniso2iso`.
 
 ### Arguments and returns

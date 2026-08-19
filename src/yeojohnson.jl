@@ -16,20 +16,20 @@ values drawn from an unspecified distribution.
 
 * Apply the transform to a lognormally distributed sample of 1000 values :
 ```julia-repl
-julia> z=exp.(randn(1000)-1); zyeo=yeojohnson(z,-1);
+julia> z=exp.(randn(1000) .- 1); zyeo=yeojohnson(z,-1);
 ```
 
 * The transform is monotonic and can be inverted. The following call of the 
-  inverse transform (see the `yeojohnsoninv` function) yields values that are 
+  inverse transform (see the `yeojohnsoninv()` function) yields values that are 
   identical to the original ones (up to the rounding errors) :
 ```julia-repl
 julia> zz=yeojohnsoninv(zyeo,-1); display([z zz])
 ```
 
 * Estimate the value of the power so that the skewness of the sample is as  
-  close as possible to 0 (see the `bowleygalton` and `funcsolve` functions) : 
+  close as possible to 0 (see the `bowleygalton()` and `funcsolve()` functions) : 
 ```julia-repl
-f=(pow,z)->bowleygalton(yeojohnson(z,pow)); a=-3; b=1; powest=funcsolve(f,a,b,z)
+julia> f=(pow,z)->bowleygalton(yeojohnson(z,pow)); a=-5; b=1; powest=funcsolve(f,a,b,z)
 ```
 
 ### References

@@ -1,7 +1,7 @@
 # Prediction : krigingME - predict using kriging with measurement errors
 
 """ 
-    (zk,vk)=krigingME(ck,c,z,v,modname,modpar,dmax,nmax;poly=0,idxk=missing,idx=missing,A=missing,filtmean=true,filtmod=missing,st=false,sc=missing)
+    (zk,vk)=krigingME(ck,c,z,v,modname,modpar,dmax,nmax;poly=0,idxk=missing,idx=missing,A=missing,filtmean=true,filtmod=missing,st=false,sc=missing,verb=false)
 
 Kriging prediction by accounting for measurement errors (ME). This 
 function requires that modname only contains covariogram models.
@@ -20,10 +20,10 @@ function requires that modname only contains covariogram models.
 * vk : vector (nk) -- variances of predicted values 
 
 Except for the additional v argument, this function uses the same arguments
-and returns as the `kriging.m` function. Do refer to `kriging.m` for some 
+and returns as the `kriging()` function. Do refer to `kriging()` for some 
 additional information about them.
 
-As a special case, when v is a null vector, the `krigingME.m` and `kriging.m` 
+As a special case, when v is a null vector, the `krigingME()` and `kriging()` 
 functions yield exactly the same result. However, this does not hold true when 
 v[i] is different from 0, as it then acts as a regularization at corresponding
 location c[i,:]. The effect of v should not be mistaken with the classical 
@@ -43,9 +43,10 @@ nugget effet. See [1,2] for more details.
 * sc : scalar -- scaling factor used when st=true, so that space-time distance is 
        now d=ds+sc*dt, with ds the spatial Euclidean distance, dt the time increment, 
        and d<=dmax to be fulfilled (default value is missing)
+* verb : boolean -- verbose mode; if true, print the count of predicted values (default value is false)
 
-this function uses the same optional arguments as the `kriging.m` function. Do refer 
-to `kriging.m` for some additional information about them.
+This function uses the same optional arguments as the `kriging()` function. Do refer 
+to `kriging()` for some additional information about them.
 
 ### Examples
 
@@ -79,11 +80,11 @@ julia> (zk_krig,_)=kriging(ck,c,z,modname,modpar,dmax,nmax);
 
 ### Dates & authors
 
-* Modified July 14, 2026 -- Created June 08, 2026
+* Modified August 10, 2026 -- Created June 08, 2026
 * Patrick Bogaert
 
 """ 
-function krigingME(ck,c,z,v,modname,modpar,dmax,nmax;poly=0,idxk=missing,idx=missing,A=missing,filtmean=true,filtmod=missing,st=false,sc=missing)
+function krigingME(ck,c,z,v,modname,modpar,dmax,nmax;poly=0,idxk=missing,idx=missing,A=missing,filtmean=true,filtmod=missing,st=false,sc=missing,verb=false)
 
     ### Do unit tests and get dimensions
 
@@ -161,6 +162,10 @@ function krigingME(ck,c,z,v,modname,modpar,dmax,nmax;poly=0,idxk=missing,idx=mis
     ### Loop over prediction locations
 
     for i in 1:nk
+
+        if verb==true 
+            printcount(i,nk;msg="krigingME")
+        end
 
         c0=ck[i,:]          # extract coordinates of ith prediction location
         c0=reshape(c0,1,:)  # make sure this is 1 by ndim array (ndim not specified)

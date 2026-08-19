@@ -9,7 +9,7 @@ subplots are the scatter plots for each pair of variables by using their
 collocated values only.
 
 All coordinates and values need to be provided as a single array and vector
-whatever the number of variables. See the `noidx2idx` function for merging 
+whatever the number of variables. See the `noidx2idx()` function for merging 
 coordinates and values of several variables as a single set of coordinates, 
 values and index.
 

@@ -10,7 +10,7 @@ When there are several variables, values are standardized by subtracting means
 and scaling to unit variances, so that the same scale for the circles is used
 for all of them. 
 
-If needed, see the `noidx2idx` function for converting pairs of (ci,zi) 
+If needed, see the `noidx2idx()` function for converting pairs of (ci,zi) 
 coordinates and values for distinct variables to single array of coordinates, 
 vector of values and index.
 

@@ -35,7 +35,7 @@ returns.
 
 ### Examples
 
-* The `datastats` function checks and possibly fixes the (c,z,idx) arguments 
+* The `datastats()` function checks and possibly fixes the (c,z,idx) arguments 
   with the following call : (c,z,idx,n,ndim)=UT_czidx("datastats",c,z,idx,st).
 
 ### Dates & authors

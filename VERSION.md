@@ -4,7 +4,16 @@
 
 # [&uarr;](./README.md) Spasta.jl - Version history
 
-## 0.1.0 (August 5, 2026)
+## 0.2.0 (August 19, 2026)
+
+* `BDF2ME()` and `BDFgauss()` functions added in **src** for Bayesian data fusion (BDF)
+* `codeblocks()` function added in **src** for parsing blocks of code inside a file
+* `VirginiaWater_Ca.csv` and `VirginiaWater_pH.csv` added in **datasets**
+* `example6.md` and `example7.md` added in **examples** for `krigingME()` and BDF
+* optional `verb` argument added for all **PREDICTION** functions; see `content()` for a list
+* major typos fixed in `example2.md` (possibly prevented other examples to work as expected)
+* few minor tweaks and fixes in various functions and docstrings
+
+## 0.1.0 (August 05, 2026)
 
 Initial release of a fully functional and documented version of the unregistered package. Next versions are expected to add additional stochastic prediction methods and space-time analysis tools.
-

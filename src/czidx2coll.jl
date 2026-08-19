@@ -1,4 +1,4 @@
-# Utilities : czidx2coll - extract the subset of collocated information for a set of variables
+# Data : czidx2coll - extract the subset of collocated information for a set of variables
 
 """
     (csub,Zsub,idxnum)=czidx2coll(c,z,idx)
@@ -6,13 +6,13 @@
 Extract the subset of collocated coordinates and values for a set 
 of variables. 
 
-See also the `coll2czidx` function for the reverse operation that 
+See also the `coll2czidx()` function for the reverse operation that 
 reshapes collocated information to a (c,z,idx) triplet.
 
 If only separate pairs of (ci,zi)' coordinates and values are at hand 
-for each variable, see the `noidx2idx` function for merging them first. 
+for each variable, see the `noidx2idx()` function for merging them first. 
 Duplicate coordinates for a same variable are not handled and generate 
-an error. See, e.g., the `datamerge` function for removing them first.
+an error. See, e.g., the `datamerge()` function for removing them first.
 
 ### Arguments and returns
 
@@ -21,7 +21,7 @@ an error. See, e.g., the `datamerge` function for removing them first.
 * idx : vector (n) -- positive integer values for indexing the nv variables in z
 * csub : array (nsub,ndim) -- subset of collocated coordinates (with nsub<n)
 * Zsub : array (nsub,nv) -- collocated values for the various variables
-* idxnum : vector (nv) -- idx n°'s for the columns in Zsub
+* idxnum : vector (nv) -- idx numbers for the columns in Zsub
 
 The ith column in Zsub corresponds to the subset of values for the ith
 variable that share the same coordinates with all other variables, and
@@ -30,12 +30,12 @@ Variables that are not collocated with any other variable will not appear
 in the returned Zsub array.
 
 Normally, idx contains contiguous integer values ranging from 1 to nv, that 
-refer to the variable n°'s. The case of possibly missing n°'s is handled
-and generates a warning. See the `noidx2idx` function for situations where 
-missing n°'s could happen.
+refer to the variable numbers. The case of possibly missing idx numbers is 
+handled and generates a warning. See the `noidx2idx()` function for situations 
+where missing numberss could happen.
 
 In all cases, idxnum gives the correspondence between the columns of Zsub 
-and the index n°'s.
+and the index numbers.
 
 ### Examples
 
@@ -49,7 +49,7 @@ julia> c1=rand(4,2); c2=[c_coll;rand(2,2)]; c3=[rand(2,2);c_coll]; c=[c1;c2;c3]
        z=rand(12); u=Int.(ones(4)); idx=[u;2*u;3*u]; display([c z idx])
 ```
 
-* Extract now relevant information for c_coll locations (only in variables n°2 and n°3) :
+* Extract now relevant information for c_coll locations (only in variables 2 and 3) :
 ```julia-repl 
 julia> (csub,Zsub,idxnum)=czidx2coll(c,z,idx); display([csub Zsub]); display(idxnum);
 ```
@@ -72,17 +72,17 @@ function czidx2coll(c,z,idx)
 
     (c,z,idx,_,_)=UT_czidx("czidx2coll",c,z,idx,[])
 
-    nv=unique(idx)      # get all existing variables n°s 
+    nv=unique(idx)      # get all existing variables numbers 
     nv=sort(nv)         # sort them in ascending order
     nvtot=length(nv)    # total number of existing variables
     idxnum=nv           # set idxnum content for return
 
-    ### Check for contiguous variable n°'s
+    ### Check for contiguous variable numbers
 
     diffnv=diff(nv)
 
     if (min(nv...)!==1) || (max(diffnv...)!==1)
-        @warn("czidx2coll : variable n°'s from 1 to $(max(nv)) are not all present ; see idxnum.")
+        @warn("czidx2coll : variable numbers from 1 to $(max(nv)) are not all present ; see idxnum.")
     end
 
     ### Check for duplicate coordinates on a per variable basis
@@ -105,7 +105,7 @@ function czidx2coll(c,z,idx)
     z=z[idxcoll]
     idx=idx[idxcoll]
 
-    nv=unique(idx)      # get all existing variables n°s 
+    nv=unique(idx)      # get all existing variable numbers 
     nv=sort(nv)         # sort them in ascending order
     nvtot=length(nv)    # total number of existing variables
     idxnum=nv           # set idxnum content for return
