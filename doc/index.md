@@ -21,7 +21,7 @@
 * estimate spatial and temporal dependence with various statistical tools;
 * proposes a large set of heuristic and stochastic prediction methods;
 * handles both conditional and unconditional stochastic simulation methods;
-* includes detailed documentation and illustrative examples for first-time users;
+* includes detailed documentation and illustrative examples for new users;
 * includes comprehensive low-level functions for building user-defined functions.
 
 As is, it covers the essential topics in spatial and space-time statistics and geostatistics. 
@@ -46,13 +46,13 @@ For purely spatial data, coordinates and values are jointly given as `(c,z)` for
 
 For space-time data, the last column of `c` corresponds to time instants. The distinction between the spatial and space-time cases is done using a boolean keyword argument `st=true` or `st=false` in functions where this distinction is relevant for a proper handling of the coordinates.
 
-When several variables are at hand (multivariate case), coordinates and values are jointly given as `(c,z,idx)`, where `idx` is an index vector of positive integer values that contain the variable numbers (i.e., each number refers to a variable) with same dimension as `z`. 
+When several variables are at hand (multivariate case), coordinates and values are jointly given as `(c,z,idx)`, where `idx` is an index vector of positive integer values that contains the variable numbers (i.e., each number refers to a variable) with same length as `z`. 
 
-As data formats are expected to differ depending on the origin of these data (e.g., coming from `*.csv` data files, from exports of other programs, etc.), several functions are dedicated to the reshaping of coordinates and values from and to this format; type `content();` in the Julia REPL and look for the **UTILITIES** section in the list.
+As data formats are expected to differ depending on the origin of these data (e.g., coming from `*.csv` data files, from exports of other programs, etc.), several functions are dedicated to the reshaping of coordinates and values from and to these formats; type `content();` in the Julia REPL and look for the **DATA** section in the list.
 
 ### Positional and kewords arguments
 
-For the functions in general (with very few exceptions), values/parameters that are mandatory and left to the user responsability are always provided as positional arguments (i.e., coordinates, values of a variable, etc.); default values are never assigned to these arguments. On the opposite, complementary values/parameters are provided as keywords arguments, with default values systematically assigned to them. The default `missing` assigment to an argument can thus be used when this argument is not relevant for the problem (e.g., as for `idx=missing` in the univariate case).
+For the functions in general (with very few exceptions), values/parameters that are mandatory and left to the user's responsability are always provided as positional arguments (i.e., coordinates, values of a variable, etc.); default values are never assigned to these arguments. On the opposite, complementary values/parameters are provided as keywords arguments, with default values systematically assigned to them. The default `missing` assigment to an argument can thus be used when this argument is not relevant for the problem (e.g., as for `idx=missing` in the univariate case).
 
 ## Package dependencies 
 
@@ -86,7 +86,7 @@ As an example, if the name of the new function is `mymodelV(d,v,r,k)`, the follo
 * `mymodelV(a*d,v,r,k) = mymodelV(d,v,r/a,k)`
 * `mymodelV(d,a*v,r,k) = a*mymodelV(d,v,r,k)`
 
-The function must return (co)variogram values that have the same type (i.e., Number, Vector or Array) and dimensions than the argument `d`.
+The function must return (co)variogram values that have the same type (i.e., Number, Vector or Array) and dimensions as the argument `d`.
 
 For space-time (co)variogram models, a strict harmonization is more difficult. However, as for purely spatial models, it is highly advised to respect some general rules too for ensuring full compatibility with other scripts that are using them. Currently, some space-time covariogram models have been included for the sake of illustration (again, type `content();` in the Julia REPL and look for the **MODELS** section in the list). Their names end with the letters `CST` (standing for Space-Time Covariogram) and with the following requirements for their arguments:
 
@@ -104,7 +104,7 @@ Doing stochastic predictions and simulations involves converting space(-time) co
 
 * `modname`: a vector of strings, where each string contains the name of a basic (co)variogram model as encoded in a dedicated function (see section before);
 * `modpar`: a vector of vectors, where each each inner vector contains the values of the parameters for the corresponding (co) variogram model as listed in `modname`;
-* `A`: in the multivariate case, a vector of positive definite arrays that encode the (co)variances matrices of the Linear Model of Coregionalization (LMC; see the `coregfit()` function for more details).
+* `A`: in the multivariate case, a vector of positive definite arrays that encode the (co)variances matrices of the Linear Model of Coregionalization (LMC); see the `coregfit()` function for more details.
 
 The content of the `modname`, `modpar` and `A` arguments covers a wide range of distinct cases, this including arbitrary combinations of the following ones:
 
@@ -164,7 +164,7 @@ is a purely spatial exponential covariogram, while
 * `modname="/gaussC"`
 * `modpar=[1.2,2,3]`
 
-is a purely temporal Gaussian covariogram. Both cases lead here to non valid (i.e. not positive definite) covariogram models, but doing so is relevant when purely spatial and temporal models are combined with other models (see next section).
+is a purely temporal Gaussian covariogram. Both cases lead here to non valid (i.e. not positive definite) space-time covariogram models, but doing so is relevant when purely spatial and temporal models are combined with other models (see next section).
 
 For a non-separable space-time model, the previous discussion is not relevant, of course, and one should thus directly refers to a dedicated function. For the sake of illustration, let us consider the `gaussCST()` function with parameters `v=1, rs=2, rt=3`. This gives
 
@@ -196,7 +196,7 @@ Similarly to the nested univariate spatial model, separable and non-separable sp
 * `modname=["expoC/nugC","expoC/gaussC"]`
 * `modpar=[[1.2,2],[1.2,2,3]]`
 
-Note that even if each single model is space-time separable, this is not the case for their sum. One could also sum separable models with non-separable models in the same way. Finally, is is worth noting that a nested model can also includes a combination of purely spatial and temporal models, thus leading to valid (i.e. positive definite) covariogram models with proper care. E.g., the following model is valid:
+Note that even if each single model is space-time separable, this is not the case for their sum. One could also sum separable models with non-separable models in the same way. Finally, is is worth noting that a nested model can also include a combination of purely spatial and temporal models, thus leading to valid (i.e. positive definite) space-time covariogram models if proper care is taken. E.g., the following model is valid:
 
 * `modname=["nugCST","expoC/","/spherC"]`
 * `modpar=[vnug,[vexpo,rexpo],[vspher,rspher]]`
@@ -215,4 +215,4 @@ where the values for the variances of the two models are stored in `A[1]` and `A
 
 ### A final warning about models validity
 
-Building meaningful spatial and space-time (co)variogram models is not necessarily a trivial task. When doing so, care should be taken  in order to get valid (i.e., (conditionally) positive definite) models at the hand. Checking for (co)variogram validity is out of the scope of **Spasta.jl**, and no unit testing has been designed for that task. Check carefully the way you space(-time) model is built and stick to well-documented approaches. If errors occur, do check first for common blunders: (i) covariogram and variogram models have been mixed, (ii) variograms are used at places where only covariograms can be used, and (iii) values for the parameters are not valid.
+Building meaningful spatial and space-time (co)variogram models is not necessarily a trivial task. When doing so, care should be taken to get valid models at the end. Checking for (co)variogram validity is out of the scope of **Spasta.jl**, and no unit testing has been designed for that task. Check carefully the way your space(-time) model is built and stick to well-documented approaches. If errors occur, do check first for common blunders: (i) covariogram and variogram models have been mixed, (ii) variograms are used in functions where only covariograms can be used, and (iii) values for the parameters are not valid.

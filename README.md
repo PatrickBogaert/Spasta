@@ -26,7 +26,7 @@ All functions that are listed are extensively documented. Use the regular `?` he
 
 ## Current development
 
-**Spasta.jl** is a fully functional and documented package, but it is currently not registered as an official Julia package as it currently undergoes a phase of testing prior to this registration. See the [versions history](./VERSION.md) for more details about the progress. Please report bugs, typos, comments and questions to patrick dot bogaert at uclouvain dot be.
+**Spasta.jl** is a fully functional and documented package. Currently, it is not registered as an official Julia package yet, as it undergoes a process of extensive testing. See the [versions history](./VERSION.md) for more details about the progress. Please report bugs, typos, comments and questions to patrick dot bogaert at uclouvain dot be.
 
 ## License and credits
 
