@@ -48,7 +48,8 @@ neglected, as the variance/covariance values are now encoded in A.
 
 ```julia-repl
 julia> c=collect(1:100); modname="expoC"; modpar=[1,10];
-       z=simuchol(c,modname,modpar); using Plots; plot(c,z,label="z");
+       z=simuchol(c,modname,modpar); 
+       using Plots; h=plot(c,z,label="z"); display(h);
 ```
 
 * Simulate now in 1D two correlated (rho=0.9) random vectors of values using an exponential covariogram (multivariate case) :
@@ -56,7 +57,7 @@ julia> c=collect(1:100); modname="expoC"; modpar=[1,10];
 ```julia-repl
 julia> n=size(c,1); u=Int.(ones(n)); idx=[u;2*u]; A=[1 0.9;0.9 1]; 
        z=simuchol([c;c],modname,modpar;idx,A); z1=z[1:n]; z2=z[n+1:2*n];
-       using Plots; plot(c,[z1 z2],label=["z1" "z2"]);
+       using Plots; h=plot(c,[z1 z2],label=["z1" "z2"]); display(h);
 ```
 
 ### Dates & authors

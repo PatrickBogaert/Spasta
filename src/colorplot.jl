@@ -19,7 +19,7 @@ vector of values and index.
 
 * c : array (n,2) -- coordinates at n locations 
 * z : vector (n) -- sample values at these locations
-* hnew : object -- new handle to the plot for subsequent use (only if h is not missing)
+* hnew : object -- handle to the (new) plot for subsequent use
 
 ### Optional arguments
 
@@ -41,22 +41,24 @@ from the following list (in that order) : `:circle, :rect, :utriangle, :dtriangl
 
 * Plot 50 random values at random 2D locations over the unit square :
 ```julia-repl
-julia> c=rand(50,2); z=randn(50); colorplot(c,z)
+julia> c=rand(50,2); z=randn(50); 
+       using Plots; h=colorplot(c,z); display(h);
 ```
 
 * Do the same with two markers for two sets of 25 values each :
 ```julia-repl
-julia> u=Int.(ones(25)); idx=[u;2*u]; colorplot(c,z;idx)
+julia> u=Int.(ones(25)); idx=[u;2*u]; 
+       h=colorplot(c,z;idx); display(h);
 ```
 
 * Do the same with another color gradient :
 ```julia-repl
-julia> colorplot(c,z;idx,color=:jet)
+julia> h=colorplot(c,z;idx,color=:jet); display(h);
 ```
 
 ### Dates & authors
 
-* Modified April 10, 2026 -- Created April 04, 2026
+* Modified August 24, 2026 -- Created April 04, 2026
 * Patrick Bogaert
 
 """ 
@@ -143,8 +145,6 @@ function colorplot(c,z;idx=missing,idxname=missing,h=missing,kwargsplot...)
             )
         end
     end
-            
-    display(hnew)
 
     ### Change backend to initial one
 

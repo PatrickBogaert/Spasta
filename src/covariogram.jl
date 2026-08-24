@@ -48,7 +48,7 @@ julia> c=rand(100,2); z=randn(100); cl=collect(0:0.05:0.5);
        (d,co,o)=covariogram(c,z,cl,disp=true); display([d co o]);
 ```
 
-See also the `pairsplot2D()` function for some examples about the use of amin and amax.
+See also the `pairsplot()` function for some examples about the use of amin and amax.
 
 ### Dates & authors
 

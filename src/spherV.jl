@@ -20,7 +20,8 @@ d and will return va of same dimensions.
 * Draw the variogram for v=r=1 :
 
 ```julia-repl
-julia> d=collect(0:0.05:2); va=spherV(d,1,1); using Plots; plot(d,va);
+julia> d=collect(0:0.05:2); va=spherV(d,1,1); 
+       using Plots; h=plot(d,va); display(h);
 ```
 
 ### Dates & authors

@@ -16,13 +16,10 @@ diagram.
 ### Examples
 
 * Transform a sample drawn from the uniform distribution :
-
 ```julia-repl
 julia> u=rand(100); z=qqgauss(u);
-       using Plots; scatter(z,u,xlabel="z",ylabel="u")
+       using Plots; h=scatter(z,u,xlabel="z",ylabel="u"); display(h);
 ```
-
-* y=sort(y);plot(qqgauss(y),y) : classical quantile-quantile plot for checking normality
 
 ### Dates & authors
 

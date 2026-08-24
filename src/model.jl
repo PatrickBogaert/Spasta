@@ -42,31 +42,36 @@ julia> d=collect(0:0.05:1);
 * Values for the nugget effect covariogram model with a variance equal to 1 :
 
 ```julia-repl
-julia> co=model(d,["nugC"],[1]); using Plots; plot(d,co);
+julia> co=model(d,["nugC"],[1]); 
+       using Plots; h=plot(d,co); display(h);
 ```
 
 * Same as above ; for a single model, a simplified syntax is accepted :
 
 ```julia-repl
-julia> co=model(d,"nugC",1); using Plots; plot(d,co);
+julia> co=model(d,"nugC",1); 
+       h=plot(d,co); display(h);
 ```
 
 * Values for the spherical variogram model with parameters (1,1) :
 
 ```julia-repl
-julia> va=model(d,"spherV",[1,0.5]); using Plots; plot(d,va);
+julia> va=model(d,"spherV",[1,0.5]); 
+       h=plot(d,va); display(h);
 ```
 
 * Value for nested nugget effect and exponential covariogram models :
 
 ```julia-repl
-julia> co=model(d,["nugC","expoC"],[1,[2,0.5]]); using Plots; plot(d,co);
+julia> co=model(d,["nugC","expoC"],[1,[2,0.5]]); 
+       h=plot(d,co); display(h);
 ```
 
 * Same as above with a single vector of parameters :
 
 ```julia-repl
 julia> co=model(d,["nugC","expoC"],[1,2,0.5];parvec=true);
+       h=plot(d,co); display(h);
 ```
 
 ### Dates & authors

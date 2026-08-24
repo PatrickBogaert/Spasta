@@ -43,7 +43,8 @@ julia> kwargs=(title="Calcium",legend=false,
                xlim=(6,32),ylim=(8,32),aspect_ratio=:equal,
                xlabel="Easting [km]",ylabel="Northing [km]",
                colorbar_title="mg/L");    
-       colorplot(c,z;markersize=6,kwargs...);
+       h=colorplot(c,z;markersize=6,kwargs...);
+       display(h);
 ```
 
 ### Creating a prediction grid
@@ -58,7 +59,7 @@ julia> x=collect(6:0.25:32); y=collect(8:0.25:32);
 and let us display the nodes of the grid `ck` with the locations `c` of the calcium measurements over it:
 ```julia
 julia> h=scatter(ck[:,1],ck[:,2];markershape=:+);   # display the prediction grid nodes
-       scatter!(h,c[:,1],c[:,2];kwargs...);         # add Ca locations on top of them
+       h=scatter!(h,c[:,1],c[:,2];kwargs...);       # add Ca locations on top of them
        display(h);                                  # display the object
 ```
 
@@ -137,7 +138,7 @@ julia> dmax=Inf; nmax=Inf;       # keep all values whatever their distance
        scatter!(h;title="Ca (LR; s=1.5, deg=[0 0;0 0])");  # add a title
        display(h);
 ```
-where `vk` are prediction variances as computed from the weighted regression. As seen from the comparison of the two last figures, it is clear that using LR with a zero-degree polynomial along both axes (i.e., a single constant) is fomally equivalent to KS. Differences between the two methods are only expected when polynomials of higher degrees are used.
+where `vk` are prediction variances as computed from the weighted regression. As seen from a comparison of the two last figures, it is clear that using LR with a zero-degree polynomial along both axes (i.e., a single constant) is fomally equivalent to KS. Differences between the two methods are only expected when polynomials of higher degrees are used.
 
 ### Going further
 

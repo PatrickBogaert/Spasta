@@ -27,7 +27,7 @@ surrounding locations.
 
 ```julia-repl
 julia> c=rand(10,2); w=decluster(c,2); 
-       using Plots; valplot(c,w);
+       using Plots; h=valplot(c,w); display(h);
 ```
 
 ### Dates & authors

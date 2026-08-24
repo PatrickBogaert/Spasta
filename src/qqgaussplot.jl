@@ -27,12 +27,13 @@ for a list of existing attributes.
 * Plot the diagram for a sample drawn from a Gaussian distribution with mean 
   and standard deviation equal to 1 and 2, respectively :
 ```julia-repl
-julia> y=randn(100)*2 .+1; qqgaussplot(y);
+julia> y=randn(100)*2 .+1; 
+       using Plots; h=qqgaussplot(y); display(h);
 ```
 
 ### Dates & authors
 
-* Modified April 21, 2026 -- Created April 20, 2026
+* Modified August 24, 2026 -- Created April 20, 2026
 * Patrick Bogaert
 
 """ 
@@ -100,8 +101,6 @@ function qqgaussplot(y;kwargsplot...)
         linestyle=:dash,
         linecolor=:teal
     )
-
-    display(h)
 
     ### Change backend to initial one
 

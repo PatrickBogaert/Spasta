@@ -3,7 +3,7 @@
 """
     hnew=valplot(c,z;idx=missing,idxname=missing,h=missing,fmt="%3.3g",kwargsfont...)
 
-Plot sample values as text at a set of 2D coordinates.   
+Plot sample values as text at a set of 2D coordinates.
 
 If needed, see the `noidx2idx()` function for converting pairs of (ci,zi) 
 coordinates and values for distinct variables to single array of coordinates, 
@@ -13,7 +13,7 @@ vector of values and index.
 
 * c : array (n,2) -- coordinates at n locations 
 * z : vector (n) -- sample values at these locations
-* hnew : object -- new handle to the plot for subsequent use (only if h is not missing)
+* hnew : object -- handle to the (new) plot for subsequent use
 
 ### Optional arguments
 
@@ -38,22 +38,24 @@ list (in that order) : `:blue, :orange, :green, :red, :purple, :brown, :pink, :g
 
 * Plot 20 random values at random 2D locations over the unit square :
 ```julia-repl
-julia> c=rand(20,2); z=randn(20); valplot(c,z)
+julia> c=rand(20,2); z=randn(20); 
+       using Plots; h=valplot(c,z); display(h);
 ```
 
 * Do the same with two colors for two sets of 10 values each :
 ```julia-repl
-julia> u=Int.(ones(10)); idx=[u;2*u]; valplot(c,z;idx)
+julia> u=Int.(ones(10)); idx=[u;2*u]; 
+       h=valplot(c,z;idx); display(h);
 ```
 
 * Do the same with a 45° text rotation :
 ```julia-repl
-julia> valplot(c,z;idx,rotation=45)
+julia> h=valplot(c,z;idx,rotation=45); display(h);
 ```
 
 ### Dates & authors
 
-* Modified April 10, 2026 -- Created April 05, 2026
+* Modified August 24, 2026 -- Created April 05, 2026
 * Patrick Bogaert
 
 """
@@ -162,8 +164,6 @@ function valplot(c,z;idx=missing,idxname=missing,h=missing,fmt="%3.3g",kwargsfon
         xlimits=(xlims(hnew)[1],xlims(hnew)[1]+1.1*range)   # set new range
     )
     
-    display(hnew)
-
     ### Change backend to initial one
 
     backend(backend_init)

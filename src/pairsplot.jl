@@ -1,11 +1,12 @@
-# Plots : pairsplot2D - plot pairs of points for intervals of distance and angle in 2D
+# Plots : pairsplot - plot pairs of points for intervals of distance and angle in 2D
 
 """ 
-    (idx1,idx2,h)=pairsplot2D(c,dmin,dmax;amin=missing,amax=missing,kwargsplot...)
+    (idx1,idx2,h)=pairsplot(c,dmin,dmax;amin=missing,amax=missing,kwargsplot...)
 
 Plot the pairs of points separated by an Euclidean distance (and 
 possibly with an angle) that belongs to a specified interval, and 
 return the indexes of the corresponding pairs of coordinates.
+Only 2D coordinates can be used.
 
 ### Arguments and returns
 
@@ -44,47 +45,52 @@ are handled for the angle a :
 * Let us first define a random set of 2D coordinates over the unit square :
 
 ```julia-repl
-julia> c=rand(50,2); using Plots; h0=scatter(c[:,1],c[:,2], label=false); display(h0);
+julia> c=rand(50,2); 
+       using Plots; h=scatter(c[:,1],c[:,2], label=false); display(h);
 ```
 
 * Select all possible pairs of points whatever the distance :
 
 ```julia-repl
-julia> dmin=0; dmax=Inf; pairsplot2D(c,dmin,dmax);
+julia> dmin=0; dmax=Inf; 
+       (idx1,idx2,h)=pairsplot(c,dmin,dmax); display(h);
 ```
 
 * Select all pairs with an angle of ± 20° around the horizontal axis :
 
 ```julia-repl
-julia> dmin=0; dmax=Inf; amin=-20; amax=20; pairsplot2D(c,dmin,dmax;amin,amax);
+julia> dmin=0; dmax=Inf; amin=-20; amax=20; 
+       (idx1,idx2,h)=pairsplot(c,dmin,dmax;amin,amax); display(h);
 ```
 
 * Select all pairs with an angle of ± 20° around the vertical axis :
 
 ```julia-repl
-julia> dmin=0; dmax=Inf; amin=70; amax=-70; pairsplot2D(c,dmin,dmax;amin,amax);
+julia> dmin=0; dmax=Inf; amin=70; amax=-70; 
+       (idx1,idx2,h)=pairsplot(c,dmin,dmax;amin,amax); display(h);
 ```
 
 * Same as above but only for distances in (0,0.25] :
 
 ```julia-repl
-julia> dmin=0; dmax=0.25; amin=70; amax=-70; pairsplot2D(c,dmin,dmax;amin,amax);
+julia> dmin=0; dmax=0.25; amin=70; amax=-70; 
+       (idx1,idx2,h)=pairsplot(c,dmin,dmax;amin,amax); display(h);
 ```
 
 ### Dates & authors
 
-* Modified August 17, 2026 -- Created March 01, 2026
+* Modified August 24, 2026 -- Created March 01, 2026
 * Patrick Bogaert
 
 """ 
-function pairsplot2D(c,dmin,dmax;amin=missing,amax=missing,kwargsplot...)
+function pairsplot(c,dmin,dmax;amin=missing,amax=missing,kwargsplot...)
 
     ### Do unit tests and get dimensions
 
-    (c,n,ndim)=UT_c("pairsplot2D",c,[])
+    (c,n,ndim)=UT_c("pairsplot",c,[])
 
     if ndim!==2
-        @error("pairsplot2D : coordinates are not in 2D.")
+        @error("pairsplot : only 2D coordinates can be used.")
         return
     end
 
@@ -106,7 +112,7 @@ function pairsplot2D(c,dmin,dmax;amin=missing,amax=missing,kwargsplot...)
     if !ismissing(amin) && !ismissing(amax)
 
         if abs(amin)>90 || abs(amax)>90
-            @error("pairsplot2D : angles are in degrees and must be in [-90°,90°].")
+            @error("pairsplot : angles are in degrees and must be in [-90°,90°].")
             return
         end
 
@@ -137,12 +143,11 @@ function pairsplot2D(c,dmin,dmax;amin=missing,amax=missing,kwargsplot...)
 
     h=plot(;kwargsplot...)
     if nOK==0
-        @warn("pairsplot2D : no pairs of points exist for these distance and angle intervals.")
+        @warn("pairsplot : no pairs of points exist for these distance and angle intervals.")
         scatter!(h,
             c[:,1],c[:,2],
             legend=false,
         )
-        display(h)
     else
         for i in 1:nOK
             plot!(h,
@@ -158,7 +163,6 @@ function pairsplot2D(c,dmin,dmax;amin=missing,amax=missing,kwargsplot...)
             markersize=4,
             markercolor=:red
         )
-        display(h)
     end
 
     ### Change backend to initial one

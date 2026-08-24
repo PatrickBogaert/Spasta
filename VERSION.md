@@ -4,6 +4,13 @@
 
 # [&uarr;](./README.md) Spasta.jl - Version history
 
+## 0.2.1 (August 24, 2026)
+
+* `polygonplot()` function added in **src** for masking areas on a plot
+* `pairsplot2D()` function deprecated and replaced with `pairsplot()` (same arguments)
+* automatic display disabled for all **PREDICTION** functions; see `content()` for a list
+* few minor tweaks and fixes in various examples, functions and docstrings
+
 ## 0.2.0 (August 19, 2026)
 
 * `BDF2ME()` and `BDFgauss()` functions added in **src** for Bayesian data fusion (BDF)

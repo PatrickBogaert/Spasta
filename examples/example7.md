@@ -27,6 +27,13 @@ julia> filepath=datasetpath("VirginiaWater_Ca.csv");
        filepath=datasetpath("VirginiaWater_pH.csv");
        (df,M2,head)=csv2cleandata(filepath); display(df);
 ```
+In parallel, let us load the polygon for the Virginia state border using the same projection:
+```julia
+julia> filepath=datasetpath("VirginiaPolygon.csv");
+       (df,B,head)=csv2cleandata(filepath);
+       border=B[:,1:2]; border=utm(border)/1000;
+       xborder=border[:,1]; yborder=border[:,2];
+```
 Let us build the correponding array of coordinates `c1,c2` for Ca and pH, along with the corresponding vectors of mean values `z1,z2`, standard deviations `s1,s2` and coefficients of variation `cv1,cv2`:
 ```julia
 julia> c1=M1[:,1:2]; z1=M1[:,5]; s1=M1[:,6]; cv1=s1./z1;  # variable 1 is Ca
@@ -39,12 +46,14 @@ As seen from a spatial plot, Ca values are much less numerous than pH values. Th
 julia> h=plot(); (width,height)=h[:size];   # get the default size of a plot
 
        kwargs=(aspect_ratio=:equal,         # set default attributes for the maps
-       xlim=(250,1000),ylim=(4050,4400),
+       xlim=(250,1010),ylim=(4050,4400),
        xlabel="Easting [km]",ylabel="Northing [km]",
        size=[1.8*width,1.2*height],
        left_margin=5mm,bottom_margin=5mm);
 
-       colorplot(c1,log.(z1 .+1);markersize=4,title="log(Ca+1)",kwargs...);
+       h=colorplot(c1,log.(z1 .+1);markersize=4,title="log(Ca+1)",kwargs...);
+       h=polygonplot(xborder,yborder,h);
+       display(h);
 ```
 From now on, we will work with the logarithm of the Ca values:
 ```julia
@@ -120,7 +129,9 @@ julia> cl=collect(0:2:100); disp=true;
 The parabolic behaviour for distances lower than 20 km is driven by the measurements that were mainly done along the same river segments in the northwestern area, as seen from the pairs of locations that are used to calculate this part of the variogram:
 ```julia
 julia> dmin=0; dmax=20;
-       pairsplot2D(c1_low,dmin,dmax;title="Distances in (0,20] km",kwargs...);
+       (_,_,h2)=pairsplot(c1_low,dmin,dmax;title="Distances in (0,20] km",kwargs...);
+       h2=polygonplot(xborder,yborder,h2);
+       display(h2);
 ```
 The log(Ca+1) values we have at hand cannot be considered as a representative sample over the state of Virginia. This prevents a sound estimation of the corresponding variogram. However, as log(Ca+1) and pH values are almost linearly related, a workaround is to use the pH variogram for modeling the spatial dependence of log(Ca+1) values, by substituting the sill of the pH variogram by the estimated variance of log(Ca+1):
 ```julia
@@ -160,6 +171,7 @@ julia> modname=["nugC","spherC"];
        h=heatmap(x,y,Z;
                  title="krigingME for log(Ca+1)",
                  colorbar_title="mg/L",kwargs...);
+       h=polygonplot(xborder,yborder,h;alphaout=1);
        display(h);
 ```
 Without surprise, this map is rather smooth as the number of locations where log(Ca+1) measurements are at hand is limited. The short extent of the spatial correlation (up to 30 km) does not allow either to do meaningful predictions in some parts of the state.
@@ -198,6 +210,7 @@ julia> dmax=30; nmax=25; verb=true;   # use at most the 25 closest locations
        h=heatmap(x,y,Z;
                  title="krigingME for E[log(Ca+1)|pH]",
                  colorbar_title="mg/L",kwargs...);
+       h=polygonplot(xborder,yborder,h;alphaout=1);
        display(h);
 ``` 
 

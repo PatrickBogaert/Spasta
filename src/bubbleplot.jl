@@ -18,7 +18,7 @@ vector of values and index.
 
 * c : array (n,2) -- coordinates at n locations 
 * z : vector (n) -- sample values at these locations
-* hnew : object -- new handle to the plot for subsequent use (only if h is not missing)
+* hnew : object -- handle to the (new) plot for subsequent use
 
 ### Optional arguments
 
@@ -40,22 +40,24 @@ from the following list (in that order) : `:blue, :orange, :green, :red, :purple
 
 * Plot 50 random values at random 2D locations over the unit square :
 ```julia-repl
-julia> c=rand(50,2); z=randn(50); bubbleplot(c,z)
+julia> c=rand(50,2); z=randn(50); 
+       using Plots; h=bubbleplot(c,z); display(h);
 ```
 
 * Do the same with two colors for two sets of 25 values each :
 ```julia-repl
-julia> u=Int.(ones(25)); idx=[u;2*u]; bubbleplot(c,z;idx)
+julia> u=Int.(ones(25)); idx=[u;2*u]; 
+       h=bubbleplot(c,z;idx); display(h);
 ```
 
 * Do the same with bigger bubbles :
 ```julia-repl
-julia> bubbleplot(c,z;idx,maxsize=40)
+julia> h=bubbleplot(c,z;idx,maxsize=40); display(h);
 ```
 
 ### Dates & authors
 
-* Modified April 14, 2026 -- Created April 05, 2026
+* Modified August 24, 2026 -- Created April 05, 2026
 * Patrick Bogaert
 
 """ 
@@ -164,8 +166,6 @@ function bubbleplot(c,z;idx=missing,idxname=missing,h=missing,maxsize=20,kwargsp
             )
         end
     end
-
-    display(hnew)
 
     ### Change backend to initial one
 

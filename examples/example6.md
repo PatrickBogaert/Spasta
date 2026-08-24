@@ -32,17 +32,26 @@ julia> c=M[:,1:2]; c=utm(c)/1000;   # coordinates are given in km
        z=M[:,5]; v=M[:,6].^2;
        n=length(z);
 ```
+In parallel, let us load the polygon for the Virginia state border using the same projection:
+```julia
+julia> filepath=datasetpath("VirginiaPolygon.csv");
+       (df,B,head)=csv2cleandata(filepath);
+       border=B[:,1:2]; border=utm(border)/1000;
+       xborder=border[:,1]; yborder=border[:,2];
+```
 As seen from a spatial plot, there are plenty of pH values that are covering the whole extent of the state of Virginia (except for the Chesapeake Bay area, an estuary located on the east border of the state):
 ```julia
 julia> h=plot(); (width,height)=h[:size];   # get the default size of a plot
 
        kwargs=(aspect_ratio=:equal,         # set default attributes for the maps
-       xlim=(250,1000),ylim=(4050,4400),
+       xlim=(250,1010),ylim=(4050,4400),
        xlabel="Easting [km]",ylabel="Northing [km]",
        size=[1.8*width,1.2*height],
        left_margin=5mm,bottom_margin=5mm);
 
-       colorplot(c,z;markersize=4,title="pH",kwargs...);
+       h=colorplot(c,z;markersize=4,title="pH",kwargs...);
+       h=polygonplot(xborder,yborder,h);
+       display(h);
 ```
 The `z` and `v` vectors are characterizing the distribution of pH values over time at the `c` locations. If we are interested by a purely spatial prediction of pH values which is as relevant as possible, we thus need to account for this temporal variability. Using the coefficient of variation CV (i.e., the ratio of the standard deviation to the mean), the relative importance of pH variability can be vizualized from a histogram:
 ```julia
@@ -90,6 +99,7 @@ julia> modname=["nugC","spherC"];
 
        Z=reshape(zk,ny,nx);
        h=heatmap(x,y,Z;title="kriging for pH",kwargs...);
+       h=polygonplot(xborder,yborder,h;alphaout=1);
        display(h);
 ```
 However, accounting for this variability is more relevant. This can be done using another approach known as kriging with measurement errors:
@@ -98,6 +108,7 @@ julia> (zkME,vkME)=krigingME(ck,c,z,v,modname,modpar,dmax,nmax;verb);
 
        Z=reshape(zkME,ny,nx);
        h=heatmap(x,y,Z;title="krigingME for pH",kwargs...);
+       h=polygonplot(xborder,yborder,h;alphaout=1);
        display(h);
 ```
 Although the resulting prediction maps might look similar at the first sight, a more careful examination shows that this second map is less contrasted than the first one. This is an expected result. Indeed, as pH values are not error-free, each value conveys less information than its error-free counterpart. This can be verified from a map based on the corresponding prediction variances, where `vk_ME` cannot be lower than `vk`:
@@ -105,6 +116,7 @@ Although the resulting prediction maps might look similar at the first sight, a 
 julia> vkratio=(vkME .- vk)./vkME;
        V=reshape(vkratio,ny,nx);
        h=heatmap(x,y,V;title="Relative difference of prediction variances",kwargs...);
+       h=polygonplot(xborder,yborder,h;alphaout=1);
        display(h);
 ```
 

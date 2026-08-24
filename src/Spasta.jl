@@ -16,6 +16,11 @@ __precompile__(true)
 using SpecialFunctions, StatsBase, LinearAlgebra, Markdown, Plots       # essential packages
 using Measures, Format, CSV, DataFrames                                 # secondary packages
 
+### Exported functions : deprecated
+
+export pairsplot2D; 
+include("../deprecated/pairsplot2D.jl")
+
 ### Exported functions : datasets folder
 
 export datasetpath; 
@@ -33,7 +38,7 @@ trapezint,kernelsmoothing,decluster,bowleygalton,yeojohnson,yeojohnsoninv,funcmi
 funcsolve,designmatrix,leastsquares,localregression,gwregression,kerneldensity,
 pdf2cdf,cdfinv,qqgauss,gaussmultpdf,gaussmultrand,gaussmultcdf_MC,funcmultmin,
 model,nugV,nugC,expoV,expoC,gaussV,gaussC,spherV,spherC,hsinV,hsinC,cauchyV,cauchyC,
-maternV,maternC,linV,powV,pairsindex,pairsplot2D,variogram,variogram1D,
+maternV,maternC,linV,powV,pairsindex,pairsplot,variogram,variogram1D,
 covariogram,covariogram1D,crossvariogram,crossvariogram1D,crosscovariogram,crosscovariogram1D,
 modelfit,coord2K,simuchol,simucholcond,variogramCI,covariogramCI,iso2aniso,aniso2iso,
 utm,latlon2dist,ratquaC,ratquaV,simuseq,simuseqcond,duplicate,noidx2idx,
@@ -41,7 +46,7 @@ coreg,coregfit,datacheck,datastats,datapurge,datamerge,UT_c,UT_z,UT_idx,UT_c1c2,
 cz2vaco,lincc,gaussmultmom_MC,colorplot,bubbleplot,valplot,scatterplot,histscaled,czidx2coll,
 csv2cleandata,content,boxwhiskerplot,loglike,boxcox,boxcoxinv,coll2czidx,UT_idxidxname,
 qqgaussplot,UT_modelCV,kriging,krigingME,modelST,gaussCST,nugCST,UT_modA,pause,spastapath,
-nearestneigh,printcount,BDFgauss,BDF2ME,codeblocks
+nearestneigh,printcount,BDFgauss,BDF2ME,codeblocks,polygonplot
 
 include("coord2dist.jl"); include("neighbours.jl"); include("grid2D.jl");
 include("invdist.jl"); include("gausspdf.jl"); include("gausscdf.jl");
@@ -58,7 +63,7 @@ include("gaussC.jl"); include("spherV.jl"); include("spherC.jl");
 include("hsinV.jl"); include("hsinC.jl"); include("cauchyV.jl");
 include("cauchyC.jl"); include("maternV.jl"); include("maternC.jl");
 include("linV.jl"); include("powV.jl"); include("model.jl");
-include("pairsindex.jl"); include("pairsplot2D.jl");
+include("pairsindex.jl"); include("pairsplot.jl");
 include("variogram.jl"); include("variogram1D.jl"); include("covariogram.jl");
 include("covariogram1D.jl"); include("crossvariogram.jl"); include("crossvariogram1D.jl");
 include("crosscovariogram.jl"); include("crosscovariogram1D.jl"); include("modelfit.jl");
@@ -81,6 +86,6 @@ include("UT_modelCV.jl"); include("kriging.jl"); include("krigingME.jl");
 include("modelST.jl"); include("gaussCST.jl"); include("nugCST.jl");
 include("UT_modA.jl"); include("pause.jl"); include("spastapath.jl");
 include("nearestneigh.jl"); include("printcount.jl"); include("BDFgauss.jl");
-include("BDF2ME.jl"); include("codeblocks.jl")
+include("BDF2ME.jl"); include("codeblocks.jl"); include("polygonplot.jl");
 
 end # end of module

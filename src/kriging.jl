@@ -79,14 +79,12 @@ covariogram model(s); missing values are returned when using variogram model(s).
 ### Examples
 
 * Let us first define some initial arguments :
-
 ```julia-repl
 julia> ck=collect(0:0.1:3); c=[0;1;2;3]; z=[0.75;1;0.6;1]; 
        modname=["nugC","expoC"]; modpar=[1,[1,1]]; dmax=Inf; nmax=Inf; 
 ```
 
 * To predict using ordinary kriging (default choice) :
-
 ```julia-repl
 julia> (zk,_)=kriging(ck,c,z,modname,modpar,dmax,nmax);
        using Plots; h0=scatter(c,z,label="z"); 
@@ -94,25 +92,22 @@ julia> (zk,_)=kriging(ck,c,z,modname,modpar,dmax,nmax);
 ```
 
 * To filter out the nugget effect :
-
 ```julia-repl
 julia> (zkf,_)=kriging(ck,c,z,modname,modpar,dmax,nmax;filtmod=[0,1]);
        plot!(h0,ck,zkf,label="filtered"); display(h0); 
 ```
 
 * Let us now define additional arguments for cokriging :
-
 ```julia-repl
 julia> u=[1,1,2,2]; uk=Int.(ones(size(ck,1))); A=[[1 0;0 1],[1 0.9;0.9 1]]; 
 ```
 
 * To compare kriging (using only 2 first values) with cokriging (using 4 values)
-
 ```julia-repl
 julia>  (zk_krig,_)=kriging(ck,c[u.==1],z[u.==1],modname,modpar,dmax,nmax);
         (zk_cokrig,_)=kriging(ck,c,z,modname,modpar,dmax,nmax;idxk=uk,idx=u,A);
         h1=scatter(c,z,label="z"); plot!(h1,ck,zk_krig,label="kriged"); 
-        plot!(h1,ck,zk_cokrig,label="cokriged"); display(h1)
+        plot!(h1,ck,zk_cokrig,label="cokriged"); display(h1);
 ```
 
 ### References

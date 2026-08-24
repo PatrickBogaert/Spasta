@@ -33,6 +33,13 @@ Let us extract the spatial coordinates in an array `c` (in km) and the correspon
 ```julia
 julia> c=M[:,2:3]/1000; alt=M[:,4]; temp=M[:,5];
 ```
+In parallel, let us load the polygon for the Belgium border:
+```julia
+julia> filepath=datasetpath("BelgiumPolygon.csv");
+       (df,B,head)=csv2cleandata(filepath);
+       border=B[:,1:2]/1000;
+       xborder=border[:,1]; yborder=border[:,2];
+```
 
 ### Getting information about data
 
@@ -61,33 +68,48 @@ Using either (`cz`,`z`,`idx`) or using separately (`c`,`alt`) and (`c`,`temp`), 
 [&uarr;](#top)
 Let us explore the spatial organization of `temp`. We will defining first some general information about our various figures:
 ```julia
-julia> kwargs=(title="Temperature",aspect_ratio=:equal, 
+julia> h=plot(); (width,height)=h[:size];   # get the default size of a plot
+
+       kwargs=(title="Temperature",aspect_ratio=:equal, 
                xlim=(510,800),ylim=(510,750),
+               size=[1.4*width,1.4*height],
                xlabel="Easting [km]",ylabel="Northing [km]");
 ```
-Let us draw two figure using markers with a gradient color scheme and using bubbles:
+Let us draw a first figure using markers with a gradient color scheme:
 ```julia
-julia> colorplot(c,temp;markersize=6,colorbar_title="°C",kwargs...);
-       bubbleplot(c,temp;maxsize=10,kwargs...); 
+julia> h=colorplot(c,temp;markersize=6,colorbar_title="°C",kwargs...);
+       h=polygonplot(xborder,yborder,h);  # this adds the Belgium border
+       display(h);
 ```
-We can also display the `temp` values on a map using a two-steps procedure:
+Using bubbles of varying size gives:
 ```julia
-julia> h=plot(;kwargs...);             # this creates first an empty plot
-       valplot(c,temp;h,pointsize=6);  # this adds the temp values on it 
+julia> h=bubbleplot(c,temp;maxsize=10,kwargs...); 
+       h=polygonplot(xborder,yborder,h);
+       display(h);
 ```
-where `h` is a Plots object that can be modified afterwards if needed. Coming back now to the distribution of the `temp` values, their histogram is obtained with
+At last, by showing directly the temperature values, by processing first the `kwargs` variable:
+```julia
+julia> h=plot(;kwargs...)
+       h=valplot(c,temp;h,pointsize=6); 
+       h=polygonplot(xborder,yborder,h); 
+       display(h);
+```
+Coming back now to the distribution of the `temp` values, their histogram is obtained with
 ```julia
 julia> h=histogram(temp;xlabel="Temperature [°C]",legend=false);  # h is a Plots object
        display(h);   # this displays the object h
 ``` 
 while the box-plot and the quantile-quantile plot are obtained with
 ```julia
-julia> boxwhiskerplot(temp;ylabel="°C",title="Temperature");
-       qqgaussplot(temp;xlabel="z quantile",ylabel="temp. quantile",title="Temperature");
+julia> h=boxwhiskerplot(temp;ylabel="°C",title="Temperature");
+       display(h);
+       h=qqgaussplot(temp;xlabel="z quantile",ylabel="temp. quantile",title="Temperature");
+       display(h);
 ```
 Finally, as `alt` and `temp` are strongly correlated, it is worth using
 ```julia
-julia> scatterplot(cz,z,idx;idxname=["Altitude [m]","Temperature [°C]"]);
+julia> h=scatterplot(cz,z,idx;idxname=["Altitude [m]","Temperature [°C]"]);
+       display(h);
 ```
 for evidencing the negative linear relationship between `temp` and `alt`.
 

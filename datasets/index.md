@@ -68,7 +68,7 @@ A survey of seven heavy metals (HM's) concentrations in the topsoil was conducte
 [&uarr;](#top)
 Thanks to a network of 130 weather stations in Belgium, minimum and maximum temperatures have been collected on a daily basis in 2016. There is a strong negative linear relationship between the altitude and the average temperature of the stations.
 
-* file: [BelgianTemp.csv](BelgianTemp.csv)
+* file: [BelgianTemp.csv](BelgianTemp.csv), [BelgiumPolygon.csv](BelgiumPolygon.csv)
 
 ### Content
 
@@ -105,7 +105,7 @@ In a study conducted in the eighties by the U.S. Department of Energy, piezometr
 [&uarr;](#top)
 As calcium concentration and pH are key variables for multiple chemical processes in freshwater environments, their values have been compiled for lakes and rivers in Canada and the continental USA. This dataset focus on the state of Virginia. Only locations including at least two measurements at distinct dates have been kept. The means and standard deviations quantify the variability of calcium concentrations and pH values at each location over time. 
 
-* files: [VirginiaWater_Ca.csv](VirginiaWater_Ca.csv), [VirginiaWater_pH.csv](VirginiaWater_pH.csv)
+* files: [VirginiaWater_Ca.csv](VirginiaWater_Ca.csv), [VirginiaWater_pH.csv](VirginiaWater_pH.csv), [VirginiaPolygon.csv](VirginiaPolygon.csv)
 
 ### Content
 

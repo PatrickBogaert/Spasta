@@ -28,7 +28,7 @@ standard ndim-variate Gaussian distribution for independent variables.
 
 ```julia-repl
 julia> n=100; ndim=2; z=gaussmultrand(n,ndim;V=[1 0.8;0.8 1]);
-       using Plots; scatter(z[:,1],z[:,2])
+       using Plots; h=scatter(z[:,1],z[:,2]); display(h);
 ```
 
 ### Dates & authors

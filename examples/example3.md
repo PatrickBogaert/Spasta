@@ -100,12 +100,14 @@ julia> kwargs=(title="Temperature",legend=false,aspect_ratio=:equal,
                xlim=(510,800), ylim=(510,750),
                xlabel="Easting [km]",ylabel="Northing [km]",
                colorbar_title="°C");    
-       colorplot(c,temp;markersize=6,kwargs...); 
+       h=colorplot(c,temp;markersize=6,kwargs...); 
+       display(h);
 ```    
 One can see a NW-SE temperature gradient that strongly correlates with altitude:
 ```julia
 julia> (cz,z,idx)=noidx2idx(c,alt,c,temp);
        h=scatterplot(cz,z,idx;idxname=["Altitude [m]","Temperature [°C]"]);
+       display(h);
 ```
 Assuming a linear relationship between temperature and altitude, it can be estimated and substracted from the initial `temp` values in order to get residual temperatures values `temp0`:
 ```julia
@@ -126,6 +128,7 @@ The temperature residuals `temp0` do not exhibit any clear non constan mean:
 ```julia
 julia> h=colorplot(c,temp0;markersize=6,kwargs...); 
        plot!(h,title="Temperature residuals");
+       display(h);
 ```   
 Proceeding now with the estimation of the variogram and covariogram yields:
 ```julia
@@ -162,7 +165,8 @@ julia> kwargs=(title="Piezometric head",legend=false,aspect_ratio=:equal,
                xlim=(-160,120), ylim=(0,190),
                xlabel="Easting [miles]",ylabel="Northing [miles]",
                colorbar_title="feet");    
-       colorplot(c,z;markersize=6,kwargs...); 
+       h=colorplot(c,z;markersize=6,kwargs...);
+       display(h);
 ```    
 where one can see a marked SW-NE gradient. Let us try to model it using a regression model where the 2D spatial coordinates are used as explanatory variables to represent a plane:
 
@@ -178,6 +182,7 @@ The residuals `z0` do not exhibit any clear non constan mean:
 ```julia
 julia> h=colorplot(c,z0;markersize=6,kwargs...); 
        plot!(h;title="Temperature residuals");
+       display(h);
 ```   
 Proceeding now with the estimation of the variogram and covariogram yields:
 ```julia
@@ -212,7 +217,8 @@ julia> (cz,z,idx)=coll2czidx(c,Z);   # pile up coordinates c and array of values
 ```
 One can see that cobalt an chromium are correlated:
 ```julia
-julia> scatterplot(cz,z,idx;idxname=head);
+julia> h=scatterplot(cz,z,idx;idxname=head);
+       display(h);
 ```
 Thanks to the data reshaping, it is now possible to estimate all (cross-)(co) variograms with a single command line. E.g., for estimating the variograms of cobalt and chromium, along with their cross-variogram:
 ```julia

@@ -36,20 +36,20 @@ Type `plotattr(:Series)` and `plotattr(:Plot)` for a list of existing attributes
 julia> c_coll1=rand(50,2); c_coll2=rand(150,2);
 ```
 
-* Build fictitious c,z,idx for 3 variables with (c\\_coll1,c\\_coll2) included in c :
+* Let us build fictitious c,z,idx for 3 variables with (c\\_coll1,c\\_coll2) included in c :
 ```julia-repl 
 julia> c1=[c_coll1;rand(150,2)]; c2=[c_coll2;rand(50,2)]; c3=[c_coll1;c_coll2]; c=[c1;c2;c3];
        z=randn(600); u=Int.(ones(200)); idx=[u;2*u;3*u];
 ```
 
-* Estimate the histograms and draw the scatter plots (nothing for pair 1-2)
+* We can now draw the corresponding histograms and scatter plots (there is nothing for pair 1-2)
 ```julia-repl 
-julia> scatterplot(c,z,idx)
+julia> using Plots; h=scatterplot(c,z,idx); display(h);
 ```
 
 ### Dates & authors
 
-* Modified July 07, 2026 -- Created April 05, 2026
+* Modified August 24, 2026 -- Created April 05, 2026
 * Patrick Bogaert
 
 """
@@ -140,8 +140,6 @@ function scatterplot(c,z,idx;idxname=missing,kwargsplot...)
 
         end
     end
-
-    display(h)
 
     ### Change backend to initial one
 

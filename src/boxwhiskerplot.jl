@@ -37,16 +37,18 @@ Type `plotattr(:Series)` and `plotattr(:Plot)` for a list of existing attributes
 
 *  Draw the box and whisker diagram for a random sample of 50 values :
 ```julia-repl 
-julia> z=exp.(randn(50)); boxwhiskerplot(z)
+julia> z=exp.(randn(50)); 
+       using Plots; h=boxwhiskerplot(z); display(h);
 ```
 * Do the same as if these are two samples of 25 values each :
 ```julia-repl 
-julia> u=Int.(ones(25)); idx=[u;2*u]; boxwhiskerplot(z;idx)
+julia> u=Int.(ones(25)); idx=[u;2*u]; 
+       h=boxwhiskerplot(z;idx); display(h);
 ```
 
 ### Dates & authors
 
-* Modified June 18, 2026 -- Created April 13, 2026
+* Modified August 24, 2026 -- Created April 13, 2026
 * Patrick Bogaert
 
 """
@@ -139,7 +141,6 @@ function boxwhiskerplot(z;idx=missing,idxname=missing,h=missing,kwargsplot...)
     plot!(h,xlims=[0,nvtot+1])      # set limits for x axis
     plot!(h,xticks=(0:1:nvtot+1))   # set horizontal ticks at integer values
     plot!(h,size=[(d0+(nvtot-1)*d)*width,height])   # resize the figure according to nvtot
-    display(h)
 
     ### Change backend to initial one
 

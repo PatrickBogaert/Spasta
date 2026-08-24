@@ -36,7 +36,7 @@ julia> z=randn(1000); f=gausspdf; logL=loglike(f,z;m=0,v=1)
 ```julia-repl
 julia> mvec=(-1:0.1:1); logLvec=[]; 
        for i in eachindex(mvec) push!(logLvec,loglike(f,z;m=mvec[i],v=1)) end; 
-       using Plots; plot(mvec,logLvec)
+       using Plots; h=plot(mvec,logLvec); display(h);
 ```
 
 ### Dates & authors

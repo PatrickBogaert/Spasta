@@ -107,7 +107,7 @@ function BDF2ME(m,v,mf,vf;disp=false)
             dz=(zmax-zmin)/nz                
             z=collect(zmin:dz:zmax+dz/2)            # get vector of points for drawing the pdfs
 
-            h=plot();
+            h=plot()
             plot!(h,z,gausspdf.(z;m=m,v=v);label="marginal",linecolor=:green)
             plot!(h,z,gausspdf.(z;m=mf[i],v=vf[i]);label="conditional",linecolor=:magenta)
             plot!(h,z,gausspdf.(z;m=me[i],v=ve[i]);label="ME",linecolor=:red)

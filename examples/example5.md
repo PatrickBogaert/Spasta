@@ -54,7 +54,7 @@ julia> nsim=6;
 ```
 From a  visual comparison of the corresponding simulations, it is clear that the spatial patterns associated with these covariogram models are dramatically different.
 ```julia
-julia> h1=plot(layout=(2,3));      # set up figures with 2 by 3 subplots
+julia> h1=plot(layout=(2,3));      # set up for two figure with 2 by 3 subplots
        h2=plot(layout=(2,3));        
        for i in 1:6                # loop over the first 6 simulations
           Zsim1i=reshape(zsim1[:,i],ny,nx);
@@ -136,7 +136,7 @@ julia> modname=["nugC","spherC"];  # switch from variogram to covariogram models
 ```
 To get an idea about the variability among simulations, let us draw the first few ones:
 ```julia
-julia> h=plot(layout=(2,3));       # set up a figure with 2 by 3 subplots
+julia> h=plot(layout=(2,3));       # set up for a figure with 2 by 3 subplots
        for i in 1:6                # loop over the first 6 simulations
           Zsimi=reshape(zsim[:,i],ny,nx);
           heatmap!(h,subplot=i,x,y,Zsimi;kwargs,

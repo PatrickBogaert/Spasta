@@ -99,7 +99,7 @@ function BDFgauss(m,v,mc,vc;disp=false)
         dz=(zmax-zmin)/nz                
         z=collect(zmin:dz:zmax+dz/2)        # get vector of points for drawing the pdfs
 
-        h=plot();
+        h=plot()
         plot!(h,z,gausspdf.(z;m=m,v=v);label="marginal",linecolor=:green)
         for i in 1:n
             plot!(h,z,gausspdf.(z;m=mc[i],v=vc[i]);label="conditional $i",linecolor=:blue)

@@ -29,21 +29,37 @@ automatically enforced on the fly).
 See the `designmatrix()` function for some examples of regression models 
 and the way X is built from X=designmatrix(c,deg).
 
-* For obtaining the OLS estimated value corresponding to c, use directly
-  the output of the `designmatrix()` and `leastsquares()` functions : 
+
+
+* Let us define the design matrix of a simple model at 5 locations in 2D :
+
 ```julia-repl
-julia> X=designmatrix(c,deg); (b,Vb,s2)=leastsquares(X,z); zest=X*b
+julia> c=rand(5,2); deg=[1 0 ; 0 1]; 
+       X=designmatrix(c,deg);       # model is E[Z] = b0 + b1*x + b2*y
 ```
 
-* For obtaining the OLS estimated value corresponding to another line vector c0, 
-  build a new design matrix X0 :
+* Let us now build fictitious observed values :
 ```julia-repl
-julia> X=designmatrix(c,deg); (b,Vb,s2)=leastsquares(X,z); X0=designmatrix(c0,deg); zest0=X0*b
+julia> Ez= 2 .+ 1*c[:,1] + 3*c[:,2]; # model is E[Z] = 2 + 1*x + 3*y
+       e=randn(5,1)/10;              # random errors
+       z=Ez+e;                       # observed values
+```
+
+* The estimated parameters and values are then obtained with :
+```julia-repl
+julia> (b,Vb,s2)=leastsquares(X,z); display(b);
+        zest=X*b; display([z zest]);
+```
+
+* The estimated value at c0=[0 0] is then obtained with :
+```julia-repl
+julia> c0=[0 0]; X0=designmatrix(c0,deg); 
+       zest0=X0*b; display(zest0)
 ```
 
 ### Dates & authors
 
-* Modified July 14, 2026 -- Created February 17, 2026
+* Modified August 24, 2026 -- Created February 17, 2026
 * Patrick Bogaert
 
 """ 

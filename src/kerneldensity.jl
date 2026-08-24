@@ -32,14 +32,14 @@ When nn is true, an odd symmetry trick is used for forcing f(z)=0 when z=0.
 
 ```julia-repl
 julia> z=randn(100); (zk,fk)=kerneldensity(z,0.4); 
-       using Plots; plot(zk,fk)
+       using Plots; h=plot(zk,fk); display(h);
 ```
 
-* Estimate the pdf using a random sample from the standard lognormal distribution :
+* Estimate the pdf using a random sample from the lognormal distribution (with a warning issued) :
 
 ```julia-repl
 julia> z=exp.(randn(100)); (zk,fk)=kerneldensity(z,1;nn=true); 
-       using Plots; plot(zk,fk)
+       h=plot(zk,fk); display(h);
 ```
 
 * Numerous methods exist for estimating at best the length scale parameter. Classical ones are :
@@ -53,7 +53,7 @@ julia> z=exp.(randn(100)); (zk,fk)=kerneldensity(z,1;nn=true);
 julia> using StatsBase, Plots; n=100; z=randn(n); 
        s1=1.06*std(z)*n^(-1/5); s2=0.9*min(std(z),iqr(z)/1.35)*n^(-1/5);
        (zk1,fk1)=kerneldensity(z,s1); (zk2,fk2)=kerneldensity(z,s2);
-       plot([zk1 zk2],[fk1 fk2],label=["Scott" "Silverman"])
+       h=plot([zk1 zk2],[fk1 fk2],label=["Scott" "Silverman"]); display(h)
 ```
 
 ### References

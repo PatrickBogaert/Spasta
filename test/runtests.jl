@@ -214,25 +214,25 @@ if isequal(funcname,"kernelsmoothing") || isequal(funcname,"all") println(str)
   ck=collect(0:0.01:1);
   dmax=100;nmax=100;s=0.1;
   zk=kernelsmoothing(ck,c,z,dmax,nmax,s);println(zk);
-  p1=plot(ck,zk)
-  scatter!(p1,c,z,markersize=10)
-  display(p1)
+  h=plot(ck,zk)
+  scatter!(h,c,z,markersize=10)
+  display(h)
 
   c=[collect(0:0.1:1) rand(11)];z=rand(11);
   dmax=100;nmax=100;s=0.1;
   ck=[collect(0:0.1:1) 0.5*ones(11,1)];
   zk=kernelsmoothing(ck,c,z,dmax,nmax,s);println(zk);
-  p1=scatter(c[:,1],c[:,2],markersize=10*z)
-  scatter!(p1,ck[:,1],ck[:,2],markersize=10*zk,markercolor=:green)
-  display(p1)
+  h=scatter(c[:,1],c[:,2],markersize=10*z)
+  scatter!(h,ck[:,1],ck[:,2],markersize=10*zk,markercolor=:green)
+  display(h)
 
   c=[collect(0:0.1:1) rand(11)];z=rand(11);
   dmax=100;nmax=100;s=0.1;
   ck=[collect(0:0.1:1) 0.5*ones(11)];
   zk=kernelsmoothing(ck,c,z,dmax,nmax,s;st=true,sc=1);println(zk);
-  p1=scatter(c[:,1],c[:,2],markersize=10*z)
-  scatter!(p1,ck[:,1],ck[:,2],markersize=10*zk,markercolor=:green)
-  display(p1)
+  h=scatter(c[:,1],c[:,2],markersize=10*z)
+  scatter!(h,ck[:,1],ck[:,2],markersize=10*zk,markercolor=:green)
+  display(h)
 
 end
 
@@ -399,19 +399,19 @@ if isequal(funcname,"localregression") || isequal(funcname,"all") println(str)
   deg=0;
   (zk,vk)=localregression(ck,c,z,dmax,nmax,s,deg);
   display([ck zk]);
-  p1=scatter(c,z);
-  plot!(p1,ck,zk);
-  display(p1);
+  h=scatter(c,z);
+  plot!(h,ck,zk);
+  display(h);
 
   deg=1;
   (zk,vk)=localregression(ck,c,z,dmax,nmax,s,deg);
-  plot!(p1,ck,zk);
-    display(p1);
+  plot!(h,ck,zk);
+    display(h);
 
   deg=2;
   (zk,vk)=localregression(ck,c,z,dmax,nmax,s,deg);
-  plot!(p1,ck,zk);
-  display(p1);
+  plot!(h,ck,zk);
+  display(h);
 
   c=[collect(0:0.1:1) rand(11)];z=rand(11);
   dmax=100;nmax=100;
@@ -419,8 +419,8 @@ if isequal(funcname,"localregression") || isequal(funcname,"all") println(str)
   deg=[0 0;0 0];
   ck=[collect(0:0.1:1) 0.5*ones(11,1)];
   zk1=kernelsmoothing(ck,c,z,dmax,nmax,s);
-  p1=scatter(c[:,1],c[:,2],markersize=10*z);
-  scatter!(p1,ck[:,1],ck[:,2],markersize=10*zk,markercolor=:green);
+  h=scatter(c[:,1],c[:,2],markersize=10*z);
+  scatter!(h,ck[:,1],ck[:,2],markersize=10*zk,markercolor=:green);
   (zk2,vk2)=localregression(ck,c,z,dmax,nmax,s,deg);
   display([zk1 zk2]);
 
@@ -447,9 +447,9 @@ if isequal(funcname,"gwregression") || isequal(funcname,"all") println(str)
   deg=[1 0;0 1];
   (zk,vk)=gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg);
   display([yk1+yk2 zk]);
-  p1=scatter(c,z);
-  plot!(p1,ck,zk);
-  display(p1);
+  h=scatter(c,z);
+  plot!(h,ck,zk);
+  display(h);
 
 end
 
@@ -571,7 +571,8 @@ str=("--------- Test for qqgaussplot -----------")
 if isequal(funcname,"qqgaussplot") || isequal(funcname,"all") println(str)
 
   y=randn(100)*2 .+ 1; 
-  qqgaussplot(y);
+  h=qqgaussplot(y);
+  display(h);
 
 end
 
@@ -591,12 +592,12 @@ if isequal(funcname,"gaussmultrand") || isequal(funcname,"all") println(str)
 
   n=1000
   z=gaussmultrand(n,2)
-  # p1=scatter(z[:,1],z[:,2],
+  # h=scatter(z[:,1],z[:,2],
   #     ylimits=(-5,5),
   #     xlimits=(-5,5),
   #     aspect_ratio = :equal
   # )
-  # display(p1)
+  # display(h)
   print("m1=");display(mean(z[:,2]))
   print("m2=");display(mean(z[:,1]))
   print("std1=");display(std(z[:,2]))
@@ -605,12 +606,12 @@ if isequal(funcname,"gaussmultrand") || isequal(funcname,"all") println(str)
   m=[2;-1]
   V=diagm([1;1])
   z=gaussmultrand(n,2;m,V)
-  # p1=scatter(z[:,1],z[:,2],
+  # h=scatter(z[:,1],z[:,2],
   #     ylimits=(-5,5),
   #     xlimits=(-5,5),
   #     aspect_ratio = :equal
   # )
-  # display(p1)
+  # display(h)
   print("m1=");display(mean(z[:,2]))
   print("m2=");display(mean(z[:,1]))
   print("std1=");display(std(z[:,2]))
@@ -619,12 +620,12 @@ if isequal(funcname,"gaussmultrand") || isequal(funcname,"all") println(str)
   m=[0;0]
   V=[1 -0.9;-0.9 1]
   z=gaussmultrand(n,2;m,V)
-  # p1=scatter(z[:,1],z[:,2],
+  # h=scatter(z[:,1],z[:,2],
   #     ylimits=(-5,5),
   #     xlimits=(-5,5),
   #     aspect_ratio = :equal
   # )
-  # display(p1)
+  # display(h)
   print("m1=");display(mean(z[:,2]))
   print("m2=");display(mean(z[:,1]))
   print("std1=");display(std(z[:,2]))
@@ -844,22 +845,24 @@ if isequal(funcname,"pairsindex") || isequal(funcname,"all") println(str)
 
 end
 
-str=("--------- Test for pairsplot2D -----------")
+str=("--------- Test for pairsplot -----------")
 
-if isequal(funcname,"pairsplot2D") || isequal(funcname,"all") println(str)
+if isequal(funcname,"pairsplot") || isequal(funcname,"all") println(str)
 
   n=50;
   c=rand(n,2);
   dmin=0;
   dmax=0.2;
-  (idx1,idx2)=pairsplot2D(c,dmin,dmax);
+  (idx1,idx2,h)=pairsplot(c,dmin,dmax);
+  display(h);
   display([idx1 idx2]);
 
   dmin=0;
   dmax=Inf;
   amin=70;
   amax=-70;
-  (idx1,idx2)=pairsplot2D(c,dmin,dmax;amin,amax);
+  (idx1,idx2,h)=pairsplot(c,dmin,dmax;amin,amax);
+  display(h);
   display([idx1 idx2]);
 
 end
@@ -1215,21 +1218,21 @@ if isequal(funcname,"iso2aniso") || isequal(funcname,"all") println(str)
   n=length(ang)
   x=cos.(ang);y=sin.(ang)
   ci=[x y]
-  # p1=scatter(ci[:,1],ci[:,2],markercolor=:blue)
-  # scatter!(p1,[ci[17,1]],[ci[17,2]],markercolor=:red)
-  # scatter!(p1,aspect_ratio=1)
+  # h=scatter(ci[:,1],ci[:,2],markercolor=:blue)
+  # scatter!(h,[ci[17,1]],[ci[17,2]],markercolor=:red)
+  # scatter!(h,aspect_ratio=1)
 
   a=22.5
   r=2
   ca=iso2aniso(ci,a,r)
-  # p2=scatter(ca[:,1],ca[:,2],markercolor=:blue)
-  # scatter!(p2,[ca[17,1]],[ca[17,2]],markercolor=:red)
-  # scatter!(p2,aspect_ratio=1)
+  # h=scatter(ca[:,1],ca[:,2],markercolor=:blue)
+  # scatter!(h,[ca[17,1]],[ca[17,2]],markercolor=:red)
+  # scatter!(h,aspect_ratio=1)
 
   cii=aniso2iso(ca,a,r)
-  # p3=scatter(cii[:,1],cii[:,2],markercolor=:blue)
-  # scatter!(p3,[cii[17,1]],[cii[17,2]],markercolor=:red)
-  # scatter!(p3,aspect_ratio=1)
+  # h=scatter(cii[:,1],cii[:,2],markercolor=:blue)
+  # scatter!(h,[cii[17,1]],[cii[17,2]],markercolor=:red)
+  # scatter!(h,aspect_ratio=1)
 
   display(ci)
   display(cii)
@@ -1248,22 +1251,22 @@ if isequal(funcname,"iso2aniso") || isequal(funcname,"all") println(str)
   a=[0 0]
   r=[1 1]
 
-  # p1=scatter(ci[:,1],ci[:,2],ci[:,3],markercolor=:blue)
-  # scatter!(p1,[ci[17,1]],[ci[17,2]],[ci[17,3]],markercolor=:red)
-  # scatter!(p1,aspect_ratio=1)
+  # h=scatter(ci[:,1],ci[:,2],ci[:,3],markercolor=:blue)
+  # scatter!(h,[ci[17,1]],[ci[17,2]],[ci[17,3]],markercolor=:red)
+  # scatter!(h,aspect_ratio=1)
 
   ca=iso2aniso(ci,a,r)
 
-  # p1=scatter(ca[:,1],ca[:,2],ca[:,3],markercolor=:blue)
-  # scatter!(p1,[ca[17,1]],[ca[17,2]],[ca[17,3]],markercolor=:red)
-  # scatter!(p1,aspect_ratio=1)
+  # h=scatter(ca[:,1],ca[:,2],ca[:,3],markercolor=:blue)
+  # scatter!(h,[ca[17,1]],[ca[17,2]],[ca[17,3]],markercolor=:red)
+  # scatter!(h,aspect_ratio=1)
 
   cii=aniso2iso(ca,a,r)
   cii=round.(cii*1e6)/1e6
 
-  # p1=scatter(cii[:,1],cii[:,2],cii[:,3],markercolor=:blue)
-  # scatter!(p1,[cii[17,1]],[cii[17,2]],[cii[17,3]],markercolor=:red)
-  # scatter!(p1,aspect_ratio=1)
+  # h=scatter(cii[:,1],cii[:,2],cii[:,3],markercolor=:blue)
+  # scatter!(h,[cii[17,1]],[cii[17,2]],[cii[17,3]],markercolor=:red)
+  # scatter!(h,aspect_ratio=1)
 
   display(ci)
   display(cii)
@@ -2056,11 +2059,11 @@ if isequal(funcname,"colorplot") || isequal(funcname,"all") println(str)
   idx=kron(collect(1:10),ones(5,1));
   idx=Int.(vec(idx));
 
-  h1=colorplot(c,z);
-  h2=colorplot(c,z;idx);
+  h1=colorplot(c,z); display(h1);
+  h2=colorplot(c,z;idx); display(h2);
 
   idxname=["a";"b";"c";"d";"e";"f";"g";"h";"i";"j";]
-  h3=colorplot(c,z;idx,idxname);
+  h3=colorplot(c,z;idx,idxname); display(h3);
 
 end
 
@@ -2073,11 +2076,11 @@ if isequal(funcname,"bubbleplot") || isequal(funcname,"all") println(str)
   idx=kron(collect(1:10),ones(5,1));
   idx=Int.(vec(idx));
 
-  h1=bubbleplot(c,z);
-  h2=bubbleplot(c,z;idx);
+  h1=bubbleplot(c,z); display(h1);
+  h2=bubbleplot(c,z;idx); display(h2);
 
   idxname=["a";"b";"c";"d";"e";"f";"g";"h";"i";"j";]
-  h3=bubbleplot(c,z;idx,idxname);
+  h3=bubbleplot(c,z;idx,idxname); display(h3);
 
 end
 
@@ -2090,11 +2093,11 @@ if isequal(funcname,"valplot") || isequal(funcname,"all") println(str)
   idx=kron(collect(1:10),ones(5,1));
   idx=Int.(vec(idx));
 
-  h1=valplot(c,z);
-  h2=valplot(c,z;idx);
+  h1=valplot(c,z); display(h1);
+  h2=valplot(c,z;idx); display(h2);
 
   idxname=["a";"b";"c";"d";"e";"f";"g";"h";"i";"j";]
-  h3=valplot(c,z;idx,idxname);
+  h3=valplot(c,z;idx,idxname); display(h3);
 
 end
 
@@ -2107,6 +2110,7 @@ if isequal(funcname,"scatterplot") || isequal(funcname,"all") println(str)
   z=randn(300);
   idx=Int.(kron([1,2,3],ones(100)));
   h=scatterplot(c,z,idx);
+  display(h);
 
   c=rand(100,2);
   c=[c;c;c];
@@ -2114,6 +2118,7 @@ if isequal(funcname,"scatterplot") || isequal(funcname,"all") println(str)
   idx=Int.(kron([1,2,3],ones(100)));
   idxname=["a";"b";"c"];
   h=scatterplot(c,z,idx;idxname);
+  display(h);
 
   c1=rand(50,2);
   c2=rand(50,2);
@@ -2123,6 +2128,7 @@ if isequal(funcname,"scatterplot") || isequal(funcname,"all") println(str)
   z=randn(300);
   idx=Int.(kron([1,2,3],ones(100)));
   h=scatterplot(c,z,idx;color=:green,alpha=1,markersize=2);
+  display(h);
 
 end
 
@@ -2239,21 +2245,26 @@ str=("--------- Test for boxwhiskerplot -----------")
 if isequal(funcname,"boxwhiskerplot") || isequal(funcname,"all") println(str)
 
   z=exp.(randn(60));
-  boxwhiskerplot(z);
+  h=boxwhiskerplot(z);
+  display(h);
 
   idx=Int.([1*ones(30);4*ones(30)]);
-  boxwhiskerplot(z;idx);
-
+  h=boxwhiskerplot(z;idx);
+  display(h);
+  
   idx=Int.([1*ones(20);2*ones(20);4*ones(20)]);
-  boxwhiskerplot(z;idx);
-
+  h=boxwhiskerplot(z;idx);
+  display(h);
+  
   idx=Int.([1*ones(15);2*ones(15);3*ones(15);4*ones(15)]);
-  boxwhiskerplot(z;idx);
+  h=boxwhiskerplot(z;idx);
+  display(h);
 
   idx=Int.([1*ones(10);2*ones(10);3*ones(10);4*ones(10);5*ones(10);6*ones(10)]);
   idxname=["n°1";"n°2";"n°3";"n°4";"n°5";"n°6"];
-  boxwhiskerplot(z;idx,idxname);
-
+  h=boxwhiskerplot(z;idx,idxname);
+  display(h);
+  
 end
 
 str=("--------- Test for loglike -----------")
@@ -2647,12 +2658,33 @@ if isequal(funcname,"codeblocks") || isequal(funcname,"all") println(str)
 
   funcinfo=content(;verb=false);
   n=size(funcinfo,1)
-  for i in 1:20
+  for i in 1:n
     if !occursin("codeblocks",funcinfo[i,2]) && !occursin("Spasta.jl",funcinfo[i,2])
       display("===== i=$i - $(funcinfo[i,2])")
       codeblocks(funcinfo[i,2] * ".jl");
     end
   end
+
+end
+
+str=("--------- Test for polygonplot -----------")
+
+if isequal(funcname,"polygonplot") || isequal(funcname,"all") println(str)
+
+  x=[0.8,0.5,0.2,0.8]; y=[0.8,0.2,0.7,0.8];
+  n=200; rx=rand(n,1); ry=rand(n,1);
+
+  h=scatter(rx,ry); 
+  h=polygonplot(x,y,h;alphaout=1);
+  display(h);
+
+  h=scatter(rx,ry);
+  h=polygonplot(x,y,h;alphain=1);
+  display(h);
+
+  h=scatter(rx,ry);
+  h=polygonplot(x,y,h;alphain=0.4,colorin=:red);
+  display(h);
 
 end
 
