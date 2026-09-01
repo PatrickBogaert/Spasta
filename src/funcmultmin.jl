@@ -40,28 +40,28 @@ adversely impact the number of iterations if chosen to low.
 
 ### Examples
 
-* Let us first define a function to be minimized :
+* Let us first define a function to be minimized:
 ```julia-repl
 julia> function f1(x) out=(x[1]-1)^2+(x[2]+1)^2; return out; end;
 ```
 
-* Find the minimum of f1 at x0=(1,-1) starting from [-1.6,1.6] : 
+* Find the minimum of f1 at x0=(1,-1) starting from [-1.6,1.6]: 
 ```julia-repl
-julia> xi=[-1.6,1.6]; x0=funcmultmin(f1,xi)
+julia> xi=[-1.6,1.6]; x0=funcmultmin(f1,xi); display(x0);
 ```
 
-Additional positional and keywords arguments can be passed to the function as well. E.g. :
+Additional positional and keywords arguments can be passed to the function as well. E.g.:
 
-* Same as above with k as positional argument : 
+* Same as above with k as positional argument: 
 ```julia-repl
 julia>  k=2; function f2(x,k) out=(x[1]-1)^k+(x[2]+1)^k; return out; end; 
-        xi=[-1.6,1.6]; x0=funcmultmin(f2,xi,k)
+        xi=[-1.6,1.6]; x0=funcmultmin(f2,xi,k); display(x0);
 ```
 
-* Same as above with k as keyword argument : 
+* Same as above with k as keyword argument: 
 ```julia-repl
 julia> k=2; function f3(x;k) out=(x[1]-1)^k+(x[2]+1)^k; return out; end; 
-       xi=[-1.6,1.6]; x0=funcmultmin(f3,xi;k)
+       xi=[-1.6,1.6]; x0=funcmultmin(f3,xi;k); display(x0);
 ```
 
 ### References

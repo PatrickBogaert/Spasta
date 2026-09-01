@@ -42,28 +42,25 @@ predicted values and estimated variances are set to missing.
 
 ### Examples
 
-* Let us first define some initial arguments ck=[xk yk], c=[x y] and z in 2D :
-
+* Let us first define some initial arguments ck=[xk yk], c=[x y] and z in 2D:
 ```julia-repl
 julia> ck=[0.5 0.5]; c=rand(5,2); z=randn(5);
 ```
 
-* For using the regression model Z = b0 + b1\\*x + b2\\*y + e and all values, we have : 
-
+* For using the regression model Z = b0 + b1\\*x + b2\\*y + e and all values, we have: 
 ```julia-repl
 julia> deg=[1 0; 0 1]; nmax=dmax=Inf;
 ```
 
 * For predicting now at ck with s=1, we have : 
-
 ```julia-repl
-julia> s=1; (zk,vk)=localregression(ck,c,z,dmax,nmax,s,deg); display([zk vk]);
+julia> s=1; (zk,vk)=localregression(ck,c,z,dmax,nmax,s,deg); 
+       display([zk vk]);
 ```
 
 * Note that using a deg array filled only with 0's coresponds to the use of a
   single constant (i.e. a zero-degree polynomial) for the regression model. This 
-  yields the same result as the `kernelsmoothing()` function :
-
+  yields the same result as the `kernelsmoothing()` function:
 ```julia-repl
 julia> deg=[0 0;0 0]; 
        (zk1,vk)=localregression(ck,c,z,dmax,nmax,s,deg);

@@ -41,8 +41,10 @@ julia> m=1; v=1; mf=1.5; vf=0.1;
 
 ### References
 
-* [1] Bogaert, P. and Fasbender, D. Bayesian data fusion in a spatial prediction context: a general formulation. Stochastic Environmental Research and Risk Assessment, Vol. 21, pp. 695-709, 2007.
-* [2] Fasbender, D., Peeters, L., Bogaert, P. and Dassargues, A. Bayesian data fusion applied to water table spatial mapping. Water Resources Research, Vol. 44, No. 12, 2008.
+* [1] Bogaert, P. and Fasbender, D. Bayesian data fusion in a spatial prediction context: a 
+  general formulation. Stochastic Environmental Research and Risk Assessment, Vol. 21, pp. 695-709, 2007.
+* [2] Fasbender, D., Peeters, L., Bogaert, P. and Dassargues, A. Bayesian data fusion 
+  applied to water table spatial mapping. Water Resources Research, Vol. 44, No. 12, 2008.
 
 ### Dates & authors
 

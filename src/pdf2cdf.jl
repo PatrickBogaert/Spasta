@@ -20,7 +20,7 @@ of the pdf at the lower and upper bound of z.
 
 ### Examples
 
-* Let us compute the cdf for a kernel density estimate from a sample :
+* Let us compute the cdf for a kernel density estimate from a sample:
 ```julia-repl
 julia> (z,f)=kerneldensity(randn(100),0.4); F=pdf2cdf(z,f);
        using Plots; h=plot(z,[f F],label=["pdf" "cdf"]); display(h);

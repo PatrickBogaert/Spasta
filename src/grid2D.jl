@@ -1,11 +1,11 @@
-# Geometry : grid2D - array of 2D coordinates with corresponding grid matrices
+# Geometry : grid2D - create a 2D regular grid
 
 """ 
     (c,X,Y)=grid2D(x,y)
 
-Generate an array of 2D coordinates that contains all possible 
-pairs (x[i],x[j]), along with the corresponding grid matrices 
-for the x and y coordinates.
+Generate an array of coordinates that contains all possible pairs 
+(x[i],x[j]) over a regular 2D grid, along with the corresponding 
+grid matrices for the x and y coordinates.
 
 ### Arguments and returns
 
@@ -20,16 +20,16 @@ right and y coordinates are read columnwise from top to bottom.
 
 ### Examples
 
-* Create a c array (18,2) of 2D coordinates, along with the X and Y arrays (6,3)
-
+* Create a c array (18,2) of 2D coordinates, along with the X and Y arrays (6,3):
 ```julia-repl
 julia> nx=3; ny=6; (c,X,Y)=grid2D((1:nx),(1:ny));
 ```
 
-* The ordering of the pairs of coordinates in c are such that : 
+* The ordering of the pairs of coordinates in c are such that: 
 ```julia-repl
 julia> X=reshape(c[:,1],ny,nx); Y=reshape(c[:,2],ny,nx);
 ```
+
 * If z is a vector of values at c coordinates, then Z=reshape(z,ny,nx) 
   allows plotting Z as a surface at x and y coordinates using surface(x,y,Z).
 

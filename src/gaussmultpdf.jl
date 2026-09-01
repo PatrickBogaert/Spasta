@@ -25,7 +25,7 @@ standard ndim-variate Gaussian distribution for independent variables.
 * Value of the bivariate standard Gaussian pdf at the location (0,0) of its mode :
 
 ```julia-repl
-julia> f=gaussmultpdf([0 0])
+julia> f=gaussmultpdf([0 0]); display(f);
 ```
 
 ### Dates & authors

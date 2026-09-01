@@ -24,16 +24,15 @@ to its first column.
 
 ### Examples
 
-* Integration of f(x)=x^2 from 0 to 1 :
-
+* Integration of f(x)=x^2 from 0 to 1:
 ```julia-repl
-julia> I=trapezint(x->x.^2,0,1)
+julia> I=trapezint(x->x.^2,0,1); display(I);
 ```
 
-* Same as above using using a prebuilt lookup table T :
-
+* Same as above using using a prebuilt lookup table T:
 ```julia-repl
-julia> x=collect(0:0.01:1); T=[x x.^2]; I=trapezint(T,0,1)
+julia> x=collect(0:0.01:1); T=[x x.^2]; 
+       I=trapezint(T,0,1); display(I);
 ```
 
 ### Dates & authors

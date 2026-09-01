@@ -38,22 +38,20 @@ predicted values are set to missing.
 
 ### Examples
 
-* Let us first define some initial arguments (ck,c,z) and (nmax,dmax,s) :
-
+* Let us first define some initial arguments (ck,c,z) and (nmax,dmax,s):
 ```julia-repl
-julia> ck=[0.5 0.5]; c=rand(10,2); z=randn(10); dmax=0.5; nmax=5; s=1;
+julia> ck=[0.5 0.5]; c=rand(10,2); z=randn(10); 
+       dmax=0.5; nmax=5; s=1;
 ```
 
-* To predict using all values up to radius dmax :
-
+* To predict using all values up to radius dmax:
 ```julia-repl
-julia> zk=kernelsmoothing(ck,c,z,dmax,Inf,s)
+julia> zk=kernelsmoothing(ck,c,z,dmax,Inf,s); display(zk);
 ```
 
-* To predict using at most nmax closest values :
-
+* To predict using at most nmax closest values:
 ```julia-repl
-julia> zk=kernelsmoothing(ck,c,z,Inf,nmax,s)
+julia> zk=kernelsmoothing(ck,c,z,Inf,nmax,s); display(zk);
 ```
 
 * Note that the simple moving average prediction and the nearest neighbour prediction

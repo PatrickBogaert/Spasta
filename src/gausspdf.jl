@@ -21,13 +21,13 @@ with broadcasting possibility.
 * Return the mode of the standard Gaussian pdf when z=0 :
 
 ```julia-repl
-julia> z=0; f=gausspdf(z)
+julia> z=0; f=gausspdf(z); display(f);
 ```
 
 * Return a 5 × 5 array of pdf values using broadcasting :
 
 ```julia-repl
-julia> Z=randn(5,5); F=gausspdf.(Z)
+julia> Z=randn(5,5); F=gausspdf.(Z); display(F);
 ```
 
 ### Dates & authors

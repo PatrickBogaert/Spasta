@@ -13,11 +13,11 @@ in use (e.g., Windows, MacOS, Linux...)
 
 ### Examples
 
-* For obtaining the path to the images directory (a subdirectory of Spasta's directory) and listing its content :
-
+* For obtaining the path to the images directory (a subdirectory of Spasta's directory) 
+  and listing its content:
 ```julia-repl
-julia> path=spastapath(); imagespath=joinpath(path,"images")
-       readdir(imagespath)
+julia> path=spastapath(); imagespath=joinpath(path,"images");
+       ls=readdir(imagespath);display(ls);
 ```
 
 ### Dates & authors

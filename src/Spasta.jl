@@ -14,12 +14,13 @@ __precompile__(true)
 ### Load required packages 
 
 using SpecialFunctions, StatsBase, LinearAlgebra, Markdown, Plots       # essential packages
-using Measures, Format, CSV, DataFrames                                 # secondary packages
+using Measures, Format, CSV, DataFrames, Sobol                          # secondary packages
 
 ### Exported functions : deprecated
 
-export pairsplot2D; 
-include("../deprecated/pairsplot2D.jl")
+export pairsplot2D,gaussmultrand 
+include("../deprecated/pairsplot2D.jl"),
+include("../deprecated/gaussmultrand.jl")
 
 ### Exported functions : datasets folder
 
@@ -36,7 +37,7 @@ include("../test/runtests.jl")
 export coord2dist,neighbours,grid2D,invdist,gausspdf,gausscdf,gaussinv, interp1D,
 trapezint,kernelsmoothing,decluster,bowleygalton,yeojohnson,yeojohnsoninv,funcmin,
 funcsolve,designmatrix,leastsquares,localregression,gwregression,kerneldensity,
-pdf2cdf,cdfinv,qqgauss,gaussmultpdf,gaussmultrand,gaussmultcdf_MC,funcmultmin,
+pdf2cdf,cdfinv,qqgauss,gaussmultpdf,randgaussmult,gaussmultcdf_MC,funcmultmin,
 model,nugV,nugC,expoV,expoC,gaussV,gaussC,spherV,spherC,hsinV,hsinC,cauchyV,cauchyC,
 maternV,maternC,linV,powV,pairsindex,pairsplot,variogram,variogram1D,
 covariogram,covariogram1D,crossvariogram,crossvariogram1D,crosscovariogram,crosscovariogram1D,
@@ -46,7 +47,8 @@ coreg,coregfit,datacheck,datastats,datapurge,datamerge,UT_c,UT_z,UT_idx,UT_c1c2,
 cz2vaco,lincc,gaussmultmom_MC,colorplot,bubbleplot,valplot,scatterplot,histscaled,czidx2coll,
 csv2cleandata,content,boxwhiskerplot,loglike,boxcox,boxcoxinv,coll2czidx,UT_idxidxname,
 qqgaussplot,UT_modelCV,kriging,krigingME,modelST,gaussCST,nugCST,UT_modA,pause,spastapath,
-nearestneigh,printcount,BDFgauss,BDF2ME,codeblocks,polygonplot
+nearestneigh,printcount,BDFgauss,BDF2ME,codeblocks,polygonplot,randpolygon,randsobol,
+ispip,gridpolygon,UT_polygon
 
 include("coord2dist.jl"); include("neighbours.jl"); include("grid2D.jl");
 include("invdist.jl"); include("gausspdf.jl"); include("gausscdf.jl");
@@ -56,7 +58,7 @@ include("yeojohnson.jl"); include("yeojohnsoninv.jl"); include("funcmin.jl");
 include("funcsolve.jl"); include("designmatrix.jl"); include("leastsquares.jl");
 include("localregression.jl"); include("gwregression.jl"); include("kerneldensity.jl");
 include("pdf2cdf.jl"); include("cdfinv.jl"); include("qqgauss.jl");
-include("gaussmultpdf.jl"); include("gaussmultrand.jl"); include("gaussmultcdf_MC.jl");
+include("gaussmultpdf.jl"); include("randgaussmult.jl"); include("gaussmultcdf_MC.jl");
 include("funcmultmin.jl"); include("nugV.jl"); include("nugC.jl"); 
 include("expoV.jl"); include("expoC.jl"); include("gaussV.jl");
 include("gaussC.jl"); include("spherV.jl"); include("spherC.jl");
@@ -87,5 +89,7 @@ include("modelST.jl"); include("gaussCST.jl"); include("nugCST.jl");
 include("UT_modA.jl"); include("pause.jl"); include("spastapath.jl");
 include("nearestneigh.jl"); include("printcount.jl"); include("BDFgauss.jl");
 include("BDF2ME.jl"); include("codeblocks.jl"); include("polygonplot.jl");
+include("randpolygon.jl");include("randsobol.jl");include("ispip.jl");
+include("gridpolygon.jl");include("UT_polygon.jl");
 
 end # end of module

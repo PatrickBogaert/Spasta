@@ -15,7 +15,7 @@
 
 ## Exploratory data analysis (example 1)
 
-In this first example, the user is invited to get familiar with few functions for loading data file and for conducting exploratory data analysis using numerical and graphical tools.
+In this first example, the user is invited to get familiar with a few functions to load data files and to conduct exploratory data analysis using numerical and graphical tools.
 
 ### Loading data
 
@@ -25,15 +25,15 @@ Let us first load the [Belgian temperature](../datasets/index.md#belgian-tempera
 julia> filepath=datasetpath("BelgianTemp.csv");
        (df,M,head)=csv2cleandata(filepath);
 ```
-For the user's convenience, loaded data are both in a DataFrame format in `df` and in a matrix format in `M`, while `head` contains the name of the variables in each column of `M`. Let us display the content of `df`:
+For the user's convenience, loaded data are both in a DataFrame format in `df` and in a matrix format in `M`, while `head` contains the names of the variables in each column of `M`. Let us display the content of `df`:
 ```julia
 julia> display(df);
 ```
-Let us extract the spatial coordinates in an array `c` (in km) and the corresponding altitudes and temperatures in vectors `alt` and `temp`, respectively:
+Let us extract the spatial coordinates in an array `c` (in km) and the corresponding altitudes and temperatures into vectors `alt` and `temp`, respectively:
 ```julia
 julia> c=M[:,2:3]/1000; alt=M[:,4]; temp=M[:,5];
 ```
-In parallel, let us load the polygon for the Belgium border:
+Let us load too the polygon for the Belgian border:
 ```julia
 julia> filepath=datasetpath("BelgiumPolygon.csv");
        (df,B,head)=csv2cleandata(filepath);
@@ -49,11 +49,11 @@ We can get a summary of the most essential statistics separately for each variab
 julia> datastats(c,alt;verb=true);
        datastats(c,temp;verb=true);
 ```
-However, it is useful to group `alt` and `temp` is a same vector `z` for a subsequent multivariate processing:
+However, it is useful to group `alt` and `temp` into a same vector `z` for subsequent multivariate processing:
 ```julia
 julia> (cz,z,idx)=noidx2idx(c,alt,c,temp);
 ```
-where `cz` is now the coordinates for both `alt` and `temp` that are grouped in `z`, while `idx` is a vector of values equal to 1 for `alt` and equal to 2 for `temp`. A richer joint summary of the most essential statistics is now obtained with
+where `cz` now contains the coordinates for both `alt` and `temp` grouped in `z`, while `idx` is a vector of values equal to 1 for `alt` and 2 for `temp`. A richer joint summary of the most essential statistics is now obtained with
 ```julia
 julia> datastats(cz,z;idx,verb=true);
 ```
@@ -63,10 +63,10 @@ julia> datacheck(cz,z;idx,verb=true);
 ```
 Using either (`cz`,`z`,`idx`) or using separately (`c`,`alt`) and (`c`,`temp`), we can now explore futher our data using graphical tools.
 
-### Vizualizing data
+### Visualizing data
 
 [&uarr;](#top)
-Let us explore the spatial organization of `temp`. We will defining first some general information about our various figures:
+Let us explore the spatial organization of `temp`. We will first define some general parameters for our figures:
 ```julia
 julia> h=plot(); (width,height)=h[:size];   # get the default size of a plot
 
@@ -75,7 +75,7 @@ julia> h=plot(); (width,height)=h[:size];   # get the default size of a plot
                size=[1.4*width,1.4*height],
                xlabel="Easting [km]",ylabel="Northing [km]");
 ```
-Let us draw a first figure using markers with a gradient color scheme:
+Let us create a first figure using markers with a gradient color scheme:
 ```julia
 julia> h=colorplot(c,temp;markersize=6,colorbar_title="°C",kwargs...);
        h=polygonplot(xborder,yborder,h);  # this adds the Belgium border
@@ -87,7 +87,7 @@ julia> h=bubbleplot(c,temp;maxsize=10,kwargs...);
        h=polygonplot(xborder,yborder,h);
        display(h);
 ```
-At last, by showing directly the temperature values, by processing first the `kwargs` variable:
+Finally, by showing directly the temperature values,after first processing the `kwargs` variable:
 ```julia
 julia> h=plot(;kwargs...)
        h=valplot(c,temp;h,pointsize=6); 
@@ -111,9 +111,9 @@ Finally, as `alt` and `temp` are strongly correlated, it is worth using
 julia> h=scatterplot(cz,z,idx;idxname=["Altitude [m]","Temperature [°C]"]);
        display(h);
 ```
-for evidencing the negative linear relationship between `temp` and `alt`.
+to evidence the negative linear relationship between `temp` and `alt`.
 
 ### Going further
 
 [&uarr;](#top)
-The main graphical functions have been illustrated above. See also `histscaled()` for density-scaled histograms. Other useful functions for data manipulations are available too. Use the regular `?` help in Julia REPL for accessing the documentation about `decluster()`, `utm()`, `boxcox()`, `yeojohnson()`, `coll2czidx()`, `czidx2coll()`, `datamerge()`, `datapurge()`, `duplicate()`.
+The main graphical functions are illustrated above. See also `histscaled()` for density-scaled histograms. Other useful functions for data manipulations are also available. Use the regular `?` help in Julia REPL for accessing the documentation about `decluster()`, `utm()`, `boxcox()`, `yeojohnson()`, `coll2czidx()`, `czidx2coll()`, `datamerge()`, `datapurge()`, `duplicate()`.

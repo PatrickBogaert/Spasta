@@ -17,8 +17,7 @@ d and will return va of same dimensions.
 
 ### Examples
 
-* Draw the variogram for v=r=1 :
-
+* Draw the variogram for v=r=1:
 ```julia-repl
 julia> d=collect(0:0.05:2); va=cauchyV(d,1,1); 
        using Plots; h=plot(d,va); display(h);

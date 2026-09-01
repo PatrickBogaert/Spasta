@@ -41,14 +41,13 @@ horizontal dashed line.
 
 ### Examples
 
-* Estimate a pure nugget effect variogram over the unit square :
-
+* Estimate a pure nugget effect variogram over the unit square:
 ```julia-repl
 julia> c=rand(100,2); z=randn(100); cl=collect(0:0.05:0.5); 
-       (d,va,o)=variogram(c,z,cl,disp=true); display([d va o]);
+       (d,va,o)=variogram(c,z,cl;disp=true); display([d va o]);
 ```
 
-See also the `pairsplot` function for some examples about the use of amin and amax.
+See also the `pairsplot()` function for some examples about the use of amin and amax.
 
 ### Dates & authors
 

@@ -24,10 +24,10 @@ horizontal dashed line.
 
 ### Examples
 
-* Estimate a pure nugget effect cross-variogram with 10 lags :
-
+* Estimate a pure nugget effect cross-variogram with 10 lags:
 ```julia-repl
-julia> z1=randn(1000); z2=randn(1000); crossvariogram1D(z1,z2,10; disp=true);
+julia> z1=randn(1000); z2=randn(1000); 
+       va=crossvariogram1D(z1,z2,10;disp=true); display(va);
 ```
 
 ### Dates & authors

@@ -20,14 +20,12 @@ for p and returns q of same dimensions.
 
 ### Examples
 
-* Generate a random vector of 10 values from the cdf of the [0,1] uniform cdf :
-
+* Generate a random vector of 10 values from the cdf of the [0,1] uniform cdf:
 ```julia-repl 
 julia> z=[0;1]; F=[0;1]; q=cdfinv(rand(10),z,F);
 ```
 
-* Generate a random array of 5 × 5 values using the discretized standard Gaussian cdf :
-
+* Generate a random array of 5 × 5 values using the discretized standard Gaussian cdf:
 ```julia-repl 
 julia> z=collect(-5:0.2:5); F=gausscdf.(z;m=0,v=1); F[1]=0; F[end]=1;
        q=cdfinv(rand(5,5),z,F);

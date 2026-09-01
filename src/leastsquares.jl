@@ -31,30 +31,30 @@ and the way X is built from X=designmatrix(c,deg).
 
 
 
-* Let us define the design matrix of a simple model at 5 locations in 2D :
-
+* Let us define the design matrix of a simple model at 5 locations in 2D:
 ```julia-repl
 julia> c=rand(5,2); deg=[1 0 ; 0 1]; 
        X=designmatrix(c,deg);       # model is E[Z] = b0 + b1*x + b2*y
+       display(X);
 ```
 
-* Let us now build fictitious observed values :
+* Let us now build fictitious observed values:
 ```julia-repl
 julia> Ez= 2 .+ 1*c[:,1] + 3*c[:,2]; # model is E[Z] = 2 + 1*x + 3*y
        e=randn(5,1)/10;              # random errors
        z=Ez+e;                       # observed values
 ```
 
-* The estimated parameters and values are then obtained with :
+* The estimated parameters and values are then obtained with:
 ```julia-repl
 julia> (b,Vb,s2)=leastsquares(X,z); display(b);
         zest=X*b; display([z zest]);
 ```
 
-* The estimated value at c0=[0 0] is then obtained with :
+* The estimated value at c0=[0 0] is then obtained with:
 ```julia-repl
 julia> c0=[0 0]; X0=designmatrix(c0,deg); 
-       zest0=X0*b; display(zest0)
+       zest0=X0*b; display(zest0);
 ```
 
 ### Dates & authors

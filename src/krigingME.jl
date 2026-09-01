@@ -50,15 +50,14 @@ to `kriging()` for some additional information about them.
 
 ### Examples
 
-* Let us first define some initial arguments :
-
+* Let us first define some initial arguments:
 ```julia-repl
-julia> ck=collect(0:0.1:3); c=[0;1;2;3]; z=[0.75;1;0.6;1]; v=[0.3,1.0,0.5,0.1]; 
+julia> ck=collect(0:0.1:3); c=[0;1;2;3]; 
+       z=[0.75;1;0.6;1]; v=[0.3,1.0,0.5,0.1]; 
        modname="expoC"; modpar=[1,1]; dmax=Inf; nmax=Inf;
 ```
 
-* To compare kriging without and with measurement errors :
-
+* To compare kriging without and with measurement errors:
 ```julia-repl
 julia> (zk_krig,_)=kriging(ck,c,z,modname,modpar,dmax,nmax);
        (zk_ME,_)=krigingME(ck,c,z,v,modname,modpar,dmax,nmax);

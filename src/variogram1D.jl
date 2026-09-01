@@ -23,10 +23,10 @@ horizontal dashed line.
 
 ### Examples
 
-* Estimate a pure nugget effect variogram with 10 lags :
-
+* Estimate a pure nugget effect variogram with 10 lags:
 ```julia-repl
-julia> z=randn(1000); variogram1D(z,10; disp=true);
+julia> z=randn(1000); va=variogram1D(z,10;disp=true);
+       display(va);
 ```
 
 ### Dates & authors

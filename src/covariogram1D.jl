@@ -26,10 +26,9 @@ deviation of the sample.
 
 ### Examples
 
-* Estimate a pure nugget effect covariogram with 10 lags :
-
+* Estimate a pure nugget effect covariogram with 10 lags:
 ```julia-repl
-julia> z=randn(1000); covariogram1D(z,10; disp=true);
+julia> z=randn(1000); co=covariogram1D(z,10;disp=true); display(co);
 ```
 
 ### Dates & authors

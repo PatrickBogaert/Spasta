@@ -30,7 +30,11 @@ For the 3D case :
 
 ### Examples
 
-* a=-pi:pi/16:pi;ci=[cos.(a) sin.(a)];ca=iso2aniso(ci,45,2) : convert the unit cercle to a 45°-tilted ellipse
+* Convert the unit cercle to a 45°-tilted ellipse:
+```julia-repl 
+julia> a=-pi:pi/16:pi;ci=[cos.(a) sin.(a)];ca=iso2aniso(ci,45,2);
+       using Plots; h=plot(ca[:,1],ca[:,2];label=false); display(h);
+```
 
 ### Dates & authors
 

@@ -35,12 +35,13 @@ Type `plotattr(:Series)` and `plotattr(:Plot)` for a list of existing attributes
 
 ### Examples
 
-*  Draw the box and whisker diagram for a random sample of 50 values :
+*  Draw the box and whisker diagram for a random sample of 50 values:
 ```julia-repl 
 julia> z=exp.(randn(50)); 
        using Plots; h=boxwhiskerplot(z); display(h);
 ```
-* Do the same as if these are two samples of 25 values each :
+
+* Do the same as if these are two samples of 25 values each:
 ```julia-repl 
 julia> u=Int.(ones(25)); idx=[u;2*u]; 
        h=boxwhiskerplot(z;idx); display(h);

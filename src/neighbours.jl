@@ -27,22 +27,22 @@ exceed dmax.
 
 ### Examples
 
-* Let us first define some spatial/space-time coordinates c0 and c :
+* Let us first define some spatial/space-time coordinates c0 and c:
 ```julia-repl
 julia> c0=[0 0]; c=[1 0; 2 0 ; 2 1];
 ```
 
- * When considering spatial coordinates with at most 2 closest locations with distances <=1 : 
+ * When considering spatial coordinates with at most 2 closest locations with distances <=1: 
  ```julia-repl
 julia> (idx,d)=neighbours(c0,c,1,2); display(idx); display(d);
 ```
 
-* When considering spatial coordinates with 2 closest locations whatever the distances :
+* When considering spatial coordinates with 2 closest locations whatever the distances:
  ```julia-repl
 julia> (idx,d)=neighbours(c0,c,Inf,2); display(idx); display(d);
 ```
 
-* When considering space-time coordinates with all locations and a scaling factor sc=2 :
+* When considering space-time coordinates with all locations and a scaling factor sc=2:
 ```julia-repl
 julia> (idx,d)=neighbours(c0,c,Inf,Inf;st=true,sc=2); display(idx); display(d);
 ```

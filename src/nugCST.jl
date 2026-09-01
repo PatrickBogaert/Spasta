@@ -20,11 +20,12 @@ return co with same dimensions.
 
 ### Examples
 
-* Draw the covariogram on a regular grid when v=1 :
-
+* Draw the covariogram on a regular grid when v=1:
 ```julia-repl
-julia> ds=collect(0:0.02:1); dt=collect(0:0.02:1); (D,Ds,Dt)=grid2D(ds,dt); 
-       Co=nugCST(Ds,Dt,1); using Plots; heatmap(ds,dt,Co;xlabel="ds",ylabel="dt")
+julia> ds=collect(0:0.02:1); dt=collect(0:0.02:1); 
+       (D,Ds,Dt)=grid2D(ds,dt); Co=nugCST(Ds,Dt,1); 
+       using Plots; h=heatmap(ds,dt,Co;xlabel="ds",ylabel="dt");
+       display(h);
 ```
 
 ### Dates & authors

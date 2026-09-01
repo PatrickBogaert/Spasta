@@ -25,17 +25,17 @@ Function with two methods :
 
 ### Examples
 
-* Index vectors with only pairs for which i<j :
+* Index vectors with only pairs for which i<j:
 ```julia-repl
 julia> n=3; (idx1,idx2)=pairsindex(n); display([idx1 idx2]);
 ```
 
-* Index vectors with all (i,j) pairs (i,j=1,...,n) :
+* Index vectors with all (i,j) pairs (i,j=1,...,n):
 ```julia-repl
 julia> n=3; (idx1,idx2)=pairsindex(n,n); display([idx1 idx2]);
 ```
 
-* Index vectors with all (i,j) pairs (i=1,...,n1 ; j=1...,n2) :
+* Index vectors with all (i,j) pairs (i=1,...,n1 ; j=1...,n2):
 ```julia-repl
 julia> n1=2; n2=3; (idx1,idx2)=pairsindex(n1,n2); display([idx1 idx2]);
 ```

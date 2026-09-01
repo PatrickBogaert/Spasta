@@ -4,7 +4,7 @@
 
 # [&uarr;](../README.md) Spasta.jl - Datasets
 
-Few datasets are included in **Spasta.jl** for the sake of illustration and training. All files are in CSV format and their content is described hereafter. 
+Few datasets are included in **Spasta.jl** for illustration and training purposes. All files are in CSV format, and their content is described hereafter. 
 
 [Dyle river](#dyle-river)&nbsp;| 
 [Swiss Jura](#swiss-jura)&nbsp;|
@@ -15,11 +15,9 @@ Few datasets are included in **Spasta.jl** for the sake of illustration and trai
 ## Dyle river
 
 [&uarr;](#top)
-A survey of springwater quality in the Dyle River basin upstream of Archennes (Belgium) was conducted from 1975 to 1983. Calcium, chloride and nitrate concentrations were measured for 68 springs and six years. The predominance of calcium reflects the mineralogical composition of the aquifer. Geology can explain chloride content. Nitrate is probably linked to the use of fertilizers in the area. 
+A survey of springwater quality in the Dyle River basin upstream of Archennes (Belgium) was conducted from 1975 to 1983. Calcium, chloride and nitrate concentrations were measured for 68 springs over six years. The predominance of calcium reflects the mineralogical composition of the aquifer. Geology can explain chloride content, while nitrate is likely linked to fertilizer use in the area. 
 
 * files: [DyleRiver_Ca.csv](DyleRiver_Ca.csv), [DyleRiver_Cl.csv](DyleRiver_Cl.csv), [DyleRiver_N03.csv](DyleRiver_NO3.csv)
-
-The content of the files has been adapted from the original data (see references).
 
 ### Content
 
@@ -28,8 +26,10 @@ The content of the files has been adapted from the original data (see references
 * NO3: nitrate concentration (in mg/L)
 * code: reference for the spring
 * x: Easting (relative coordinate, in kilometers)
-* y:  Northing (same as above)
-* 19xx: year of the measurement
+* y:  Northing (relative coordinate, in kilometers)
+* 19xx: year of measurement
+
+The file content has been adapted from the original data (see references).
 
 ### References
 
@@ -39,7 +39,7 @@ The content of the files has been adapted from the original data (see references
 ## Swiss Jura
 
 [&uarr;](#top)
-A survey of seven heavy metals (HM's) concentrations in the topsoil was conducted over a 14.5 square km area around La Chaux de Fonds in the Swiss Jura. Samples were collected by combining a square grid and nesting. As shown from the analysis of the 359 samples, spatial patterns and spatial dependence are likely impacted by bedrock types, geological deposits and human activities to a varying extent according to the HM considered.
+A survey of seven heavy metals (HM's) concentrations in topsoil was conducted over a 14.5 square km area around La Chaux-de-Fonds in the Swiss Jura. Samples were collected using a combination of a square grid and nested sampling. Analysis of the 359 samples shows that spatial patterns and spatial dependence are likely affected by bedrock types, geological deposits, and human activities, though the extent varies depending on the heavy metal considered.
 
 * file: [SwissJura.csv](SwissJura.csv)
 
@@ -66,17 +66,17 @@ A survey of seven heavy metals (HM's) concentrations in the topsoil was conducte
 ## Belgian temperature
 
 [&uarr;](#top)
-Thanks to a network of 130 weather stations in Belgium, minimum and maximum temperatures have been collected on a daily basis in 2016. There is a strong negative linear relationship between the altitude and the average temperature of the stations.
+A network of 130 weather stations in Belgium collected daily minimum and maximum temperatures in 2016. There is a strong negative linear relationship between altitude and the average temperature of the stations.
 
 * file: [BelgianTemp.csv](BelgianTemp.csv), [BelgiumPolygon.csv](BelgiumPolygon.csv)
 
 ### Content
 
-* code: reference code for the weather station
-* x: Easting (in meters) based on the Belgian Lambert 2008 projection
-* y: Northing (same as above)
+* code: weather station reference code 
+* x: Easting (in meters, Belgian Lambert 2008 projection)
+* y: Northing (in meters, Belgian Lambert 2008 projection)
 * alt: altitude above sea level (in meters)
-* temp: average of minimum and maximum temperatures over the whole year 2016 (in °C)
+* temp: average of minimum and maximum temperatures over 2016 (in °C)
 
 ### References
 
@@ -85,14 +85,14 @@ Thanks to a network of 130 weather stations in Belgium, minimum and maximum temp
 ## Wolfcamp aquifer
 
 [&uarr;](#top)
-In a study conducted in the eighties by the U.S. Department of Energy, piezometric head measurements were conducted at 85 locations in Texas. The aim was to assess the potential of the Deaf Smith county as a nuclear waste disposal site, while the corresponding aquifer is the main source of water supply for West Texas and is flowing northeastward to Amarillo.
+In a study conducted in the 1980's by the U.S. Department of Energy, piezometric head measurements were taken at 85 locations in Texas. The aim was to assess the potential of Deaf Smith County as a nuclear waste disposal site. The corresponding aquifer is the main water source for West Texas and flows northeastward toward Amarillo.
 
 * file: [WolfcampAquifer.csv](WolfcampAquifer.csv)
 
 ### Content
 
 * x: Easting (relative coordinate, in miles)
-* y: Northing (same as above)
+* y: Northing (relative coordinate, in miles)
 * head: piezometric head (in feet)
 
 ### References
@@ -103,7 +103,7 @@ In a study conducted in the eighties by the U.S. Department of Energy, piezometr
 ## Virginia water
 
 [&uarr;](#top)
-As calcium concentration and pH are key variables for multiple chemical processes in freshwater environments, their values have been compiled for lakes and rivers in Canada and the continental USA. This dataset focus on the state of Virginia. Only locations including at least two measurements at distinct dates have been kept. The means and standard deviations quantify the variability of calcium concentrations and pH values at each location over time. 
+Calcium concentration and pH are key variables for many chemical processes in freshwater environments. This dataset focuses on lakes and rivers in the state of Virginia. It includes only locations with at least two measurements taken on distinct dates. The means and standard deviations quantify the variability of calcium concentrations and pH values at each location over time.
 
 * files: [VirginiaWater_Ca.csv](VirginiaWater_Ca.csv), [VirginiaWater_pH.csv](VirginiaWater_pH.csv), [VirginiaPolygon.csv](VirginiaPolygon.csv)
 
@@ -111,7 +111,7 @@ As calcium concentration and pH are key variables for multiple chemical processe
 
 * lat: latitude (in decimal degrees)
 * lon: longitude (in decimal degrees)
-* dates: number of distinct dates of measurements (with dates>=2)
+* dates: number of distinct measurements dates (with dates>=2)
 * records: number of distinct measurements (with records>=dates)
 * mean: mean of the measurements (in mg/L for Ca, unitless for pH)
 * std: standard deviation of the measurements (in mg/L for Ca, unitless for pH)

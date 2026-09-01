@@ -39,19 +39,21 @@ and the index numbers.
 
 ### Examples
 
-* Let us first define two coordinates in 2D that will be collocated :
+* Let us first define two coordinates in 2D that will be collocated:
 ```julia-repl 
-julia> c_coll=rand(2,2)
-```
-* Build fictitious c,z,idx for 3 variables with c_coll included in c :
-```julia-repl 
-julia> c1=rand(4,2); c2=[c_coll;rand(2,2)]; c3=[rand(2,2);c_coll]; c=[c1;c2;c3]
-       z=rand(12); u=Int.(ones(4)); idx=[u;2*u;3*u]; display([c z idx])
+julia> c_coll=rand(2,2); display(c_coll);
 ```
 
-* Extract now relevant information for c_coll locations (only in variables 2 and 3) :
+* Build fictitious c,z,idx for 3 variables with c_coll included in c:
 ```julia-repl 
-julia> (csub,Zsub,idxnum)=czidx2coll(c,z,idx); display([csub Zsub]); display(idxnum);
+julia> c1=rand(4,2); c2=[c_coll;rand(2,2)]; c3=[rand(2,2);c_coll]; c=[c1;c2;c3];
+       z=rand(12); u=Int.(ones(4)); idx=[u;2*u;3*u]; display([c z idx]);
+```
+
+* Extract now relevant information for c_coll locations (only in variables 2 and 3):
+```julia-repl 
+julia> (csub,Zsub,idxnum)=czidx2coll(c,z,idx); 
+       display([csub Zsub]); display(idxnum);
 ```
 
 ### Dates & authors

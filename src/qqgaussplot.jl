@@ -25,7 +25,7 @@ for a list of existing attributes.
 ### Examples
 
 * Plot the diagram for a sample drawn from a Gaussian distribution with mean 
-  and standard deviation equal to 1 and 2, respectively :
+  and standard deviation equal to 1 and 2, respectively:
 ```julia-repl
 julia> y=randn(100)*2 .+1; 
        using Plots; h=qqgaussplot(y); display(h);

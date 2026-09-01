@@ -47,10 +47,10 @@ as a marker at a null distance.
 
 ### Examples
 
-* Estimate a pure nugget effect cross-covariogram over the unit square (with no collocated values) :
-
+* Estimate a pure nugget effect cross-covariogram over the unit square (with no collocated values):
 ```julia-repl
-julia> c1=rand(100,2); c2=rand(100,2); z1=randn(100); z2=randn(100); cl=collect(0:0.05:0.5); 
+julia> c1=rand(100,2); c2=rand(100,2); 
+       z1=randn(100); z2=randn(100); cl=collect(0:0.05:0.5); 
        (d,co,o)=crosscovariogram(c1,c2,z1,z2,cl;disp=true); display([d co o]);
 ```
 

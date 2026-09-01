@@ -15,7 +15,7 @@
 
 ## Stochastic simulations (example 5)
 
-In this example, the user is invited to get familar with stochastic methods for simulating spatial data. The aim is to generate realistic realizations of a random field by accounting for the spatial dependence as modeled by (cross-)covariograms. The simplest case occurs where the only information to be accounted for is the spatial dependence (unconditional simulation). A more elaborate case occurs where conditioning on known values at a set of locations is also needed (conditional simulations). Although there is no standardized way of conducting simulations in general, typical prior steps involve:
+In this example, the user is invited to get familiar with stochastic methods for simulating spatial data. The aim is to generate realistic realizations of a random field by accounting for the spatial dependence as modeled using (cross-)covariograms. The simplest case is when the only information to be accounted for is the spatial dependence (unconditional simulation). A more elaborate case is when conditioning to known values at a set of locations is also needed (conditional simulations). Although there is no standardized way for conducting simulations in general, typical prior steps involve:
 
 * estimating the spatial dependence using (cross-)(co)variograms
 * modeling (jointly) this spatial dependence
@@ -26,7 +26,7 @@ These steps have been illustrated in [example 4](./example4.md) when using optim
 ### Unconditional simulations
 
 [&uarr;](#top)
-Let us illustrate the use of unconditional simulations by comparing the patterns that are associated with distinct covariogram models. The first one selected here is the widely used exponential covariogram, associated with continuous but non differentiable random fields. The second one is the more peculiar Gaussian covariogram, associated with continuous and infinitely differentiable random fields. Let us define and visualize the corresponding models (a very small nugget effect is added to the Gaussian covariogram to avoid numerical complications):
+Let us illustrate the use of unconditional simulations by comparing the patterns associated with distinct covariogram models. The first one selected here is the widely used exponential covariogram, associated with continuous but non-differentiable random fields. The second one is the less common Gaussian covariogram, associated with continuous and infinitely differentiable random fields. Let us define and then visualize the corresponding models (a very small nugget effect is added to the Gaussian covariogram to avoid numerical complications):
 ```julia
 julia> modname1="expoC";              # exponential covariogram model
        modpar1=[1 0.5];               # range is equal to 0.5
@@ -46,13 +46,13 @@ julia> x=y=collect(0:0.025:1);        # select 41 locations along each axis
        (ck,X,Y)=grid2D(x,y);          # create the grid nodes
        nx=length(x); ny=length(y); 
 ```
-Let us now do few simulations for both models:
+Let us now perform a few simulations for both models:
 ```julia
 julia> nsim=6; 
        zsim1=simuchol(ck,modname1,modpar1;nsim);
        zsim2=simuchol(ck,modname2,modpar2;nsim);
 ```
-From a  visual comparison of the corresponding simulations, it is clear that the spatial patterns associated with these covariogram models are dramatically different.
+A visual comparison of the corresponding simulations shows that the spatial patterns associated with these covariogram models are dramatically different.
 ```julia
 julia> h1=plot(layout=(2,3));      # set up for two figure with 2 by 3 subplots
        h2=plot(layout=(2,3));        
@@ -70,11 +70,11 @@ julia> h1=plot(layout=(2,3));      # set up for two figure with 2 by 3 subplots
        plot!(h2,size=(1200,800));
        display(h1); display(h2);
 ```
-There exists an almost infinite variety of covariogram models, and some of them are even able to reproduce different kind of patterns depending on the selection for their parameters. Type
+There is an almost infinite variety of covariogram models, and some of them can even reproduce different kinds of patterns depending on the choice of their parameters. Use the following command
 ```julia
 julia> content();
 ```
-and look at the **MODELS** section for a list of available covariogram models.
+and look at the **MODELS** section for a list of available models.
 
 ### Conditional simulations
 
@@ -89,7 +89,7 @@ julia> filepath=datasetpath("DyleRiver_Ca.csv");
        z=mean(Z,dims=2);          # average them over the years 
        z=vec(z);                  # convert the column array to a vector
 ```
-Estimating and modeling the variogram is obtained with
+The variogram is estimated and modeled as follows:
 ```julia
 julia> cl=collect(0:1:15);                 # set limits of distance classes
        disp=true;                          
@@ -98,7 +98,7 @@ julia> cl=collect(0:1:15);                 # set limits of distance classes
        modpari=[300,[1000 10]];            # set initial values for parameters
        (modpar,h2)=modelfit(d,va,o,modname,modpari;h);  
 ```
-Let us now define and display a prediction/simulation grid, along with sampled locations overlaid on it:
+Let us now define and display a prediction/simulation grid and display the sampled locations overlaid on it:
 ```julia
 julia> x=collect(6:0.5:32); y=collect(8:0.5:32);
        (ck,X,Y)=grid2D(x,y);                        # create the grid nodes
@@ -111,7 +111,7 @@ julia> x=collect(6:0.5:32); y=collect(8:0.5:32);
        plot!(h;kwargs...,legend=false,title="Prediction grid");
        display(h);
 ```
-For the sake of reference, let us draw the map of predicted calcium concentrations using kriging:
+For reference, let us draw the map of predicted calcium concentrations using kriging:
 ```julia
 julia> dmax=Inf;     # select all locations whatever their distance
        nmax=Inf;     # keep all of them
@@ -125,7 +125,7 @@ julia> dmax=Inf;     # select all locations whatever their distance
        scatter!(h,c[:,1],c[:,2];markercolor=:green,legend=false);
        display(h);
 ```
-Let us do a thousand conditional simulations over the same grid. Covariogram models that are equivalent to the variogram models need to be used. As conditional simulations are assuming that the conditioning values are zero-mean centered, it is also needed to properly account for the mean of the concentrations:
+Let us perform 1000 conditional simulations over the same grid. Covariogram models equivalent to the variogram models need to be used. Since conditional simulations assume that the conditioning values are zero-mean centered, it is also necessary to account for the mean of the concentrations:
 ```julia
 julia> modname=["nugC","spherC"];  # switch from variogram to covariogram models
        m=mean(z);                  # compute mean calcium concentration
@@ -134,7 +134,7 @@ julia> modname=["nugC","spherC"];  # switch from variogram to covariogram models
        zsim=simucholcond(ck,c,zr,modname,modpar;nsim);
        zsim=zsim .+ m;             # add back mean concentration
 ```
-To get an idea about the variability among simulations, let us draw the first few ones:
+To illustrate the variability among simulations, let us draw the first few simulations:
 ```julia
 julia> h=plot(layout=(2,3));       # set up for a figure with 2 by 3 subplots
        for i in 1:6                # loop over the first 6 simulations
@@ -161,4 +161,4 @@ julia> msim=mean(zsim,dims=2);     #  average over the columns of zsim
 ### Going further
 
 [&uarr;](#top)
-For the sake of brevity, unconditional and conditional simulations have been illustrated here using only the `simuchol()` and `simucholcond()` functions, respectively. Both functions rely on computationally demanding Choleky decompositions of covariance matrices, that can become untractable when a large number of locations is involved. In these cases, the `simuseq()` and `simuseqcond()` functions are useful alternatives, thanks to their sequential handling of the simulation procedure.
+For brevity, unconditional and conditional simulations have been illustrated here using only the `simuchol()` and `simucholcond()` functions, respectively. Both functions rely on computationally demanding Cholesky decompositions of covariance matrices, which can become intractable when a large number of locations is involved. In such cases, the `simuseq()` and `simuseqcond()` functions are useful alternatives, thanks to their sequential handling of the simulation procedure.

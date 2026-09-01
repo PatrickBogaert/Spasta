@@ -40,11 +40,11 @@ dashed curves.
 ### Examples
 
 * Estimate a pure nugget effect variogram on the unit square,
-  along with its 95% boostrapped CI :
-
+  along with its 95% boostrapped CI:
 ```julia-repl
 julia> c=rand(100,2); z=randn(100); cl=collect(0:0.05:0.5);
-       variogramCI(c,z,cl; disp=true);
+       (d,va,o,lb,ub)=variogramCI(c,z,cl;disp=true);
+       display([d va o lb ub]);
 ```
 
 ### Dates & authors

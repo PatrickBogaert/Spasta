@@ -586,50 +586,82 @@ if isequal(funcname,"gaussmultpdf") || isequal(funcname,"all") println(str)
 
 end
 
-str=("--------- Test for gaussmultrand -----------")
+str=("--------- Test for randgaussmult -----------")
 
-if isequal(funcname,"gaussmultrand") || isequal(funcname,"all") println(str)
+if isequal(funcname,"randgaussmult") || isequal(funcname,"all") println(str)
 
-  n=1000
-  z=gaussmultrand(n,2)
-  # h=scatter(z[:,1],z[:,2],
-  #     ylimits=(-5,5),
-  #     xlimits=(-5,5),
-  #     aspect_ratio = :equal
-  # )
-  # display(h)
-  print("m1=");display(mean(z[:,2]))
-  print("m2=");display(mean(z[:,1]))
-  print("std1=");display(std(z[:,2]))
-  print("std2=");display(std(z[:,2]))
+  n=1024;
+
+  display("Using pseudo-random numbers");
+
+  m=[0;0];
+  V=[1 0;0 1];
+  z=randgaussmult(n,2);     
+  mest=[mean(z[:,1]),mean(z[:,2])];
+  Vest= [std(z[:,1])         cor(z[:,1],z[:,2]);
+         cor(z[:,1],z[:,2])  std(z[:,2])]
+  print("[m mest] = ");display([m mest]);
+  print("[V Vest] = ");display([V Vest]);
+  println();
 
   m=[2;-1]
   V=diagm([1;1])
-  z=gaussmultrand(n,2;m,V)
-  # h=scatter(z[:,1],z[:,2],
-  #     ylimits=(-5,5),
-  #     xlimits=(-5,5),
-  #     aspect_ratio = :equal
-  # )
-  # display(h)
-  print("m1=");display(mean(z[:,2]))
-  print("m2=");display(mean(z[:,1]))
-  print("std1=");display(std(z[:,2]))
-  print("std2=");display(std(z[:,2]))
+  z=randgaussmult(n,2;m,V);
+  mest=[mean(z[:,1]),mean(z[:,2])];
+  Vest= [std(z[:,1])         cor(z[:,1],z[:,2]);
+         cor(z[:,1],z[:,2])  std(z[:,2])]
+  print("[m mest] = ");display([m mest]);
+  print("[V Vest] = ");display([V Vest]);
+  println();
 
   m=[0;0]
   V=[1 -0.9;-0.9 1]
-  z=gaussmultrand(n,2;m,V)
-  # h=scatter(z[:,1],z[:,2],
-  #     ylimits=(-5,5),
-  #     xlimits=(-5,5),
-  #     aspect_ratio = :equal
-  # )
-  # display(h)
-  print("m1=");display(mean(z[:,2]))
-  print("m2=");display(mean(z[:,1]))
-  print("std1=");display(std(z[:,2]))
-  print("std2=");display(std(z[:,2]))
+  z=randgaussmult(n,2;m,V);
+  mest=[mean(z[:,1]),mean(z[:,2])];
+  Vest= [std(z[:,1])         cor(z[:,1],z[:,2]);
+         cor(z[:,1],z[:,2])  std(z[:,2])]
+  print("[m mest] = ");display([m mest]);
+  print("[V Vest] = ");display([V Vest]);
+  println();
+
+  h=scatter(z[:,1],z[:,2];xlims=[-3,3],ylims=[-3,3]); 
+  display(h);
+
+
+  display("Using quasi-random numbers");
+
+  m=[0;0];
+  V=[1 0;0 1];
+  z=randgaussmult(n,2;algo="quasi");     
+  mest=[mean(z[:,1]),mean(z[:,2])];
+  Vest= [std(z[:,1])         cor(z[:,1],z[:,2]);
+         cor(z[:,1],z[:,2])  std(z[:,2])]
+  print("[m mest] = ");display([m mest]);
+  print("[V Vest] = ");display([V Vest]);
+  println();
+
+  m=[2;-1]
+  V=diagm([1;1])
+  z=randgaussmult(n,2;m,V,algo="quasi");
+  mest=[mean(z[:,1]),mean(z[:,2])];
+  Vest= [std(z[:,1])         cor(z[:,1],z[:,2]);
+         cor(z[:,1],z[:,2])  std(z[:,2])]
+  print("[m mest] = ");display([m mest]);
+  print("[V Vest] = ");display([V Vest]);
+  println();
+
+  m=[0;0]
+  V=[1 -0.9;-0.9 1]
+  z=randgaussmult(n,2;m,V,algo="quasi");
+  mest=[mean(z[:,1]),mean(z[:,2])];
+  Vest= [std(z[:,1])         cor(z[:,1],z[:,2]);
+         cor(z[:,1],z[:,2])  std(z[:,2])]
+  print("[m mest] = ");display([m mest]);
+  print("[V Vest] = ");display([V Vest]);
+  println();
+
+  h=scatter(z[:,1],z[:,2];xlims=[-3,3],ylims=[-3,3]); 
+  display(h);
 
 end
 
@@ -642,7 +674,7 @@ if isequal(funcname,"gaussmultcdf_MC") || isequal(funcname,"all") println(str)
   V=[1 0 ; 0 1];
   ub=[1;2];
   ndim=2;
-  z=gaussmultrand(n,ndim;m,V);
+  z=randgaussmult(n,ndim;m,V);
   idx=(z[:,1].<ub[1]) .&& (z[:,2].<ub[2]);
   F1=sum(idx)/n;
   F2=gaussmultcdf_MC(ub;m,V,n);
@@ -658,12 +690,12 @@ if isequal(funcname,"gaussmultcdf_MC") || isequal(funcname,"all") println(str)
 
   ndim=5;
   ub=zeros(ndim);
-  (F,err)=gaussmultcdf_MC(ub;verb=true);
+  F=gaussmultcdf_MC(ub;verb=true);
   println("Ftheor=$(0.5^ndim), F=$F");
 
   ndim=1;
   ub=zeros(ndim);
-  (F,err)=gaussmultcdf_MC(ub;verb=true);
+  F=gaussmultcdf_MC(ub;verb=true);
   println("Ftheor=$(0.5), F=$F");
 
 end
@@ -2685,6 +2717,86 @@ if isequal(funcname,"polygonplot") || isequal(funcname,"all") println(str)
   h=scatter(rx,ry);
   h=polygonplot(x,y,h;alphain=0.4,colorin=:red);
   display(h);
+
+end
+
+str=("--------- Test for randpolygon -----------")
+
+if isequal(funcname,"randpolygon") || isequal(funcname,"all") println(str)
+
+  x=[0.7,1,0.7,0.4,0.2]; 
+  y=[0,0.5,1,0.8,0.3];
+  n=1000;
+  r=randpolygon(n,x,y);
+  h=scatter(r[:,1],r[:,2];label=false); 
+  h=polygonplot(x,y,h); 
+  display(h);
+
+  x=[0.7,1,0.7,0.4,0.2]; 
+  y=[0,0.5,1,0.8,0.3];
+  n=1000; r=randpolygon(n,x,y;algo="quasi");
+  h=scatter(r[:,1],r[:,2];label=false); 
+  h=polygonplot(x,y,h); 
+  display(h);
+
+end
+
+str=("--------- Test for randsobol -----------")
+
+if isequal(funcname,"randsobol") || isequal(funcname,"all") println(str)
+
+  n=2^10; ndim=2; 
+  r=randsobol(n,ndim);
+  h=scatter(r[:,1],r[:,2];label=false);
+  display(h)
+
+end
+
+str=("--------- Test for ispip -----------")
+
+if isequal(funcname,"ispip") || isequal(funcname,"all") println(str)
+
+  x=[0.1,0.9,0.7,0.9,0.1,0.5];
+  y=[0.9,0.9,0.4,0.1,0.1,0.6];
+  loc=collect(0:0.1:1);
+  (c,X,Y)=grid2D(loc,loc);
+
+  bitvec=ispip(c,x,y);
+  c_in=c[bitvec,:]; c_out=c[.!bitvec,:];
+  h=plot();
+  scatter!(h,c_in[:,1],c_in[:,2];markercolor=:blue,legend=false);
+  scatter!(h,c_out[:,1],c_out[:,2];markercolor=:red,legend=false);
+  h=polygonplot(x,y,h); display(h);
+
+end
+
+str=("--------- Test for gridpolygon -----------")
+
+if isequal(funcname,"gridpolygon") || isequal(funcname,"all") println(str)
+
+  x=[0.1,0.9,0.7,0.9,0.1,0.5]; 
+  y=[0.9,0.9,0.4,0.1,0.1,0.6];
+  dx=dy=0.07; c=gridpolygon(x,y,dx,dy);
+  h=scatter(c[:,1],c[:,2];legend=false);
+  h=polygonplot(x,y,h); display(h);
+
+end
+
+str=("--------- Test for UT_polygon -----------")
+
+if isequal(funcname,"UT_polygon") || isequal(funcname,"all") println(str)
+
+x=[0,0.5,1,1,0,0];
+y=[1,1,1,0,0,1];
+display([x y])
+(x,y,n)=UT_polygon("UT_polygon",x,y);
+display([x y])
+
+x=[0.5,1,1,0,0];
+y=[1,1,0,0,1];
+display([x y])
+(x,y,n)=UT_polygon("UT_polygon",x,y);
+display([x y])
 
 end
 

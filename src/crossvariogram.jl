@@ -41,8 +41,7 @@ horizontal dashed line.
 
 ### Examples
 
-* Estimate a pure nugget effect cross-variogram over the unit square :
-
+* Estimate a pure nugget effect cross-variogram over the unit square:
 ```julia-repl
 julia> c=rand(100,2); z1=randn(100); z2=randn(100); cl=collect(0:0.05:0.5); 
        (d,va,o)=crossvariogram(c,z1,z2,cl;disp=true); display([d va o]);

@@ -37,10 +37,9 @@ is below 1e-4 for a latitude difference of 1° at the equator.
 
 ### Examples
 
-* UTM coordinates of the Atomium in Brussels, Belgium :
-
+* UTM coordinates of the Atomium in Brussels, Belgium:
 ```julia-repl 
-julia> c=utm([50.890163106 4.337998648])
+julia> c=utm([50.890163106 4.337998648]); display(c);
 ```
 
 ### References

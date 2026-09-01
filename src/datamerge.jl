@@ -32,15 +32,14 @@ from all contagious and non-processable values among {NaN,Inf,missing,nothing}
 
 ### Examples
 
-* For keeping only the maximum value at identical locations when there is no idx :
-
+* For keeping only the maximum value at identical locations when there is no idx:
 ```julia-repl
-julia> c=[1 0; 1 1; 0 1; 1 1;1 1]; z=[4;6;3;2;5]; f=z -> max(z...); (cnew,znew)=datamerge(c,z;f);
+julia> c=[1 0; 1 1; 0 1; 1 1;1 1]; z=[4,6,3,2,5]; 
+       f=z -> max(z...); (cnew,znew)=datamerge(c,z;f);
        display([c z]); display([cnew znew]);
 ```
 
-* Doing the same now when there is idx :
-
+* Doing the same now when there is an idx:
 ```julia-repl
 julia> idx=[1;1;2;3;3]; (cnew,znew,idxnew)=datamerge(c,z;idx,f);
        display([c z idx]); display([cnew znew idxnew]);

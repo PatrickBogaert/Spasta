@@ -31,10 +31,10 @@ are the standard deviations of the samples.
 
 ### Examples
 
-* Estimate a pure nugget effect cross-covariogram with 10 lags :
-
+* Estimate a pure nugget effect cross-covariogram with 10 lags:
 ```julia-repl
-julia> z1=randn(1000); z2=randn(1000); crosscovariogram1D(z1,z2,10; disp=true);
+julia> z1=randn(1000); z2=randn(1000); 
+       co=crosscovariogram1D(z1,z2,10;disp=true); display(co);
 ```
 
 ### Dates & authors

@@ -21,10 +21,10 @@ for x and returns y of same dimensions.
 
 ### Examples
 
-* Interpolate the values of y=sin(x) at x=pi/6 from a prebuild lookup table T :
-
+* Interpolate the values of y=sin(x) at x=pi/6 from a prebuild lookup table T:
 ```julia-repl
-julia> xT=(0:pi/20:2*pi); T=[xT sin.(xT)]; y=interp1D(pi/6,T)
+julia> xT=(0:pi/20:2*pi); T=[xT sin.(xT)]; 
+       y=interp1D(pi/6,T); display(h);
 ```
 
 * If needed and prior to the call, use T[sortperm(T[:,1]),:] for sorting 

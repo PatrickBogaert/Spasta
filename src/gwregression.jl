@@ -44,23 +44,20 @@ predicted values and estimated variances are set to missing.
 
 ### Examples
 
-* Let us first define some initial arguments ck=[xk yk], c=[x y] and z in 2D :
-
+* Let us first define some initial arguments ck=[xk yk], c=[x y] and z in 2D:
 ```julia-repl
 julia> ck=[0.5 0.5]; c=rand(5,2); z=randn(5);
 ```
 
 * Let us consider the regression model Z = b0 + b1\\*y1 + b2\\*y2 + e with two 
-  vectors y1 and y2 :
-
+  vectors y1 and y2:
 ```julia-repl
 julia> y1=rand(5); y2=rand(5); Y=[y1 y2]; 
        y1k=rand(1); y2k=rand(1); Yk=[y1k y2k];
        deg=[1 0; 0 1];
 ```
 
-* For predicting now at ck with s=1 and all values, we have : 
-
+* For predicting now at ck with s=1 and all values, we have: 
 ```julia-repl
 julia> s=1; nmax=dmax=Inf; 
        (zk,vk)=gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg); 
@@ -68,12 +65,11 @@ julia> s=1; nmax=dmax=Inf;
 ```
 
 * Note that when coordinates are used as explanatory variables, this 
-  yields the same result as the `localregression()` function. E.g. :
-
+  yields the same result as the `localregression()` function. E.g.:
 ```julia-repl
 julia> Yk=ck; Y=c; 
        (zk1,vk1)=gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg);
-       (zk2,vk2)=localregression(ck,c,z,dmax,nmax,s,deg)
+       (zk2,vk2)=localregression(ck,c,z,dmax,nmax,s,deg);
        display([zk1 zk2 vk1 vk2]);
 ```
 

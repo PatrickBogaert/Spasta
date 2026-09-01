@@ -13,15 +13,13 @@ and wait for Enter key to be pressed.
 
 ### Examples
 
-* Using the default values for msg and color :
-
+* Using the default values for msg and color:
 ```julia-repl
-julia> pause()
+julia> pause();
 ```
-* Using customized values for msg and color :
-
+* Using customized values for msg and color:
 ```julia-repl
-julia> pause(msg="Waiting...",color=:red)
+julia> pause(msg="Waiting...",color=:red);
 ```
 
 ### Dates & authors

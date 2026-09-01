@@ -27,7 +27,7 @@ julia> n=100;
        for i in 1:n sleep(0.01); printcount(i,n) end
 ```
 
-* Do the same with other values for delay, message and color
+* Do the same with other values for delay, message and color:
 ```julia-repl
 julia> n=100; delay=0.01; msg="iteration"; color=:red;
        for i in 1:n printcount(i,n;delay,msg,color) end

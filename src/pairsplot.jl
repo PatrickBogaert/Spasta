@@ -42,36 +42,31 @@ are handled for the angle a :
 
 ### Examples
 
-* Let us first define a random set of 2D coordinates over the unit square :
-
+* Let us first define a random set of 2D coordinates over the unit square:
 ```julia-repl
 julia> c=rand(50,2); 
        using Plots; h=scatter(c[:,1],c[:,2], label=false); display(h);
 ```
 
-* Select all possible pairs of points whatever the distance :
-
+* Select all possible pairs of points whatever the distance:
 ```julia-repl
 julia> dmin=0; dmax=Inf; 
        (idx1,idx2,h)=pairsplot(c,dmin,dmax); display(h);
 ```
 
-* Select all pairs with an angle of ± 20° around the horizontal axis :
-
+* Select all pairs with an angle of ± 20° around the horizontal axis:
 ```julia-repl
 julia> dmin=0; dmax=Inf; amin=-20; amax=20; 
        (idx1,idx2,h)=pairsplot(c,dmin,dmax;amin,amax); display(h);
 ```
 
-* Select all pairs with an angle of ± 20° around the vertical axis :
-
+* Select all pairs with an angle of ± 20° around the vertical axis:
 ```julia-repl
 julia> dmin=0; dmax=Inf; amin=70; amax=-70; 
        (idx1,idx2,h)=pairsplot(c,dmin,dmax;amin,amax); display(h);
 ```
 
-* Same as above but only for distances in (0,0.25] :
-
+* Same as above but only for distances in (0,0.25]:
 ```julia-repl
 julia> dmin=0; dmax=0.25; amin=70; amax=-70; 
        (idx1,idx2,h)=pairsplot(c,dmin,dmax;amin,amax); display(h);

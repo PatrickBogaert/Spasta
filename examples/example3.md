@@ -15,7 +15,7 @@
 
 ## Spatial dependence estimation and modeling (example 3)
 
-In this example, the user is invited to get familar with the assessment of spatial dependence in a dataset by using variograms and covariograms. The classical estimators are assuming that data can reasonably be considered as first-order stationary (i.e., the mean is spatially constant). When this is not the case, the mean needs to be estimated and substracted first before processing further. Both situations will be illustrated. Finally, the estimation and modeling of the (co)variograms will be extended to the multivariate case, i.e., when several variables are at hand at the same time.
+In this example, the user is invited to become familiar with the assessment of spatial dependence in a dataset through the use of variograms and covariograms. The classical estimators assume that data can reasonably be considered to be first-order stationary (i.e., the mean is spatially constant). When this is not the case, the mean must first be estimated and subtracted before proceeding further. Both situations will be illustrated. Finally, the estimation and modeling of the (co)variograms will be extended to the multivariate case, i.e., when multiple variables are available simultaneously.
 
 * [The case of stationary data](#the-case-of-stationary-data)
 * [The case of nonstationary data (1/2)](#the-case-of-nonstationary-data-12)
@@ -25,33 +25,33 @@ In this example, the user is invited to get familar with the assessment of spati
 ### The case of stationary data
 
 [&uarr;](#top)
-Let us load the [Swiss Jura](../datasets/index.md#swiss-jura) dataset by focusing on the chromium concentrations first:
+Let us load the [Swiss Jura](../datasets/index.md#swiss-jura) dataset, focusing first on chromium concentrations:
 ```julia
 julia> filepath=datasetpath("SwissJura.csv");
        (df,M,head)=csv2cleandata(filepath);
        display(df);
 ```
-Let us build the correponding array `c` of coordinates and vector `z` of chromium concentrations:
+Let us build the array `c` of coordinates and the vector `z` of chromium concentrations:
 ```julia
 julia> c=M[:,1:2]; z=M[:,9];
 ```
 
-An overview of the spatial distribution of chromium concentrations is obtained with
+An overview of the spatial distribution of chromium concentrations can be obtained with
 ```julia
 julia> kwargs=(title="Chromium",legend=false,aspect_ratio=:equal,
                xlim=(0.3,5.1),ylim=(0.3,5.9),
                xlabel="Easting [km]",ylabel="Northing [km]",
                colorbar_title="ppm");    
-       h=colorplot(c,z;markersize=6,kwargs...);  # put the result in an Plots object
+       h=colorplot(c,z;markersize=6,kwargs...);  # store result in a Plots object
        plot!(h;size=(600,600));                  # increase the default size
        display(h);                               # display the object
 ```
-As there is no indication of a spatially non constant mean, (co)variograms can be estimated and modeled using these raw values.
+As there is no indication of a spatially non-constant mean, (co)variograms can be estimated and modeled using these raw values.
 
 #### Estimating (co)variograms
 
 [&uarr;](#top)
-Let us start by the estimation of the covariogram:
+Let us start with the estimation of the covariogram
 
 ```julia
 julia> cl=collect(0:0.1:2);                # set limits of distance classes
@@ -59,9 +59,7 @@ julia> cl=collect(0:0.1:2);                # set limits of distance classes
        (d,co,o)=covariogram(c,z,cl;disp);  # estimate covariogram
        display([d co o]);                  # display results
 ```
-
-that shows a clear spatial dependence up to a distance of about 1 km. This is also confirmed from the estimation of the variogram:
-
+that shows a clear spatial dependence up to a distance of about 1 km. This is also confirmed by the estimation of the variogram:
 ```julia
 julia> (d,va,o,h)=variogram(c,z,cl;disp);  # estimate variogram (stored in h)
        display([d va o]);                  # display results
@@ -70,8 +68,7 @@ julia> (d,va,o,h)=variogram(c,z,cl;disp);  # estimate variogram (stored in h)
 #### Modeling (co)variograms
 
 [&uarr;](#top)
-Modeling variograms and covariograms requires choosing basic models that appropriately reproduce the behaviour of the corresponding estimates. Let us choose a combination of nugget effect `nugV()` and exponential `expoV()` variogram models, along with initial guesses `modpari` for the parameters:
-
+Modeling variograms and covariograms requires selecting basic models that reproduce the general behaviour of the corresponding estimates. Let us choose a combination of nugget effect `nugV()` and exponential `expoV()` variogram models, along with initial guesses `modpari` for the parameters:
 ```julia
 julia> modname=["nugV","expoV"];  # set the content of modname for a variogram
        modpari=[20,[90 0.6]];     # set the initial values for parameters
@@ -90,7 +87,7 @@ julia> filepath=datasetpath("BelgianTemp.csv");
        (df,M,head)=csv2cleandata(filepath);
        display(df);
 ```
-Let us extract the spatial coordinates in an array `c` (in km) and the corresponding altitudes and temperatures in vectors `alt` and `temp`, respectively:
+Let us extract the spatial coordinates into an array `c` (in km) and the corresponding altitudes and temperatures into vectors `alt` and `temp`, respectively:
 ```julia
 julia> c=M[:,2:3]/1000; alt=M[:,4]; temp=M[:,5];
 ```
@@ -103,13 +100,13 @@ julia> kwargs=(title="Temperature",legend=false,aspect_ratio=:equal,
        h=colorplot(c,temp;markersize=6,kwargs...); 
        display(h);
 ```    
-One can see a NW-SE temperature gradient that strongly correlates with altitude:
+A NW-SE temperature gradient, which correlates strongly with altitude, is visible:
 ```julia
 julia> (cz,z,idx)=noidx2idx(c,alt,c,temp);
        h=scatterplot(cz,z,idx;idxname=["Altitude [m]","Temperature [°C]"]);
        display(h);
 ```
-Assuming a linear relationship between temperature and altitude, it can be estimated and substracted from the initial `temp` values in order to get residual temperatures values `temp0`:
+Assuming a linear relationship between temperature and altitude, this relationship can be estimated and subtracted from the initial `temp` values to obtain the residual temperatures values `temp0`:
 ```julia
 julia> deg=1;                    # set polynomial degree equal to 1
        X=designmatrix(alt,deg);  # build X matrix for the regression model m=X*b+eps
@@ -124,7 +121,7 @@ julia> kwargs=(xlabel="Altitude [m]",ylabel="Temperature [°C]",legend=false);
        h=scatter(alt,temp;kwargs...);
        plot!(h,alt,m;color=:red);
 ```
-The temperature residuals `temp0` do not exhibit any clear non constan mean:
+The temperature residuals `temp0` do not exhibit any clear non-constant mean:
 ```julia
 julia> h=colorplot(c,temp0;markersize=6,kwargs...); 
        plot!(h,title="Temperature residuals");
@@ -155,7 +152,7 @@ julia> filepath=datasetpath("WolfcampAquifer.csv");
        (df,M,head)=csv2cleandata(filepath);
        display(df);
 ```
-Let us extract the spatial coordinates in an array `c` and the corresponding pizeometric heads in vector `z`:
+Let us extract the spatial coordinates into an array `c` and the corresponding piezometric heads into a vector `z`:
 ```julia
 julia> c=M[:,1:2]; z=M[:,3];
 ```
@@ -168,7 +165,7 @@ julia> kwargs=(title="Piezometric head",legend=false,aspect_ratio=:equal,
        h=colorplot(c,z;markersize=6,kwargs...);
        display(h);
 ```    
-where one can see a marked SW-NE gradient. Let us try to model it using a regression model where the 2D spatial coordinates are used as explanatory variables to represent a plane:
+This reveals a marked SW-NE gradient. Let us model it using a regression modelin which the 2D spatial coordinates are used as explanatory variables to represent a plane:
 
 ```julia
 julia> deg=[1 0;0 1];            # set polynomial degree equal to 1 in both directions
@@ -178,7 +175,7 @@ julia> deg=[1 0;0 1];            # set polynomial degree equal to 1 in both dire
        m=X*b;                    # estimate mean piezometric head
        z0=z-m;                   # calculate residuals z0
 ```
-The residuals `z0` do not exhibit any clear non constan mean:
+The residuals `z0` do not exhibit any clear non-constan mean:
 ```julia
 julia> h=colorplot(c,z0;markersize=6,kwargs...); 
        plot!(h;title="Temperature residuals");
@@ -204,7 +201,7 @@ julia> modname=["nugV","spherV"];  # set the content of modname for a variogram
 ### The multivariate case
 
 [&uarr;](#top)
-Let us come back to the [Swiss Jura](../datasets/index.md#swiss-jura) dataset by focusing jointly on cobalt and chromium concentrations:
+Let us come back to the [Swiss Jura](../datasets/index.md#swiss-jura) dataset, focusing jointly on cobalt and chromium concentrations:
 ```julia
 julia> filepath=datasetpath("SwissJura.csv");
        (df,M,head)=csv2cleandata(filepath);
@@ -215,19 +212,19 @@ Let us reshape these data for an easier multivariate processing:
 ```julia
 julia> (cz,z,idx)=coll2czidx(c,Z);   # pile up coordinates c and array of values Z
 ```
-One can see that cobalt an chromium are correlated:
+It is obvious that cobalt and chromium are correlated:
 ```julia
 julia> h=scatterplot(cz,z,idx;idxname=head);
        display(h);
 ```
-Thanks to the data reshaping, it is now possible to estimate all (cross-)(co) variograms with a single command line. E.g., for estimating the variograms of cobalt and chromium, along with their cross-variogram:
+After reshaping the data, it is now possible to estimate all (cross-)(co) variograms with a single command. E.g., for estimating the variograms of cobalt and chromium, along with their cross-variogram:
 ```julia
 julia> cl=collect(0:0.1:2);   # set classes limits
        disp=true;             # a display is wanted
        output="va";           # (cross)variograms are wanted
        (D,Va,O,h)=coreg(cz,z,idx,cl;output,disp);  # estimate them (stored in object h)
 ```
-Although one could fit separately the cobalt and chromium variograms as done before, this is not a good idea if the goal is to use them jointly in a prediction method like cokriging (see next [example 4](example4.md)). Indeed, doing so will generally lead to non valid joint (co)variogram models. Building a valid joint model can be done by relying on the Linear Model of Coregionalization (LMC). Let us choose a nugget effect `nugV()` and two distinct spherical `spherV()` variogram models with ranges equal to 0.5 km and 1.3 km, respectively. The LMC is then directly estimated with
+Although the cobalt and chromium variograms could be fitted separately, as done previously, this is not recommended if the goal is to use them jointly in a prediction method like cokriging (see next [example 4](example4.md)). Indeed, this approach generally leads to invalid joint (co)variogram models. Building a valid joint model can be done by relying on the Linear Model of Coregionalization (LMC). Let us choose a nugget effect `nugV()` and two distinct spherical `spherV()` variogram models with ranges equal to 0.5 km and 1.3 km, respectively. The LMC is then directly estimated with
  ```julia
 julia> modname=["nugV","spherV","spherV"]   # set the content of modname for variograms
        modpar=[1,[1,0.5],[1,1.3]]           # set the initial values for parameters 
@@ -241,8 +238,8 @@ The resulting `A`  vector will now be used jointly with `modname` and `modpar` f
 ### Going further
 
 [&uarr;](#top)
-There are numerous functions that are dedicated to the estimation of variograms and covariograms in various situations. Type
+Numerous functions are dedicated to the estimation of variograms and covariograms in various situations. Use the following command
  ```julia
  julia> content();
  ```
- and look at the **COVARIOGRAPHY** section for more information about them. Look too at the **MODELS** section for a list of (space-)time variogram and covariogram models that are are available. The `model()` function contains few examples for building spatial models using `modname` and `modpar`. For a detailed presentation about the way space(-time) (co)variogram models are encoded in the `modname`, `modpar` and `A` arguments in general, do refer to the [documentation](../doc/index.md) in Markdown format.
+ and consult the **COVARIOGRAPHY** section for more information. Also consult the **MODELS** section for a list of available (space-)time variogram and covariogram models. The `model()` function includes several examples for building spatial models using `modname` and `modpar`. For a detailed explanation of how space(-time) (co)variogram models are encoded in the `modname`, `modpar` and `A` arguments in general, please refer to the Markdown [documentation](../doc/index.md).

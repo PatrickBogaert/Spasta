@@ -41,11 +41,11 @@ distances, the CI bounds under H0 are represented as dashed curves.
 ### Examples
 
 * Estimate a pure nugget effect covariogram on the unit square,
-  along with its 95% boostrapped CI :
-
+  along with its 95% boostrapped CI:
 ```julia-repl
 julia> c=rand(100,2); z=randn(100); cl=collect(0:0.05:0.5);
-       covariogramCI(c,z,cl; disp=true);
+       (d,co,o,lb,ub)=covariogramCI(c,z,cl;disp=true); 
+       display([d co o lb ub]);
 ```
 
 ### Dates & authors

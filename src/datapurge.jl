@@ -31,15 +31,13 @@ by this function whatever the choice made for the del string (see below).
 
 ### Examples
 
-* When removing only NaN's :
-
+* When removing only NaN's:
 ```julia-repl
 julia> c=[1 0; 1 1; 0 1; 1 1;1 1]; z=[4;NaN;3;Inf;5]; (cnew,znew)=datapurge(c,z,del="isnan")
        display([c z]); display([cnew znew]);
 ```
 
-* When removing all contagious and non-processable values :
-
+* When removing all contagious and non-processable values:
 ```julia-repl
 julia> (cnew,znew)=datapurge(c,z,del="all")
        display([c z]); display([cnew znew]);

@@ -31,18 +31,18 @@ Type `plotattr(:Series)` and `plotattr(:Plot)` for a list of existing attributes
 
 ### Examples
 
-* Let us first define two sets of 50 and 150 coordinates each in 2D :
+* Let us first define two sets of 50 and 150 coordinates each in 2D:
 ```julia-repl 
 julia> c_coll1=rand(50,2); c_coll2=rand(150,2);
 ```
 
-* Let us build fictitious c,z,idx for 3 variables with (c\\_coll1,c\\_coll2) included in c :
+* Let us build fictitious c,z,idx for 3 variables with (c\\_coll1,c\\_coll2) included in c:
 ```julia-repl 
-julia> c1=[c_coll1;rand(150,2)]; c2=[c_coll2;rand(50,2)]; c3=[c_coll1;c_coll2]; c=[c1;c2;c3];
-       z=randn(600); u=Int.(ones(200)); idx=[u;2*u;3*u];
+julia> c1=[c_coll1;rand(150,2)]; c2=[c_coll2;rand(50,2)]; c3=[c_coll1;c_coll2]; 
+       c=[c1;c2;c3]; z=randn(600); u=Int.(ones(200)); idx=[u;2*u;3*u];
 ```
 
-* We can now draw the corresponding histograms and scatter plots (there is nothing for pair 1-2)
+* We can now draw the corresponding histograms and scatter plots (there is nothing for pair 1-2):
 ```julia-repl 
 julia> using Plots; h=scatterplot(c,z,idx); display(h);
 ```

@@ -24,22 +24,19 @@ value as predicted value.
 
 ### Examples
 
-* Let us first define some initial arguments (ck,c,z) :
-
+* Let us first define some initial arguments (ck,c,z):
 ```julia-repl
 julia> ck=[0.5 0.5]; c=rand(10,2); z=randn(10);
 ```
  
-* To do spatial predictions with 2D spatial coordinates :
-
+* To do spatial predictions with 2D spatial coordinates:
 ```julia-repl
-julia> zk=nearestneigh(ck,c,z)
+julia> zk=nearestneigh(ck,c,z); display(zk);
 ```
 
-* To do space-time predictions with 1D spatial coordinates and sc=1 :
-
+* To do space-time predictions with 1D spatial coordinates and sc=1:
 ```julia-repl
-julia> zk=nearestneigh(ck,c,z;sc=1)
+julia> zk=nearestneigh(ck,c,z;sc=1); display(zk);
 ```
 
 ### Dates & authors
@@ -48,7 +45,7 @@ julia> zk=nearestneigh(ck,c,z;sc=1)
 * Patrick Bogaert
 
 """ 
-    function nearestneigh(ck,c,z;st=false,sc=missing,verb=false)
+function nearestneigh(ck,c,z;st=false,sc=missing,verb=false)
 
     ### Do unit tests and get dimensions
 

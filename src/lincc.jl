@@ -13,6 +13,20 @@ are used. See [1,2] for more information.
 * z2 : vector (n) -- sample values from a 2nd distribution
 * rlin : scalar -- Lin's coefficient (with rlin in [-1,1])
 
+### Examples
+
+* Compare the Pearson's and Lin's correlations:
+```julia-repl
+julia> n=50; b=1.5; 
+       z1=randn(n); z2=b*z1+randn(n)/5;
+       r_pearson=cor(z1,z2); r_lin=lincc(z1,z2);
+       display([r_pearson r_lin]);
+       using Plots; h=scatter(z1,z2,label=false); 
+       plot!(h,[-4,4],[-4,4]; linestyle=:dash,label="1:1 line");
+       plot!(h,aspect_ratio=:equal;)
+       display(h);
+``` 
+
 ### References
 
 * [1] Lin, L.I-K. A concordance correlation coefficient to evaluate reproducibility. Biometrics, Vol. 45, No. 1, pp. 255-268, 1989.

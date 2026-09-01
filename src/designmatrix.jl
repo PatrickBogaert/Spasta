@@ -34,26 +34,24 @@ of arbitrary orders can be built from it. However, off-diagonal elements are res
 Let us assume that x,y,z are 3 vectors (variables) with n values each.
 
 *  If c=[x y z], we then have for the model Y = b0 + b1\\*x + b2\\*y + b3\\*z + e 
-   the result X=[ones(n,1) x y z]. E.g., :
-
+   the result X=[ones(n,1) x y z]. E.g.:
 ```julia-repl
 julia> c=rand(5,3); deg=[1 0 0 ; 0 1 0 ; 0 0 1]; X=designmatrix(c,deg);
-       display(c); display(deg); display(X)
+       display(c); display(deg); display(X);
 ```
 
 *  If c=[x y], we then have for the model Y = b0 + b1\\*x + b2\\*x\\*y + b3\\*y + e 
-   the result X=[ones(n,1) x x.*y y]. E.g., :
-
+   the result X=[ones(n,1) x x.*y y]. E.g.:
 ```julia-repl
 julia> c=rand(5,2); deg=[1 0 ; 1 1]; X=designmatrix(c,deg);
-       display(c); display(deg); display(X)
+       display(c); display(deg); display(X);
 ```
 
 * If c=[x y], we then have for the model b0 + b1\\*x + b2\\*x^2 + b3\\*x\\*y + b4\\*y + b5\\*y^2 + e 
-  the result X=[ones(n,1) x x.^2 x.*y y y.^2]. E.g., :
+  the result X=[ones(n,1) x x.^2 x.*y y y.^2]. E.g.:
 ```julia-repl
 julia> c=rand(5,2); deg=[2 0 ; 1 2]; X=designmatrix(c,deg);
-       display(c); display(deg); display(X)
+       display(c); display(deg); display(X);
 ```
   
 ### Dates & authors

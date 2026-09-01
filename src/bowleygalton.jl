@@ -13,9 +13,9 @@ of a sample.
 
 ### Examples
 
-* Skewness computed from a sample of the standard Gaussian distribution :
+* Skewness computed from a sample of the standard Gaussian distribution:
 ```julia-repl
-julia> z=randn(100,1); sk=bowleygalton(z)
+julia> z=randn(100,1); sk=bowleygalton(z); display(sk);
 ```
 
 ### References

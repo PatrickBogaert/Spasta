@@ -27,15 +27,13 @@ If no duplicate is found, then empty vectors idx1 and idx2 are returned.
 
 ### Examples
 
-* Find duplicate coordinate [1 1] in a single array c :
-
+* Find duplicate coordinate [1 1] in a single array c:
 ```julia-repl
 julia> c=[1 1;2 1;1 1;3 2;1 1]; (idx1,idx2)=duplicate(c); 
        display(c); display([idx1 idx2]);
 ```
 
-* Find duplicates coordinate [1 2] in two arrays c1 and c2 :
-
+* Find duplicates coordinate [1 2] in two arrays c1 and c2:
 ```julia-repl
 julia> c1=[1 1;1 2;1 3]; c2=[1 2;0 2;0 3]; (idx1,idx2)=duplicate(c1,c2);
        display(c1); display(c2); display([idx1 idx2]);

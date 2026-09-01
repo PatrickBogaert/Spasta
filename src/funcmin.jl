@@ -23,26 +23,26 @@ interval using a bisection method.
 
 ### Examples
 
-* Locate the minimum of f(x)=(x-0.5)^2 over [-1,1] :
+* Locate the minimum of f(x)=(x-0.5)^2 over [-1,1]:
 ```julia-repl
-julia> x0=funcmin(x->(x-0.5)^2,-1,1)
+julia> x0=funcmin(x->(x-0.5)^2,-1,1); display(x0);
 ```
 
-* Same as above, with no more than 20 iterations (a warning is issued) :
+* Same as above, with no more than 20 iterations (a warning is issued):
 ```julia-repl
-julia> x0=funcmin(x->(x-0.5)^2,-1,1;nit=20) 
+julia> x0=funcmin(x->(x-0.5)^2,-1,1;nit=20); display(x0);
 ```
 
-Additional positional and keywords arguments can be passed to the function as well. E.g. :
+Additional positional and keywords arguments can be passed to the function as well. E.g.:
 
-* Same as above with k as positional argument :
+* Same as above with k as positional argument:
 ```julia-repl
-julia> k=0.5; f=(x,k)->(x-k)^2; x0=funcmin(f,-1,1,k)
+julia> k=0.5; f=(x,k)->(x-k)^2; x0=funcmin(f,-1,1,k); display(x0);
 ```
 
-* Same as above with k as keyword argument :
+* Same as above with k as keyword argument:
 ```julia-repl
-julia> k=2; f=(x;k)->(x-0.5)^k; x0=funcmin(f,-1,1;k)
+julia> k=2; f=(x;k)->(x-0.5)^k; x0=funcmin(f,-1,1;k); display(x0);
 ```
 
 ### Dates & authors

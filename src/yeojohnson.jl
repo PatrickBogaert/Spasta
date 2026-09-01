@@ -14,28 +14,29 @@ values drawn from an unspecified distribution.
 
 ### Examples
 
-* Apply the transform to a lognormally distributed sample of 1000 values :
+* Apply the transform to a lognormally distributed sample of 1000 values:
 ```julia-repl
 julia> z=exp.(randn(1000) .- 1); zyeo=yeojohnson(z,-1);
 ```
 
 * The transform is monotonic and can be inverted. The following call of the 
   inverse transform (see the `yeojohnsoninv()` function) yields values that are 
-  identical to the original ones (up to the rounding errors) :
+  identical to the original ones (up to the rounding errors):
 ```julia-repl
-julia> zz=yeojohnsoninv(zyeo,-1); display([z zz])
+julia> zz=yeojohnsoninv(zyeo,-1); display([z zz]);
 ```
 
 * Estimate the value of the power so that the skewness of the sample is as  
-  close as possible to 0 (see the `bowleygalton()` and `funcsolve()` functions) : 
+  close as possible to 0 (see the `bowleygalton()` and `funcsolve()` functions): 
 ```julia-repl
-julia> f=(pow,z)->bowleygalton(yeojohnson(z,pow)); a=-5; b=1; powest=funcsolve(f,a,b,z)
+julia> f=(pow,z)->bowleygalton(yeojohnson(z,pow)); a=-5; b=1; 
+       powest=funcsolve(f,a,b,z); display(powest);
 ```
 
 ### References
 
-[1] Yeo, I. and Johnson, R.A. A new family of power transformations to improve 
-normality or symmetry. Biometrika, Vol. 87, No. 4, pp. 954-959, 2000.
+* [1] Yeo, I. and Johnson, R.A. A new family of power transformations to improve 
+  normality or symmetry. Biometrika, Vol. 87, No. 4, pp. 954-959, 2000.
 
 ### Dates & authors
 

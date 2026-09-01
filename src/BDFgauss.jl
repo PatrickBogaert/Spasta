@@ -31,7 +31,7 @@ julia> m=1; v=2; mc=[2;3]; vc=[0.5;0.5];
        disp=true; (mf,vf)=BDFgauss(m,v,mc,vc;disp);
 ```
 
-* Same as above with an additional less informative (i.e. closer to the marginal) pdf :
+* Same as above with an additional less informative (i.e. closer to the marginal) pdf:
 ```julia-repl
 julia> m=1; v=2; mc=[2;3;-0.25]; vc=[0.5;0.5;0.9];
        disp=true; (mf,vf)=BDFgauss(m,v,mc,vc;disp);
@@ -39,8 +39,10 @@ julia> m=1; v=2; mc=[2;3;-0.25]; vc=[0.5;0.5;0.9];
 
 ### References
 
-* [1] Bogaert, P. and Fasbender, D. Bayesian data fusion in a spatial prediction context: a general formulation. Stochastic Environmental Research and Risk Assessment, Vol. 21, pp. 695-709, 2007.
-* [2] Fasbender, D., Peeters, L., Bogaert, P. and Dassargues, A. Bayesian data fusion applied to water table spatial mapping. Water Resources Research, Vol. 44, No. 12, 2008.
+* [1] Bogaert, P. and Fasbender, D. Bayesian data fusion in a spatial prediction context: a 
+  general formulation. Stochastic Environmental Research and Risk Assessment, Vol. 21, pp. 695-709, 2007.
+* [2] Fasbender, D., Peeters, L., Bogaert, P. and Dassargues, A. Bayesian data fusion 
+  applied to water table spatial mapping. Water Resources Research, Vol. 44, No. 12, 2008.
 
 ### Dates & authors
 

@@ -37,14 +37,15 @@ Type `plotattr(:Series)`, `plotattr(:Plot)` and `? bar` for a list of attributes
 
 ### Examples
 
-* Estimate and draw the density-scaled histogram of a random sample :
+* Estimate and draw the density-scaled histogram of a random sample:
 ```julia-repl 
-julia> z=randn(1000); (cl,fr,h)=histscaled(z;disp=true);
+julia> z=randn(1000); (cl,fr)=histscaled(z;disp=true);
 ```
 
-* Use the `bar()` function for drawing the histogram :
+* Use the `bar()` function for drawing the histogram:
 ```julia-repl 
-julia> bar((cl[1:end-1]+cl[2:end])/2,fr)
+julia> h=bar((cl[1:end-1]+cl[2:end])/2,fr);
+       using Plots; display(h);
 ```
 
 ### References

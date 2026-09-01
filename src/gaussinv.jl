@@ -21,21 +21,22 @@ with broadcasting possibility.
 * Return q=0 for the standard Gaussian distribution when p=0.5 :
 
 ```julia-repl
-julia> p=0.5; q=gaussinv(p)
+julia> p=0.5; q=gaussinv(p); display(q);
 ```
 
 * Return a 5 × 5 array of quantile values using broadcasting :
 
 ```julia-repl
-julia> P=rand(5,5); Q=gaussinv.(P)
+julia> P=rand(5,5); Q=gaussinv.(P); display(Q);
 ```
 
 * When p=0 and p=1, the results are z=-Inf and z=Inf, respectively, 
   but same results are obtained for values numerically too close to 0 and 1 :
 
 ```julia-repl
-julia> a1=gaussinv(1e-17); a2=gaussinv(1e-16); b1=gaussinv(1-1e-16); b2=gaussinv(1-1e-17);
-       display([a1 a2 b1 b2])
+julia> a1=gaussinv(1e-17); a2=gaussinv(1e-16); 
+       b1=gaussinv(1-1e-16); b2=gaussinv(1-1e-17);
+       display([a1 a2 b1 b2]);
 ```
 
 

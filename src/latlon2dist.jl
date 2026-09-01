@@ -27,16 +27,14 @@ from planar projections are no longer satisfactory.
 
 ### Examples
 
-* Compute the equatorial circumference D of the WGS-84 sphere :
-
+* Compute the equatorial circumference D of the WGS-84 sphere:
 ```julia-repl
-julia> D=2*latlon2dist([0 0],[0 180])
+julia> D=2*latlon2dist([0 0],[0 180]); display(D);
 ```
 
-* Same value as above by computing the polar circumference :
-
+* Same value as above by computing the polar circumference:
 ```julia-repl
-julia> D=2*latlon2dist([-90 0],[90 0])
+julia> D=2*latlon2dist([-90 0],[90 0]); display(D);
 ```
 
 ### Dates & authors

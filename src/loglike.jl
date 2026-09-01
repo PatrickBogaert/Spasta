@@ -27,12 +27,12 @@ parameters of the f distribution for which the log-likelihood is computed.
 
 * Compute the log-likelihood of m=0 and v=1 given a random sample from the 
   standard Gaussian distribution (see the `gausspdf()` function for the 
-  correspondence with the (argsf,kwargsf) arguments) :
+  correspondence with the (argsf,kwargsf) arguments):
 ```julia-repl
 julia> z=randn(1000); f=gausspdf; logL=loglike(f,z;m=0,v=1)
 ```
 
-* Plot the log-likelihood for m values ranging from -1 to 1 :
+* Plot the log-likelihood for m values ranging from -1 to 1:
 ```julia-repl
 julia> mvec=(-1:0.1:1); logLvec=[]; 
        for i in eachindex(mvec) push!(logLvec,loglike(f,z;m=mvec[i],v=1)) end; 

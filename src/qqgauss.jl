@@ -15,7 +15,7 @@ diagram.
 
 ### Examples
 
-* Transform a sample drawn from the uniform distribution :
+* Transform a sample drawn from the uniform distribution:
 ```julia-repl
 julia> u=rand(100); z=qqgauss(u);
        using Plots; h=scatter(z,u,xlabel="z",ylabel="u"); display(h);

@@ -34,13 +34,13 @@ on the right, i.e. with (cl[i],cl[i+1]] for the ith interval.
 
 ### Examples
 
-* For the variogram estimation, e.g., the `variogram()` and `cz2vaco()` functions 
-  yield the same returns : 
+* E.g., for the variogram estimation, the `variogram` and `cz2vaco` functions 
+  yield the same returns: 
 ```julia-repl
 julia> c=rand(100,2); z=randn(100); cl=collect(0:0.1:0.6);
        (d1,va1,o1)=variogram(c,z,cl);
        f=(z1,z2) -> 0.5*(z1-z2).^2; (d2,va2,o2)=cz2vaco(c,z,cl,f);
-       display([d1 d2 va1 va2 o1 o2])
+       display([d1 d2 va1 va2 o1 o2]);
 ```
 
 ### Dates & authors

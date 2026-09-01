@@ -39,19 +39,19 @@ from the following list (in that order) : `:circle, :rect, :utriangle, :dtriangl
 
 ### Examples
 
-* Plot 50 random values at random 2D locations over the unit square :
+* Plot 50 random values at random 2D locations over the unit square:
 ```julia-repl
 julia> c=rand(50,2); z=randn(50); 
        using Plots; h=colorplot(c,z); display(h);
 ```
 
-* Do the same with two markers for two sets of 25 values each :
+* Do the same with two markers for two sets of 25 values each:
 ```julia-repl
 julia> u=Int.(ones(25)); idx=[u;2*u]; 
        h=colorplot(c,z;idx); display(h);
 ```
 
-* Do the same with another color gradient :
+* Do the same with another color gradient:
 ```julia-repl
 julia> h=colorplot(c,z;idx,color=:jet); display(h);
 ```

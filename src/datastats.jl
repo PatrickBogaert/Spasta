@@ -42,20 +42,17 @@ of including c (and idx, see below) depends on the requested statistics :
 
 ### Examples
 
-* Return all statistics for a random sample when there is no idx :
-
+* Return all statistics for a random sample when there is no idx:
 ```julia-repl 
 julia> c=rand(100,2); z=randn(100); out=datastats(c,z);
 ```
 
-* Doing the same now when there is idx (but no collocated values) :
-
+* Doing the same now when there is idx (but no collocated values):
 ```julia-repl 
 julia> u=Int.(ones(50)); idx=[u;2*u]; out=datastats(c,z;idx);
 ```
 
-* Doing the same now with idx and collocated values ; print correlations too :
-
+* Doing the same now with idx and collocated values ; print correlations too:
 ```julia-repl 
 julia> c=rand(50,2); c=[c;c]; out=datastats(c,z;idx); display(out.array_corrP);
 ```

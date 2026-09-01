@@ -38,19 +38,19 @@ from the following list (in that order) : `:blue, :orange, :green, :red, :purple
 
 ### Examples
 
-* Plot 50 random values at random 2D locations over the unit square :
+* Plot 50 random values at random 2D locations over the unit square:
 ```julia-repl
 julia> c=rand(50,2); z=randn(50); 
        using Plots; h=bubbleplot(c,z); display(h);
 ```
 
-* Do the same with two colors for two sets of 25 values each :
+* Do the same with two colors for two sets of 25 values each:
 ```julia-repl
 julia> u=Int.(ones(25)); idx=[u;2*u]; 
        h=bubbleplot(c,z;idx); display(h);
 ```
 
-* Do the same with bigger bubbles :
+* Do the same with bigger bubbles:
 ```julia-repl
 julia> h=bubbleplot(c,z;idx,maxsize=40); display(h);
 ```

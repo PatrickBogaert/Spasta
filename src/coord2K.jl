@@ -44,8 +44,7 @@ When st=true, modname and modpar should refer to a space-time covariogram model
 
 * Estimate the 3 × 3 covariance matrix between two variables at same 1D locations 
   using an exponential covariogram model with variances and covariance equal to 1 
-  and 0.9, respectively :
-
+  and 0.9, respectively:
 ```julia-repl
 julia> c1=c2=[0,1,2]; modname="expoC"; modpar=[1,1]; idx1=[1,1,1]; idx2=[2,2,2];
        A=[1 0.9;0.9 1]; K=coord2K(c1,c2,modname,modpar;idx1,idx2,A); display(K);

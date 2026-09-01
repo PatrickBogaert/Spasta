@@ -21,13 +21,13 @@ with broadcasting possibility.
 * Return p=0.5 for the standard Gaussian cdf when z=0 :
 
 ```julia-repl
-julia> z=0; p=gausscdf(z)
+julia> z=0; p=gausscdf(z); display(p);
 ```
 
 * Return a 5 × 5 array of cdf values using broadcasting :
 
 ```julia-repl
-julia> Z=randn(5,5); P=gausscdf.(Z)
+julia> Z=randn(5,5); P=gausscdf.(Z); display(P);
 ```
 
 ### Dates & authors

@@ -4,7 +4,8 @@
     hnew=polygonplot(x,y,h;kwargsplot...)
 
 Overlay a polygon on an existing plot with optional properties for masking 
-the inner side, the outer side and the edges of the polygon. 
+the inner side, the outer side and the edges of the polygon. The polygon 
+must be simple (i.e., not self-intersecting) and without holes. 
 
 ### Arguments and returns
 
@@ -35,7 +36,7 @@ linecolor, linewidth and linestyle.
 
 * Let us first define a triangle and some random points over the unit square:
 ```julia-repl
-julia> x=[0.8,0.5,0.2,0.8]; y=[0.8,0.2,0.7,0.8];
+julia> x=[0.8,0.5,0.2]; y=[0.8,0.2,0.7];
        n=200; rx=rand(n,1); ry=rand(n,1);
 ```
 
@@ -59,22 +60,21 @@ julia> h=scatter(rx,ry;label=false);
 
 ### Dates & authors
 
-* Modified August 24, 2026 -- Created August 22, 2026
+* Modified August 31, 2026 -- Created August 22, 2026
 * Patrick Bogaert
 
 """
 function polygonplot(x,y,h;kwargsplot...)
 
-     ### Chek for issues with inputs
+     ### Do unit tests
 
-    if !(isa(x,Vector)) || !(isa(y,Vector))
-        @error("polygonplot: both x and y must be vectors.")
-    end
+    (x,y,_)=UT_polygon("polygonplot",x,y)
 
-    if length(x)!==length(y)
-        @error("polygonplot: vectors x and y must have same length.")
-    end
+    ### Close polygon on itself
 
+    x=[x;x[1]]
+    y=[y;y[1]]
+    
     ### set default plot arguments (user-modifiable)
 
     kwargsdefaultedge=Dict(:linecolor=>:black,:linewidth=>1,:linestyle=>:solid)

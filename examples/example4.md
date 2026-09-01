@@ -15,7 +15,7 @@
 
 ## Spatial prediction: optimal stochastic methods (example 4)
 
-In this example, the user is invited to get familar with an optimal prediction method named (co)kriging, also known as the Best Linear Unbiased Predictor (BLUP). The aim is to predict at best the value of a variable at unsampled locations based on neighbouring known values. The simplest case is the situation where a single variable is at hand (univariate case). This is easily generalized to the case of several variables (multivariate case). Although there is no standardized way of conducting such predictions, typical steps prior to using (co)kriging involve:
+In this example, the user is invited to get familiar with an optimal prediction method named (co)kriging, also known as the Best Linear Unbiased Predictor (BLUP). The aim is to best predict the value of a variable at unsampled locations based on neighbouring known values. The simplest case is the situation where a single variable is at hand (univariate case). This is easily generalized to the case of several variables (multivariate case). Although there is no standardized way for conducting such predictions, the typical steps prior to using (co)kriging are:
 
 * estimating the spatial dependence using (cross-)(co)variograms
 * modeling (jointly) this spatial dependence
@@ -26,16 +26,14 @@ These steps have been illustrated in [example 2](./example2.md) and [example 3](
 ### The univariate case
 
 [&uarr;](#top)
-As for the case of stationary data in [example 3](./example3.md), let us first focus on chromium concentrations from the [Swiss Jura](../datasets/index.md#swiss-jura) dataset:
-
+As in the case of stationary data in [example 3](./example3.md), let us first focus on chromium concentrations from the [Swiss Jura](../datasets/index.md#swiss-jura) dataset:
 ```julia
 julia> filepath=datasetpath("SwissJura.csv");
        (df,M,head)=csv2cleandata(filepath);
        display(df);
        c=M[:,1:2]; z=M[:,9];
 ```
-Estimating and modeling the variogram is obtained with
-
+The variogram is estimated and modeled as follows:
 ```julia
 julia> cl=collect(0:0.1:2);                # set limits of distance classes
        disp=true;                          
@@ -45,7 +43,7 @@ julia> cl=collect(0:0.1:2);                # set limits of distance classes
        (modpar,h2)=modelfit(d,va,o,modname,modpari;h);  
        display(h2);                        # display fitted model
 ```
-Let us now define and display the prediction grid, along with sampled locations overlaid on it:
+Let us now define and display the prediction grid and display the sampled locations overlaid on it:
 ```julia
 julia> x=collect(0.3:0.05:5.1); y=collect(0.3:0.05:5.9);
        (ck,X,Y)=grid2D(x,y);                        # create the prediction grid
@@ -59,7 +57,7 @@ julia> x=collect(0.3:0.05:5.1); y=collect(0.3:0.05:5.9);
        plot!(h;kwargs...,legend=false,title="Prediction grid");
        display(h);
 ```
-What is sought for are the predictions `zk` at locations `ck` based on known values `z` at locations `c`, using the variogram model contained in `modname` and `modpar`:
+We seek the predictions `zk` at locations `ck` using the known values `z` at locations `c` and the variogram model defined by `modname` and `modpar`:
 ```julia
 julia> dmax=Inf;     # select all locations whatever their distance
        nmax=15;      # but keep only the 15 closest ones
@@ -67,7 +65,7 @@ julia> dmax=Inf;     # select all locations whatever their distance
        verb=true     # print the count of predicted values
        (zk,vk)=kriging(ck,c,z,modname,modpar,dmax,nmax;poly,verb);    
 ```
-where `vk` is the prediction variance. Maps for `zk` and `vk` values can now be drawn:
+where `vk` is the prediction variance. Maps of `zk` and `vk` values can now be drawn:
 ```julia
 julia> Zk=reshape(zk,ny,nx); Vk=reshape(vk,ny,nx);
        h1=heatmap(x,y,Zk;kwargs...,
@@ -78,7 +76,7 @@ julia> Zk=reshape(zk,ny,nx); Vk=reshape(vk,ny,nx);
                          colorbar_title="ppm^2");
        display(h1);display(h2);
 ```
-Let us slightly improve the map by neutralizing predicted values associated with high prediction variances (i.e., predicted values located far away from known ones):
+Let us slightly improve the map by masking predicted values associated with high prediction variance (i.e., predicted values located far away from known ones):
 ```julia
 julia> ishighvar=(vk.>0.8*max(vk...));   # threshold is 80% of max. prediction variance
        zk[ishighvar].=NaN;               # convert corresponding values to NaN 
@@ -96,7 +94,7 @@ julia> Zk=reshape(zk,ny,nx);
 ### The multivariate case
 
 [&uarr;](#top)
-As for the case of multivariate data in [example 3](./example3.md), let us now focus on cobalt and chromium concentrations from the [Swiss Jura](../datasets/index.md#swiss-jura) dataset:
+As in the case of multivariate data in [example 3](./example3.md), let us now focus on cobalt and chromium concentrations from the [Swiss Jura](../datasets/index.md#swiss-jura) dataset:
 
 ```julia
 julia> filepath=datasetpath("SwissJura.csv");
@@ -105,7 +103,7 @@ julia> filepath=datasetpath("SwissJura.csv");
        c=M[:,1:2]; Z=M[:,8:9];head=head[8:9];
        (cz,z,idx)=coll2czidx(c,Z); 
 ```
-where `idx` values equal to 1 are associated with cobalt, while values equal to 2 are associated with chromium. Estimating and modeling jointly (cross)-variograms is obtained with
+where values of `idx` equal to 1 are associated with cobalt, while values equal to 2 are associated with chromium. The joint estimation and modeling of (cross-)variograms is performed as follows:
 ```julia
 julia> cl=collect(0:0.1:2);   # set classes limits
        disp=true;            
@@ -116,7 +114,7 @@ julia> cl=collect(0:0.1:2);   # set classes limits
        (A,h2)=coregfit(D,Va,O,modname,modpar;h) # fit the LMC
        display(h2);
 ```
-Using the same prediction grid as before, the predicted values of chromium using cokriging are now given with
+Using the same prediction grid as before, the predicted chromium values using cokriging are now obtained as follows:
 ```julia
 julia> nk=size(ck,1);          # get the number of grid nodes
        idxk=Int.(2*ones(nk));  # chromium values are predicted for all nodes
@@ -124,7 +122,7 @@ julia> nk=size(ck,1);          # get the number of grid nodes
        nmax=30;                # but keep only the 30 closest ones
        (zk2,vk2)=kriging(ck,cz,z,modname,modpar,dmax,nmax;idxk,idx,A,verb);
 ```
-Drawing the map by neutralizing predicted values with high prediction variances is done with
+A map where predicted values with a high prediction variance are masked is obtained with:
 ```julia
 julia> ishighvar=(vk2.>0.8*max(vk2...));  # threshold is 80% of max. prediction variance
        zk2[ishighvar].=NaN;               # convert corresponding values to NaN 
@@ -135,13 +133,13 @@ julia> ishighvar=(vk2.>0.8*max(vk2...));  # threshold is 80% of max. prediction 
        scatter!(h1,c[:,1],c[:,2];legend=false,markercolor=:green);
        display(h1);
 ```
-Clearly, maps of predicted values and prediction variances for kriging and cokriging are very similar here, as cobalt and chromium values are known at the same set of locations; cobalt concentrations do not convey much additional information.
+Clearly, the maps of predicted values and prediction variances for kriging and cokriging are very similar here, as cobalt and chromium values are known at the same set of locations; cobalt concentrations provide little additional information.
 
 ### Going further
 
 [&uarr;](#top)
-The `kriging()` function is covering other cases that are going far beyond the simple distinction between the univariate and multivariate cases that were illustrated here. See the corresponding help for more information. Other functions for optimal prediction are also available for dedicated tasks. Type
+The `kriging()` function covers other cases that go far beyond the simple distinction between the univariate and multivariate cases illustrated here. See the corresponding help for more information. Other functions for optimal prediction are also available for dedicated tasks. Use the following command
 ```julia
 julia> content();
 ```
-and look at the **PREDICTION** section for more information about them.
+and consult the **PREDICTION** section for more details.

@@ -41,11 +41,10 @@ as a marker at a null distance.
 
 ### Examples
 
-* Estimate a pure nugget effect covariogram over the unit square :
-
+* Estimate a pure nugget effect covariogram over the unit square:
 ```julia-repl
 julia> c=rand(100,2); z=randn(100); cl=collect(0:0.05:0.5); 
-       (d,co,o)=covariogram(c,z,cl,disp=true); display([d co o]);
+       (d,co,o)=covariogram(c,z,cl;disp=true); display([d co o]);
 ```
 
 See also the `pairsplot()` function for some examples about the use of amin and amax.

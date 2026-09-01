@@ -22,8 +22,7 @@ k-->Inf yields the Gaussian variogram model.
 
 ### Examples
 
-* Draw the variogram for v=r=k=1 :
-
+* Draw the variogram for v=r=k=1:
 ```julia-repl
 julia> d=collect(0:0.05:2); va=ratquaV(d,1,1,1); 
        using Plots; h=plot(d,va); display(h);

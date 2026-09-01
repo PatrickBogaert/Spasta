@@ -22,7 +22,7 @@ refer to the columns of Z.
 
 ### Examples
 
-* Reshape collocated information at three 2D locations for two variables :
+* Reshape collocated information at three 2D locations for two variables:
 ```julia-repl 
 julia> c=rand(3,2); Z=randn(3,2); (cvec,zvec,idx)=coll2czidx(c,Z);
        display([c Z]); display([cvec zvec idx]);

@@ -44,18 +44,17 @@ and the corresponding optional parameters (r,tol).
 
 ### Examples
 
-* Let us create a fictitious method-of-moments estimate :
-
+* Let us create a fictitious method-of-moments estimate:
 ```julia-repl
 julia> c=rand(100,2); modname=["nugC","spherC"]; modpar=[1,[2,0.5]];
-       z=simuchol(c,modname,modpar);
-       cl=collect(0:0.05:1); using Plots; (d,va,o,h)=variogram(c,z,cl,disp=true);
+       z=simuchol(c,modname,modpar); cl=collect(0:0.05:1); 
+       (d,va,o,h)=variogram(c,z,cl,disp=true);
 ```
 
-* Let us now estimate the parameters of the corresponding model :
-
+* Let us now estimate the parameters of the corresponding model:
 ```julia-repl
-julia> modpar0=modelfit(d,va,o,["nugV","spherV"],[1,[2 0.5]];h);
+julia> (modpar0,h)=modelfit(d,va,o,["nugV","spherV"],[1,[2 0.5]];h);
+       display(modpar0);
 ```
 
 ### Dates & authors

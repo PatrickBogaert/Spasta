@@ -36,19 +36,19 @@ list (in that order) : `:blue, :orange, :green, :red, :purple, :brown, :pink, :g
 
 ### Examples
 
-* Plot 20 random values at random 2D locations over the unit square :
+* Plot 20 random values at random 2D locations over the unit square:
 ```julia-repl
 julia> c=rand(20,2); z=randn(20); 
        using Plots; h=valplot(c,z); display(h);
 ```
 
-* Do the same with two colors for two sets of 10 values each :
+* Do the same with two colors for two sets of 10 values each:
 ```julia-repl
 julia> u=Int.(ones(10)); idx=[u;2*u]; 
        h=valplot(c,z;idx); display(h);
 ```
 
-* Do the same with a 45° text rotation :
+* Do the same with a 45° text rotation:
 ```julia-repl
 julia> h=valplot(c,z;idx,rotation=45); display(h);
 ```

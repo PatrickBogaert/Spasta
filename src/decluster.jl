@@ -23,8 +23,7 @@ surrounding locations.
 
 ### Examples
 
-* Weights based on the mean distance to the 2 closest locations in 2D :
-
+* Using weights based on the mean distance to the 2 closest locations in 2D:
 ```julia-repl
 julia> c=rand(10,2); w=decluster(c,2); 
        using Plots; h=valplot(c,w); display(h);

@@ -22,8 +22,7 @@ covariogram model.
 
 ### Examples
 
-* Draw the covariogram for v=r=k=1 :
-
+* Draw the covariogram for v=r=k=1:
 ```julia-repl
 julia> d=collect(0:0.05:2); co=maternC(d,1,1,1); 
        using Plots; h=plot(d,co); display(h);

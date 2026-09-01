@@ -63,34 +63,41 @@ pair of the relevant lines in the c coordinates.
 
 ### Examples
 
-Let us assume an arbitrary triplet (c,z,idx) with following looked-for properties :
-
-* Index of missing values in z :
-
+* Let us assume first an arbitrary triplet (c,z,idx):
 ```julia-repl
-julia> out=datacheck(c,z;idx,lookfor="ismissing"); 
-       display(out.idx_ismissing)
+julia> n=10; c=rand(n,2); z=randn(n); idx=Int.(rand(1:3,n));
+       c[3,:]=c[2,:];idx[3]=idx[2];
+       display([c z idx]);
 ```
 
-* Index of duplicate coordinates when only c is specified (all other indexes are empty) :
+* For the index of missing values in z:
+```julia-repl
+julia> out=datacheck(c,z;idx,lookfor="ismissing"); 
+       display(out.idx_ismissing);
+```
 
+* For the index of duplicate coordinates when only c is specified (all other indexes are empty):
 ```julia-repl
 julia> out=datacheck(c,[]); 
        display(out.idx_isdupli_c);
 ```
 
-* Index of duplicate and collocated coordinates when only (c,idx) are specified (all other indexes are empty) :
-
+* For the index of duplicate and collocated coordinates when only (c,idx) are specified (all other indexes are empty):
 ```julia-repl
 julia> out=datacheck(c,[];idx); 
-       display(out.idx_isdupli_c); display(out.idx_isdupli_cidx); display(out.idx_iscolloc);
+       display(out.idx_isdupli_c); 
+       display(out.idx_isdupli_cidx); 
+       display(out.idx_iscolloc);
 ```
 
-* Indexes about z when only z is specified (all other indexes are empty) :
-
+* For indexes about z when only z is specified (all other indexes are empty):
 ```julia-repl
 julia> out=datacheck([],z); 
-       display(out.idx_isnothing); display(out.idx_ismissing); display(out.idx_isnan); display(out.idx_isinf); display(out.idx_iszero);
+       display(out.idx_isnothing); 
+       display(out.idx_ismissing); 
+       display(out.idx_isnan); 
+       display(out.idx_isinf); 
+       display(out.idx_iszero);
 ```
 
 ### Dates & authors

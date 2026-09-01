@@ -24,32 +24,28 @@ the value i in idx, insert [] at the corresponding places for ci and zi
 
 ### Examples
 
-* Let us first create some random 2D coordinates and values for 4 variables :
-
+* Let us first create some random 2D coordinates and values for 4 variables:
 ```julia-repl
 julia> c1=rand(3,2); c2=rand(1,2); c3=rand(2,2); c4=rand(1,2);
        z1=randn(3); z2=randn(1); z3=randn(2); z4=randn(1);
 ```
 
-*  Stack 4 variables and create idx with values in {1,2,3,4} :
-
+*  Stack 4 variables and create idx with values in {1,2,3,4}:
 ```julia-repl
 julia> (c,z,idx)=noidx2idx(c1,z1,c2,z2,c3,z3,c4,z4); display([c z idx]);
 ```
 
-* Stack 3 variables and create idx with values in {1,3,4} :
-
+* Stack 3 variables and create idx with values in {1,3,4}:
 ```julia-repl
 julia> (c,z,idx)=noidx2idx(c1,z1,[],[],c3,z3,c4,z4); display([c z idx]);
 ```
 
-* Stack 2 variables and create idx with values in {2,3} :
-
+* Stack 2 variables and create idx with values in {2,3}:
 ```julia-repl
 julia> (c,z,idx)=noidx2idx([],[],c2,z2,c3,z3); display([c z idx]);
 ```
 
-* Recover separately the initial coordinates and values for variables 2 and 3 :
+* Recover separately the initial coordinates and values for variables 2 and 3:
 
 ```julia-repl
 julia> c2=c[idx.==2,:]; c3=c[idx.==3,:]; z2=z[idx.==2]; z3=z[idx.==3];

@@ -25,8 +25,7 @@ in the *.jl file that respects the following syntax :
 
 ### Examples
 
-* For displaying the formatted list of functions (without displaying funcinfo) :
-
+* For displaying the formatted list of functions (without displaying funcinfo):
 ```julia-repl 
 julia> content();
 ```

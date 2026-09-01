@@ -35,33 +35,30 @@ arithmetic average methods, respectively. Do refer to the
 
 ### Examples
 
-* Let us first define some initial arguments (ck,c,z) :
-
+* Let us first define some initial arguments (ck,c,z) and parameters:
 ```julia-repl
 julia> ck=[0.5 0.5]; c=rand(10,2); z=randn(10);
+       dmax=0.5; nmax=5; 
 ```
  
-* To predict using weights proportional to (1/distance)^2 :
-
+* To predict using weights proportional to (1/distance)^2:
 ```julia-repl
-julia> dmax=0.5; nmax=5; zk=invdist(ck,c,z,dmax,nmax,2)
+julia> zk=invdist(ck,c,z,dmax,nmax,2); display(zk);
 ```
 
-* To predict using all values up to radius dmax :
-
+* To predict using all values up to radius dmax:
 ```julia-repl
-julia> zk=invdist(ck,c,z,dmax,Inf,2)
-```
-* To predict using at most nmax closest values :
-
-```julia-repl
-julia> zk=invdist(ck,c,z,Inf,nmax,2)
+julia> zk=invdist(ck,c,z,dmax,Inf,2); display(zk);
 ```
 
-* To predict using a moving arithmetic average :
-
+* To predict using at most nmax closest values:
 ```julia-repl
-julia> zk=invdist(ck,c,z,dmax,nmax,0)
+julia> zk=invdist(ck,c,z,Inf,nmax,2); display(zk);
+```
+
+* To predict using a moving arithmetic average:
+```julia-repl
+julia> zk=invdist(ck,c,z,dmax,nmax,0); display(zk);
 ```
 
 ### Dates & authors
