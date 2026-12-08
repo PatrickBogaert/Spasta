@@ -62,7 +62,7 @@ julia> using StatsBase, Plots; n=100; z=randn(n);
 
 ### Dates & authors
 
-* Modified April 22, 2026 -- Created February 17, 2026
+* Modified November 27, 2026 -- Created February 17, 2026
 * Patrick Bogaert
 
 """ 
@@ -123,14 +123,14 @@ function kerneldensity(z,s;nn=false,w=missing,nk=100,k=6.0,tol=1e-6)
     ### Check for possible missing parts of the probability
 
     if nn==true
-        Ilb=0.5*dk*(fk[1]+fk[2])    # check for integral on left margin if needed
-        if Ilb>tol
+        Alb=0.5*dk*(fk[1]+fk[2])    # check for integral on left margin if needed
+        if Alb>tol
              @warn("kerneldensity : integral below lowest zk values is > tol ; increase k.")
         end
     end
 
-    Iub=0.5*dk*(fk[end-1]+fk[end])  # check for integral on right margin
-    if Iub>tol
+    Aub=0.5*dk*(fk[end-1]+fk[end])  # check for integral on right margin
+    if Aub>tol
         @warn("kerneldensity : integral above highest zk values is > tol ; increase k.")
     end
 
@@ -140,13 +140,13 @@ function kerneldensity(z,s;nn=false,w=missing,nk=100,k=6.0,tol=1e-6)
     fk[1]=0     # force pdf to close to 0 at lower bound
     fk[end]=0   # force pdf to close to 0 at upper bound
 
-    I=0.5*dk*sum((fk[1:end-1]+fk[2:end]))   # compute the integral
+    A=0.5*dk*sum((fk[1:end-1]+fk[2:end]))   # compute the integral
 
-    if abs(1-I)I>tol
+    if abs(1-A)>tol
         @warn("kerneldensity : error on  the pdf integral is > tol ; increase nk or tol.")
     end
 
-    fk=fk/I # make sure integral is equal to 1
+    fk=fk/A # make sure integral is equal to 1
 
     return zk,fk
 end

@@ -2,7 +2,7 @@
     filepath=datasetpath(filename)
 
 Build the path to a dataset file included in the Spasta's datasets directory.
-This function locates the directory and builds a valid path with the right 
+This function locates the directory and builds a valid path with the appropriate 
 delimiter for the operating system in use (e.g., Windows, MacOS, Linux...)
 
 ### Arguments and returns
@@ -15,7 +15,7 @@ delimiter for the operating system in use (e.g., Windows, MacOS, Linux...)
 * For obtaining the path to the Wolcamp aquifer dataset :
 
 ```julia-repl
-julia> filepath=datasetpath("WolfcampAquifer.csv")
+julia> filepath=datasetpath("WolfcampAquifer.csv"); display(filepath);
 ```
 
 ### Dates & authors

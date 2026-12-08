@@ -4,6 +4,20 @@
 
 # [&uarr;](./README.md) Spasta.jl - Version history
 
+## 0.4.0 (December 08, 2026)
+
+* `pcaplot()` function added in **src** for principal component analysis
+* `crossvalid()`function added in **src** for leave-one-out cross-validation 
+   using all implemented prediction methods
+* `cdf2pdf()`function added in **src** for converting a cdf to a pdf
+* `gausstransform()` function added in **src** for transforming a Gaussian distribution
+* `gaussmultprob_MC()` function added in **src** for multivariate Gaussian integration
+* `gaussmultcdf_MC()` function deprecated and replaced with `gaussmultprob_MC()`
+* `polygonaverage` function added in **src** for predicting polygonal block averages
+* `example8.md` added in **examples** for illustrating Gaussian transformations
+* reordering of arguments in `gwregression()` for the sake of harmonization
+* few minor tweaks and fixes in various examples, functions and docstrings
+
 ## 0.3.0 (September 01, 2026)
 
 * `UT_polygon()` function added in **src** for sanitizing the definition of a polygon

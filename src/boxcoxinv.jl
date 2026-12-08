@@ -32,7 +32,7 @@ function boxcoxinv(zbox,pow)
 
     ### Do the inverse transform
 
-    if pow==0
+    if isequal(pow,0)
         z=exp.(zbox)
     else
         z=(zbox*pow .+1)^(1/pow)

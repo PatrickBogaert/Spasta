@@ -37,7 +37,7 @@ function yeojohnsoninv(zyeo,pow)
 
     ### Case when zyeo<0
  
-    if pow==2
+    if isequal(pow,2)
         z[isneg]=1 .- exp.(-zyeo[isneg])
     else
         z[isneg]= 1 .- (-(2-pow).*zyeo[isneg].+1).^(1/(2-pow)) 
@@ -45,7 +45,7 @@ function yeojohnsoninv(zyeo,pow)
 
     ### Case when zyeo>=0
 
-    if pow==0
+    if isequal(pow,0)
         z[ispos]=exp.(zyeo[ispos]).-1
     else
         z[ispos]=(((zyeo[ispos].*pow).+1).^(1/pow)).-1

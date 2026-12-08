@@ -32,7 +32,7 @@ julia> content();
 
 ### Dates & authors
 
-* Modified August 19, 2026 -- Created April 08, 2026
+* Modified November 26, 2026 -- Created April 08, 2026
 * Patrick Bogaert
 
 """
@@ -47,19 +47,20 @@ function content(;verb=true)
     ### Read first line of all files in folder
 
     filelist=readdir(contentdir)  
-    file1stline=[]
-    for i in eachindex(filelist)    
-        push!(file1stline,readline(filelist[i]))
+    n=length(filelist)
+    file1stline=Vector{String}(undef,n)
+    for i in 1:n    
+        file1stline[i]=readline(filelist[i])
     end
 
     ### Get themes, function name and goal as 1st line in file
 
-    functhem=[]
-    funcname=[]
-    funcgoal=[]
-    maxlength=0
-    for i in eachindex(filelist) 
+    functhem=Vector{String}(undef,n)
+    funcname=Vector{String}(undef,n)
+    funcgoal=Vector{String}(undef,n)
 
+    maxlength=0
+    for i in 1:n
         str=file1stline[i]                          # get the ith string
         idx_hash=findfirst(isequal('#'), str)       # get position of "#"
         idx_colu=findfirst(isequal(':'), str)       # get position of ":"
@@ -70,7 +71,7 @@ function content(;verb=true)
         cond3=(!isnothing(idx_hyph))
 
         if all([cond1,cond2,cond3])
-            cond4=((idx_hash+1)<(idx_colu-1))   # they must be separated by something
+            cond4=((idx_hash+1)<(idx_colu-1))   # they must be ordered as hash,colu,hyphen
             cond5=((idx_colu+1)<(idx_hyph-1))
             cond6=((idx_hyph+1)<length(str))
         else
@@ -78,24 +79,24 @@ function content(;verb=true)
         end
 
         if all([cond1,cond2,cond3,cond4,cond5,cond6])
-            push!(functhem,strip(str[idx_hash+1:idx_colu-1]))
-            push!(funcname,strip(str[idx_colu+1:idx_hyph-1]))
-            push!(funcgoal,strip(str[idx_hyph+1:end]))
+            functhem[i]=strip(str[idx_hash+1:idx_colu-1])
+            funcname[i]=strip(str[idx_colu+1:idx_hyph-1])
+            funcgoal[i]=strip(str[idx_hyph+1:end])
         else
-            push!(functhem,"unknown")       # if no expected information on 1st line
-            push!(funcname,filelist[i])     # store simply the full name of the file
-            push!(funcgoal,"unknown")
+            functhem[i]="unknown"         # if no expected information on 1st line
+            funcname[i]=funcname[i]       # store simply the full name of the file
+            funcgoal[i]="unknown"
         end
         maxlength=max(maxlength,length(funcname[i]))   # get the maximum length over all names
     end
 
-    ### Sort themes & strings by alphabetical order
-
-    themes=unique(functhem)
-    themes=sort(themes)
-    funcname=sort(funcname)
+    funcinfo=[functhem funcname funcgoal] 
+    funcinfo=sortslices(funcinfo,dims=1,by=x->(x[1],x[2]))  # sort by theme then by name
 
     ### If requested, display the file names by themes
+
+    themes=unique(functhem)     # unique occurence of each theme
+    themes=sort(themes)         # sort themes in order
 
     if verb==true
         println()
@@ -120,7 +121,6 @@ function content(;verb=true)
 
     ### Returns
 
-    funcinfo=[functhem funcname funcgoal] 
     return funcinfo
 
 end

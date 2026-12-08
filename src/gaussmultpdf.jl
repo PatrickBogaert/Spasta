@@ -63,7 +63,7 @@ function gaussmultpdf(z;m=missing,V=missing)
 
     A=((2*pi)^(ndim/2))*sqrt.(det(V))
     invA=1/A
-    invV=inv(V)
+    invV=V\I
 
     for i in 1:n
         zi_minusm=z[i,:]-m

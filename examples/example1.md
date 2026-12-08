@@ -5,13 +5,14 @@
 # [&uarr;](../README.md) Spasta.jl - Examples
 
 [index](./index.md)&nbsp;| 
-[example 1](./example1.md)&nbsp;| 
-[example 2](./example2.md)&nbsp;| 
-[example 3](./example3.md)&nbsp;| 
-[example 4](./example4.md)&nbsp;| 
-[example 5](./example5.md)&nbsp;| 
-[example 6](./example6.md)&nbsp;| 
-[example 7](./example7.md)&nbsp;| 
+[1](./example1.md)&nbsp;| 
+[2](./example2.md)&nbsp;| 
+[3](./example3.md)&nbsp;| 
+[4](./example4.md)&nbsp;| 
+[5](./example5.md)&nbsp;| 
+[6](./example6.md)&nbsp;| 
+[7](./example7.md)&nbsp;| 
+[8](./example8.md)&nbsp;| 
 
 ## Exploratory data analysis (example 1)
 

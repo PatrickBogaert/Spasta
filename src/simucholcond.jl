@@ -3,7 +3,7 @@
 """
     z=simucholcond(c,ci,zi,modname,modpar;nsim=1,idx=missing,idxi=missing,A=missing,st=false)
 
-Conditional simulation of Gaussian-distributed correlated values at a set of 
+Conditional simulation of Gaussian distributed correlated values at a set of 
 coordinates using a Cholesky decomposition of the covariance matrix built 
 from a specified covariogram model.
 
@@ -62,7 +62,7 @@ neglected, as the variance/covariance values are now encoded in A.
 
 ### Dates & authors
 
-* Modified April 27, 2026 -- Created March 09, 2026
+* Modified November 24, 2026 -- Created March 09, 2026
 * Patrick Bogaert
 
 """
@@ -124,8 +124,8 @@ function simucholcond(c,ci,zi,modname,modpar;nsim=1,idx=missing,idxi=missing,A=m
         Kii=coord2K(ci,ci,modname,modpar;idx1=idxi,idx2=idxi,A,st)
         K0i=coord2K(c,ci,modname,modpar;idx1=idx,idx2=idxi,A,st)    
     end
-
-    K0i_invKii=K0i*inv(Kii)         
+ 
+    K0i_invKii=K0i*(Kii\I)     
     K0_if_i=K00-K0i_invKii*K0i'         # conditional covariance matrix
     m0_if_i=K0i_invKii*zi               # conditional means vector
 

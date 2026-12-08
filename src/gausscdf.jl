@@ -47,7 +47,7 @@ function gausscdf(z;m=0,v=1)
 
     ### Case of v=0 and general case
 
-    if v==0
+    if isequal(v,0)
         if z<m
            p=0
         else

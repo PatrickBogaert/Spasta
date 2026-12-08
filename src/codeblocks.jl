@@ -25,12 +25,6 @@ effect.
 
 ### Examples
 
-* For running and printing the code blocks included in the `example1.md` file 
-  (with a filename path relative to the Spasta.jl directory):
-```julia-repl
-julia> codeblocks("../examples/example1.md")
-```
-
 * For running and printing the code blocks included as examples in the docstring 
   for the `cdfinv()` function (again with a filename path relative to the Spasta.jl 
   directory):
@@ -38,19 +32,28 @@ julia> codeblocks("../examples/example1.md")
 julia> codeblocks("cdfinv.jl")
 ```
 
+* For running and printing the code blocks included in the `example1.md` file 
+  (with a filename path relative to the Spasta.jl directory):
+```julia-repl
+julia> filepath=examplepath("example1.md"); codeblocks(filepath)
+```
+
 ### Dates & authors
 
-* Modified August 19, 2026 -- Created August 19, 2026
+* Modified December 01, 2026 -- Created August 19, 2026
 * Patrick Bogaert
 
 """ 
 function codeblocks(filename;startstr="julia> ",endstr="```",relpath=true,runcode=true,verb=true)
 
-    ### Switch to the right folder (content.jl is in the same folder as Spasta.jl module)
+    ### store the current path
+
+    currentdir=pwd()            
+
+    ### Switch to the right folder (codeblocks.jl is in the same folder as Spasta.jl module)
 
     if relpath==true
         contentdir=@__DIR__     # get the path to the "codeblocks.jl" function
-        currentdir=pwd()        # store the current path
         cd(contentdir)          # switch to the right folder
     end
 
@@ -62,9 +65,7 @@ function codeblocks(filename;startstr="julia> ",endstr="```",relpath=true,runcod
 
     ### Switch back to the original folder
 
-    if relpath==true
-        cd(currentdir)
-    end
+    cd(currentdir)
 
     ### Parse the code blocks
 

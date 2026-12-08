@@ -1,7 +1,7 @@
 # Prediction : gwregression - predict using geographically weighted regression
 
 """ 
-    (zk,vk)=gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg;st=false,sc=missing,verb=false)
+    (zk,vk)=gwregression(ck,c,z,Yk,Y,dmax,nmax,s,deg;st=false,sc=missing,verb=false)
 
 Geographically weighted least squares regression using a multivariate 
 polynomial linear regression model. Weights are proportional to the 
@@ -13,9 +13,9 @@ explanatory and response variables are at hand.
 
 * ck : array (nk,ndim) -- coordinates of the prediction locations
 * c : array (n,ndim) -- coordinates of the known values
+* z : vector (n) -- known values for the response variable at the c locations
 * Yk : array (nk,k) -- values for k explanatory variables at ck locations
 * Y : array (n,k) -- values for k explanatory variables at c locations
-* z : vector (n) -- known values for the response variable at the c locations
 * dmax : scalar -- maximum radius for the neighbourhood
 * nmax : scalar -- maximum number of closest locations
 * s : scalar -- length scale parameter defining the amount of smoothing
@@ -60,7 +60,7 @@ julia> y1=rand(5); y2=rand(5); Y=[y1 y2];
 * For predicting now at ck with s=1 and all values, we have: 
 ```julia-repl
 julia> s=1; nmax=dmax=Inf; 
-       (zk,vk)=gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg); 
+       (zk,vk)=gwregression(ck,c,z,Yk,Y,dmax,nmax,s,deg); 
        display([zk vk]);
 ```
 
@@ -68,18 +68,18 @@ julia> s=1; nmax=dmax=Inf;
   yields the same result as the `localregression()` function. E.g.:
 ```julia-repl
 julia> Yk=ck; Y=c; 
-       (zk1,vk1)=gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg);
+       (zk1,vk1)=gwregression(ck,c,z,Yk,Y,dmax,nmax,s,deg);
        (zk2,vk2)=localregression(ck,c,z,dmax,nmax,s,deg);
        display([zk1 zk2 vk1 vk2]);
 ```
 
 ### Dates & authors
 
-* Modified August 10, 2026 -- Created February 20, 2026
+* Modified November 24, 2026 -- Created February 20, 2026
 * Patrick Bogaert
 
 """ 
-function gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg;st=false,sc=missing,verb=false)
+function gwregression(ck,c,z,Yk,Y,dmax,nmax,s,deg;st=false,sc=missing,verb=false)
 
     ### Do unit tests and get dimensions
 

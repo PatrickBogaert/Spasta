@@ -94,7 +94,7 @@ julia> zk=invdist(ck,c,z,dmax,nmax,0); display(zk);
         (idx,d)=neighbours(c0,c,dmax,nmax;st,sc)
         if !isempty(idx)    # if at least one location in neighbourhood
             zidx=z[idx]          # select corresponding values
-            if minimum(d)==0     # if closest distance is equal to 0
+            if min(d...)==0      # if closest distance is equal to 0
                 is0=(d.==0)      # identify locations with null distance
                 zidx0=zidx[is0]
                 zk[i]=sum(zidx0)/length(zidx0) # set mean of corresponding values

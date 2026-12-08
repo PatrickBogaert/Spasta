@@ -23,7 +23,7 @@ interval using a simple bisection method.
 
 ### Examples
 
-* Find the minimum of f(x)=2*x+1 over [-1,1]: 
+* Find the root of f(x)=2*x+1 over [-1,1]: 
 ```julia-repl
 julia> x0=funcsolve(x->2*x+1,-1,1); display(x0);
 ```

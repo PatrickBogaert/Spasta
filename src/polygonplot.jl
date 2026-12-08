@@ -1,4 +1,4 @@
-# Plots : polygonplot - overlay a polygon on a plot with masking options
+# Plots : polygonplot - plot an overlaid polygon with masking options
 
 """
     hnew=polygonplot(x,y,h;kwargsplot...)

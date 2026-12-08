@@ -36,7 +36,7 @@ julia> zk=nearestneigh(ck,c,z); display(zk);
 
 * To do space-time predictions with 1D spatial coordinates and sc=1:
 ```julia-repl
-julia> zk=nearestneigh(ck,c,z;sc=1); display(zk);
+julia> zk=nearestneigh(ck,c,z;st=true,sc=1); display(zk);
 ```
 
 ### Dates & authors

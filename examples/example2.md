@@ -5,13 +5,14 @@
 # [&uarr;](../README.md) Spasta.jl - Examples
 
 [index](./index.md)&nbsp;| 
-[example 1](./example1.md)&nbsp;| 
-[example 2](./example2.md)&nbsp;| 
-[example 3](./example3.md)&nbsp;| 
-[example 4](./example4.md)&nbsp;| 
-[example 5](./example5.md)&nbsp;| 
-[example 6](./example6.md)&nbsp;| 
-[example 7](./example7.md)&nbsp;| 
+[1](./example1.md)&nbsp;| 
+[2](./example2.md)&nbsp;| 
+[3](./example3.md)&nbsp;| 
+[4](./example4.md)&nbsp;| 
+[5](./example5.md)&nbsp;| 
+[6](./example6.md)&nbsp;| 
+[7](./example7.md)&nbsp;| 
+[8](./example8.md)&nbsp;| 
 
 ## Spatial prediction: heuristic methods (example 2)
 
@@ -94,17 +95,7 @@ julia> dmax=Inf; nmax=Inf;       # keep all values whatever their distance
        scatter!(h;title="Ca (IDW; pow=1)");    # add a title
        display(h);                             # display the object
 ```
-It is recommended to determine the optimal value of the `pow` parameter, e.g. using a cross-validation method (details not given here). This yields an optimal value of `pow=2.4`. A visual comparison of the two maps highlights the impact of changing `pow`:
-```julia
-julia> dmax=Inf; nmax=Inf;       # keep all values whatever their distance
-       pow=2.4;                  # set pow to its optimal value equal to 2.4
-       zk=invdist(ck,c,z,dmax,nmax,pow;verb);  # IDW prediction
-       Z=reshape(zk,ny,nx);                    # reshape to a ny × nx array
-       h=heatmap(x,y,Z);                       # use a heatmap and put in an Plots object
-       scatter!(h,c[:,1],c[:,2];kwargs...);    # add the calcium locations on top of it
-       scatter!(h;title="Ca (IDW; pow=2.4)");  # add a title
-       display(h);                             # display the object
-```
+
 It is worth noting that IDW  yields the same results as NN when `pow`&rarr; &infin;, whatever the choice for `dmax` and `nmax`, as long as there is at least one value in the spatial neighbourhood.
 
 ### Kernel smoothing
@@ -139,6 +130,38 @@ julia> dmax=Inf; nmax=Inf;       # keep all values whatever their distance
        display(h);
 ```
 As comparison of the two last figures shows that using LR with a zero-degree polynomial along both axes (i.e., a single constant) is formally equivalent to KS. Differences between the two methods emerge only when higher-degree polynomials are used.
+
+### Cross-validating the predictions
+
+[&uarr;](#top)
+Prediction methods like IDW, KS and LR rely on the use of a parameter that can to be optimized for getting the best possible predictions. E.g., IDW  is making use of a `pow` parameter that can be chosen for minimizing the root mean square error (RMSE) of the predictions. On can rely on a Leave-one-out Cross-validation (LOOCV) approach for that goal, by testing various choices for `pow`:
+```julia
+julia> powvec=collect(1:0.2:3);           # pow values are in [1,3] by steps of 0.2
+       nvec=length(powvec); rmsevec=[];   # initialize vector of RMSE values
+       dmax=Inf; nmax=Inf;                
+       for i in 1:nvec                    # loop over possible values for pow
+           printcount(i,nvec)             # display the count
+           (_,rmse)=crossvalid(invdist,[],c,z,dmax,nmax,powvec[i]); # do the LLOCV
+           push!(rmsevec,rmse);           # push RMSE value in vector
+       end
+       display([powvec rmsevec])          # display the results
+       h=plot(;xlabel="pow",ylabel="RMSE",legend=:none); # set the labels for the plot
+       plot!(h,powvec,rmsevec);           # plot the curve
+       scatter!(h,powvec,rmsevec);        # plot the points over the curve
+       display(h);                        # display the object
+```
+
+This yields an optimal value of `pow=2.2`. A visual comparison with the previously map obtained when `pow=1` highlights the impact of this modification:
+```julia
+julia> dmax=Inf; nmax=Inf;       # keep all values whatever their distance
+       pow=2.2;                  # set pow to its optimal value of 2.2
+       zk=invdist(ck,c,z,dmax,nmax,pow;verb);  # IDW prediction
+       Z=reshape(zk,ny,nx);                    # reshape to a ny × nx array
+       h=heatmap(x,y,Z);                       # use a heatmap and put in an Plots object
+       scatter!(h,c[:,1],c[:,2];kwargs...);    # add the calcium locations on top of it
+       scatter!(h;title="Ca (IDW; pow=2.2)");  # add a title
+       display(h);                             # display the object
+```
 
 ### Going further
 

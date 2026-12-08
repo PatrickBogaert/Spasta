@@ -4,9 +4,10 @@
     q=cdfinv(p,z,F)
 
 Compute the quantile of a distribution by inverting its discretely defined 
-cumulative distribution function (cdf) for a given probability p. Inversion
-requires that F[1]=0 and F[end]=1 for a proper inversion whatever the value 
-of p in [0,1].
+cumulative distribution function (cdf) for a given probability p. 
+
+For a proper inversion whatever the value for p in [0,1], it is required 
+that F[1]=0 and F[end]=1.
 
 ### Arguments and returns
 
@@ -22,18 +23,21 @@ for p and returns q of same dimensions.
 
 * Generate a random vector of 10 values from the cdf of the [0,1] uniform cdf:
 ```julia-repl 
-julia> z=[0;1]; F=[0;1]; q=cdfinv(rand(10),z,F);
+julia> z=[0;1]; F=[0;1]; p=rand(10); q=cdfinv(p,z,F);
+       display([q p]);
 ```
 
-* Generate a random array of 5 × 5 values using the discretized standard Gaussian cdf:
+* Generate a random array of 5 × 5 values using a discretized Gaussian cdf:
 ```julia-repl 
-julia> z=collect(-5:0.2:5); F=gausscdf.(z;m=0,v=1); F[1]=0; F[end]=1;
-       q=cdfinv(rand(5,5),z,F);
+julia> z=collect(-5:0.1:5); F=gausscdf.(z;m=0,v=1); 
+       F[1]=0; F[end]=1;
+       p=rand(5,5); q=cdfinv(p,z,F);
+       display(q); display(p);
 ```
 
 ### Dates & authors
 
-* Modified April 20, 2026 -- Created February 22, 2026
+* Modified November 28, 2026 -- Created February 22, 2026
 * Patrick Bogaert
 
 """ 
@@ -48,11 +52,10 @@ function cdfinv(p,z,F)
         return
     end
 
-    if !isequal(F[1],0) || !isequal(F[end],1)
-        @error("cdfinv : cdf is not equal to 0/to 1 for minimum/for maximum values of z.")
+    if min(p...)<F[1] || max(p...)>F[end]
+        @error("cdfinv : values in p are not in the range of F; inversion is not possible.")
         return
     end
-
 
     if isa(p,Number)    # convert to an array if pk is scalar
         p=[p]

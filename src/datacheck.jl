@@ -433,6 +433,6 @@ function datacheck(c,z;idx=missing,verb=true,lookfor="all")
 
     ### end of cases
 
-    out=NamedTuple{tuple(keys(out)...)}(values(out))
+    out=NamedTuple{tuple(keys(out)...)}(values(out))    # convert to named tuple
     return out
 end

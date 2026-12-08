@@ -29,8 +29,6 @@ automatically enforced on the fly).
 See the `designmatrix()` function for some examples of regression models 
 and the way X is built from X=designmatrix(c,deg).
 
-
-
 * Let us define the design matrix of a simple model at 5 locations in 2D:
 ```julia-repl
 julia> c=rand(5,2); deg=[1 0 ; 0 1]; 
@@ -41,7 +39,7 @@ julia> c=rand(5,2); deg=[1 0 ; 0 1];
 * Let us now build fictitious observed values:
 ```julia-repl
 julia> Ez= 2 .+ 1*c[:,1] + 3*c[:,2]; # model is E[Z] = 2 + 1*x + 3*y
-       e=randn(5,1)/10;              # random errors
+       e=randn(5)/10;                # random errors
        z=Ez+e;                       # observed values
 ```
 
@@ -59,7 +57,7 @@ julia> c0=[0 0]; X0=designmatrix(c0,deg);
 
 ### Dates & authors
 
-* Modified August 24, 2026 -- Created February 17, 2026
+* Modified November 24, 2026 -- Created February 17, 2026
 * Patrick Bogaert
 
 """ 
@@ -91,10 +89,12 @@ function leastsquares(X,z;w=missing)
     res=z-zest                # estimated regression residuals
     s2=(res'*res)/(n-p);      # estimated variance of residuals
 
-    if ismissing(w)          
-        Vb=inv(XtX).*s2;      # estimated covariance matrix of OLS estimates
+    if ismissing(w)    
+        invXtX=XtX\I      
+        Vb=invXtX*s2;      # estimated covariance matrix of OLS estimates
     else
-        Vb=inv(XtWX).*s2;     # estimated covariance matrix of WLS estimates
+        invXtWX=XtWX\I
+        Vb=invXtWX*s2;     # estimated covariance matrix of WLS estimates
     end
 
     return b,Vb,s2

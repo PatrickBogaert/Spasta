@@ -22,7 +22,7 @@ that runs in O(n^2) time, where n is the number of vertices.
 
 * algo : string -- algorithm used for the random draws (default value is "pseudo")
   * algo="pseudo" : use classical pseudo-random numbers
-  * algo="quasi" : use quasi-random numbers
+  * algo="quasi" : use Sobol quasi-random numbers
 
 ### Examples
 
@@ -98,7 +98,7 @@ function randpolygon(n,x,y;algo="pseudo")
     ### Calculate area of triangles
 
     s=[]
-    ntri=size(X,1)      # get number of triangles
+    ntri=size(X,2)      # get number of triangles
     for i in 1:ntri     # loop over the triangles
         Ti=[X[:,i]';Y[:,i]';[1 1 1]]    # matrix for ith triangle vertices
         si=0.5*abs(det(Ti))             # area of the ith triangle
@@ -112,12 +112,13 @@ function randpolygon(n,x,y;algo="pseudo")
     s=s/s[end]      # equivalent discrete cdf
     for i in 1:n
         idxi=findfirst(rand(1).<s)-1    # find right triangle from random draw
+        idxi=clamp(idxi,1,ntri)         # make sure idxi is in [1,ntri]
         push!(idx,idxi)                 # store the result in s
     end
 
     ### Draw randomly over the various triangles
 
-    r=Array{Float64,}(undef,n,2)    # initialize r
+    r=Array{Float64}(undef,n,2)    # initialize r
     count=1                         # initialize counter
 
     for i in 1:ntri                 # loop over the triangles
@@ -289,7 +290,7 @@ function _randtri(n,v)
 
     A=[[0 1 1];[0 0 1];[1 1 1] ]    # vertices of initial right triangle
     B=[v';[1 1 1]]                  # vertices of destination triangle v
-    M=B*inv(A)                      # affine transform B=M*A
+    M=B*(A\I)                       # solution of affine transform B=M*A
 
     ### Convert u to vertices of corresponding triangles
 

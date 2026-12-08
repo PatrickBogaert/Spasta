@@ -3,7 +3,7 @@
 """
     z=simuseq(c,modname,modpar,dmax,nmax;nsim=1,idx=missing,A=missing,st=false,sc=missing,verb=false)
 
-Simulation of zero-mean Gaussian-distributed correlated values at a set of 
+Simulation of zero-mean Gaussian distributed correlated values at a set of 
 coordinates using sequential simulations of univariate conditional distributions, 
 combined with a shuffling of the locations where simulated values are sought. 
 
@@ -65,7 +65,7 @@ neglected, as the variance/covariance values are now encoded in A.
 
 ### Dates & authors
 
-* Modified August 10, 2026 -- Created March 16, 2026
+* Modified November 24, 2026 -- Created March 16, 2026
 * Patrick Bogaert
 
 """
@@ -149,10 +149,10 @@ function simuseq(c,modname,modpar,dmax,nmax;nsim=1,idx=missing,A=missing,st=fals
                 K0i=coord2K(c0,ci,modname,modpar;idx1=idx0,idx2=idxi,A,st)
             end
 
-            K0i_invKii=K0i*inv(Kii)           # intermediate result for speed improvement
-            m0_if_i=K0i_invKii*z[inn,:]       # conditional expectations (m0 and mi's are null)
-            v0_if_i=K00 .- K0i_invKii*K0i'    # conditional variance
-            v0_if_i=first(v0_if_i)            # extract v0ifi as a scalar
+            K0i_invKii=K0i*(Kii\I)          # intermediate result for speed improvement
+            m0_if_i=K0i_invKii*z[inn,:]     # conditional expectations (m0 and mi's are null)
+            v0_if_i=K00 .- K0i_invKii*K0i'  # conditional variance
+            v0_if_i=first(v0_if_i)          # extract v0ifi as a scalar
 
             z[i+1,:]=randn(1,nsim)*sqrt(v0_if_i)+m0_if_i   # random draws from conditional Gaussian
 

@@ -1,9 +1,9 @@
 # Numerical : trapezint - integrate in 1D using a trapezoidal method
 
 """ 
-    I=trapezint(f,a,b;n=100)
+    A=trapezint(f,a,b;n=100)
 OR\n
-    I=trapezint(T,a,b;n=100)
+    A=trapezint(T,a,b;n=100)
 
 One dimensional integration of a function between two bounds
 using a simple (non adaptative) trapezoidal integration method.
@@ -14,30 +14,35 @@ using a simple (non adaptative) trapezoidal integration method.
 * T : array (n,2) -- array where each line is a pair of values (x,f(x))
 * a : scalar -- lower bound of the integral
 * b : scalar -- upper bound of the integral
+* A : scalar -- value of the definite integral over [a,b]
 
 The lookup table T must be sorted in ascending order with respect 
 to its first column.
 
 ### Optional arguments
 
-* n : scalar -- number of regularly spaced intervals for the trapezoids (default value is n=100).
+* n : scalar -- number of trapezoids (default value is n=100).
+
+If a function f is used instead of an array T, n is the number of 
+intervals of same widths to be used for defining the base of the 
+trapezoids.
 
 ### Examples
 
 * Integration of f(x)=x^2 from 0 to 1:
 ```julia-repl
-julia> I=trapezint(x->x.^2,0,1); display(I);
+julia> A=trapezint(x->x.^2,0,1); display(I);
 ```
 
 * Same as above using using a prebuilt lookup table T:
 ```julia-repl
 julia> x=collect(0:0.01:1); T=[x x.^2]; 
-       I=trapezint(T,0,1); display(I);
+       A=trapezint(T,0,1); display(I);
 ```
 
 ### Dates & authors
 
-* Modified April 21, 2026 -- Created February 11, 2026
+* Modified November 27, 2026 -- Created February 11, 2026
 * Patrick Bogaert
 
 """ 
@@ -79,7 +84,7 @@ function trapezint(f,a,b;n=100)
 
     n=length(z)                   # number of trapezoids
     r=0.5*fz[1:n-1]+0.5*fz[2:n];  # equivalent rectangles
-    I=sum(r.*diff(z));            # total surface of rectangles
+    A=sum(r.*diff(z));            # total surface of rectangles
 
-    return I
+    return A
 end

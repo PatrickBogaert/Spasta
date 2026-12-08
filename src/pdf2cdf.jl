@@ -1,12 +1,17 @@
-# Stats : pdf2cdf - cumulative distribution function by integration
+# Stats : pdf2cdf - numerical integration of a probability density function 
 
 """ 
     F=pdf2cdf(z,f;tol=1e-6)
 
 Cumulative distribution function (cdf) of a discretely defined probability 
 density function (pdf) using a trapezoidal integration rule. Integration 
-is based on pairs of (z,f(z)) values, where f[1]=f[end]=0 for the closure 
-of the pdf at the lower and upper bound of z.
+is based on pairs of (z,f) values.
+
+Ideally, f[1]=f[end]=0.0 for a proper closure of the pdf at the lower and 
+upper bounds of z. A warning is issued when the integration of f leads to 
+an estimated probability P such that abs(1-P)>tol.
+
+See also the `cdf2pdf()` function to get the pdf as the derivative of the cdf. 
 
 ### Arguments and returns
 
@@ -36,14 +41,15 @@ function pdf2cdf(z,f;tol=1e-6)
 
     ### Check for inputs
 
+    if min(f...)<0
+        @error("pdf2cdf : pdf values cannot be negative.")
+        return
+    end
+
     dz=diff(z)       # get spacing of z values
     if min(dz...)<0
         @error("pdf2cdf : values in z are not sorted in ascending order.")
         return
-    end
-
-    if f[1]!==0.0 || f[end]!==0.0
-        @warn("pdf2cdf : pdf is not equal to 0 for minimum and/or maximum values of z.")
     end
 
     ### Trapezoidal integration of the pdf
@@ -54,10 +60,12 @@ function pdf2cdf(z,f;tol=1e-6)
     Fmax=F[end]     # get maximum values of F
 
     if (1-Fmax)>tol
-        @warn("pdf2cdf : error on the integration from f is > tol ; check f or increase tol.")
+        @warn("pdf2cdf : error on the integration of f is > tol ; check f or increase tol.")
     end
 
     F=F/Fmax        # make sure F(z)=1 at maximum of z
+
+    ### Return result
 
     return F
 end

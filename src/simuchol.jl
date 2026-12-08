@@ -3,7 +3,7 @@
 """
     z=simuchol(c,modname,modpar;nsim=1,idx=missing,A=missing,st=false)
 
-Simulation of zero-mean Gaussian-distributed correlated values at a set of 
+Simulation of zero-mean Gaussian distributed correlated values at a set of 
 coordinates using a Cholesky decomposition of the covariance matrix built 
 from a specified covariogram model.
 

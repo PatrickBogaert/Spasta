@@ -21,7 +21,7 @@ whose coordinates are inside a polygon.
 julia> x=[0.1,0.9,0.7,0.9,0.1,0.5]; y=[0.9,0.9,0.4,0.1,0.1,0.6];
        dx=dy=0.05; c=gridpolygon(x,y,dx,dy);
        using Plots; h=plot();
-       scatter!(h,c[:,1],c[:,2];legend=false);
+       scatter!(h,c[:,1],c[:,2]; legend=false);
        h=polygonplot(x,y,h); display(h);
 ```
 
@@ -32,7 +32,7 @@ julia> x=[0.1,0.9,0.7,0.9,0.1,0.5]; y=[0.9,0.9,0.4,0.1,0.1,0.6];
        xgrid=ygrid=0:0.05:1; (c,X,Y)=grid2D(xgrid,ygrid);
        bitvec=ispip(c,x,y); c=c[bitvec,:]
        using Plots; h=plot();
-       scatter!(h,c[:,1],c[:,2];legend=false);
+       scatter!(h,c[:,1],c[:,2]; legend=false);
        h=polygonplot(x,y,h); display(h);
 ```
 

@@ -1,12 +1,12 @@
 # Simulation : simugridgaussC - simulate values on a 2D grid by covariance factoring
 
 """
-    (X,Y,Z)=simugridgaussC(x,y,modpar;nsim=1)
+    (X,Y,Z)=simugridgaussC(x,y,modpar;nsim=1,rngseed=missing)
 
-Fast simulations of zero-mean Gaussian-distributed values of a 2D random 
+Fast simulations of zero-mean Gaussian distributed values of a 2D random 
 process at the nodes of a grid, where the spatial dependence corresponds 
-to a Gaussiancovariogram. See the `gaussC()` function for the corresponding 
-parameters.
+to a Gaussian covariogram. See the `gaussC()` function for the corresponding 
+parameters of this covariogram.
 
 This function takes advantage of (i) the separability for the 2D Gaussian 
 covariogram with respect the Cartesian coordinates, and (ii) the properties
@@ -17,38 +17,51 @@ of size nx by nx and ny by ny, respectively.
 
 ### Arguments and returns
 
-* x : nx by 1 vector of sorted coordinates at nx locations
-* y : ny by 1 vector of sorted coordinates at ny locations 
-* modpar : 1 by 2 array with the parameters of the Gaussian covariogram
-* X : ny by nx array of values for the x coordinates on the grid
-* Y : ny by nx array of values for the y coordinates on the grid
-* Z : ny by nx by nsim array of simulated values on the grid
+* x : vector (nx) -- sorted coordinates at nx locations
+* y : vector (ny) -- sorted coordinates at ny locations 
+* modpar : array (1,2) -- parameters of the Gaussian covariogram
+* X : array (ny,nx) -- values for the x coordinates on the grid
+* Y : array (ny,nx) -- values for the y coordinates on the grid
+* Z : array (ny,nx,nsim) -- simulated values on the grid
 
-The 2D positions of the grid nodes are given by the set of 
+The 2D coordinates of the grid nodes are given by the set of 
 (x[i],y[j])'s, but the spacing of the grid along both axes can be
 arbitrarily chosen.
 
 For X and Y arrays, x coordinates are read linewise from left to
 right and y coordinates are read columnwise from top to bottom.
 See also the `grid2D()` function. The ith simulation can be plotted
-as a surface at x and y coordinates using surface(x,y,Z[:,:,i]).
+as a surface at x and y coordinates using `surface(x,y,Z[:,:,i])`.
 
 ### Optional arguments
 
-* nsim : required number of independent simulations (default value is 1)
+* nsim : scalar -- required number of independent simulations (default value is 1)
+* rngseed : scalar -- seed for the random number generator (defaut value is missing)
 
 ### Examples
 
-* x=collect(1:20); y=collect(1:40); (X,Y,Z)=simugridgaussC(x,y,[1,10]);surface(x,y,Z[:,:,1]) : 
-  surface plot for a single simulation over a 20 by 40 grid
+* Surface plot for a single simulation over a 20 by 40 grid:
+```julia-repl
+julia> x=collect(1:20); y=collect(1:40); 
+       (X,Y,Z)=simugridgaussC(x,y,[1,10]);
+       using Plots; surface(x,y,Z[:,:,1])
+```
 
 ### Dates & authors
 
-* Modified March 13, 2026 -- Created March 13, 2026
+* Modified November 23, 2026 -- Created March 13, 2026
 * Patrick Bogaert
 
 """
-function simugridgaussC(x,y,modpar;nsim=1)
+function simugridgaussC(x,y,modpar;nsim=1,rngseed=missing)
+
+    ### Set the seed for random number generator
+
+    if ismissing(rngseed)
+        Random.seed!()
+    else
+        Random.seed!(rngseed)
+    end
 
     ### Make sure x and y are sorted
 

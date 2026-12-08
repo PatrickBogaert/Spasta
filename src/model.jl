@@ -17,8 +17,8 @@ a (possibly nested) (co)variogram model.
 The function operates on scalar, vector and array of any dimensions 
 for d and will return vaco of same dimensions.
 
-For a list of all available  (co)variogram models, type `content();` and look 
-for the **MODELS** section in the list. Do refer to the [documentation](../doc/index.md) 
+For a list of all available  (co)variogram models, type `content();` and 
+look for the **MODELS** section in the list. Do refer to the documentation 
 in Markdown format for a detailed presentation about the way space(-time) 
 (co)variogram models are encoded in the modname and modpar arguments.
 

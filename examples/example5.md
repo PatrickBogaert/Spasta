@@ -5,14 +5,14 @@
 # [&uarr;](../README.md) Spasta.jl - Examples
 
 [index](./index.md)&nbsp;| 
-[example 1](./example1.md)&nbsp;| 
-[example 2](./example2.md)&nbsp;| 
-[example 3](./example3.md)&nbsp;| 
-[example 4](./example4.md)&nbsp;| 
-[example 5](./example5.md)&nbsp;| 
-[example 6](./example6.md)&nbsp;| 
-[example 7](./example7.md)&nbsp;| 
-
+[1](./example1.md)&nbsp;| 
+[2](./example2.md)&nbsp;| 
+[3](./example3.md)&nbsp;| 
+[4](./example4.md)&nbsp;| 
+[5](./example5.md)&nbsp;| 
+[6](./example6.md)&nbsp;| 
+[7](./example7.md)&nbsp;| 
+[8](./example8.md)&nbsp;| 
 ## Stochastic simulations (example 5)
 
 In this example, the user is invited to get familiar with stochastic methods for simulating spatial data. The aim is to generate realistic realizations of a random field by accounting for the spatial dependence as modeled using (cross-)covariograms. The simplest case is when the only information to be accounted for is the spatial dependence (unconditional simulation). A more elaborate case is when conditioning to known values at a set of locations is also needed (conditional simulations). Although there is no standardized way for conducting simulations in general, typical prior steps involve:

@@ -195,14 +195,13 @@ str=("--------- Test for trapezint -----------")
 if isequal(funcname,"trapezint") || isequal(funcname,"all") println(str)
 
   f=z->gausspdf.(z);
-  I=trapezint(f,0,0);println(I);
-  I=trapezint(f,-5,0);println(I);
-  I=trapezint(f,-5,0;n=10);println(I);
+  A=trapezint(f,0,0);println(A);
+  A=trapezint(f,-5,0);println(A);
+  A=trapezint(f,-5,0;n=10);println(A);
 
   z=collect(-5:1:0);
   f=[z gausspdf.(z)];
-  I=trapezint(f,-5,0);
-  println(I);
+  A=trapezint(f,-5,0);println(A);
 
 end
 
@@ -445,7 +444,7 @@ if isequal(funcname,"gwregression") || isequal(funcname,"all") println(str)
   dmax=Inf;nmax=Inf;
   s=0.1;
   deg=[1 0;0 1];
-  (zk,vk)=gwregression(ck,c,Yk,Y,z,dmax,nmax,s,deg);
+  (zk,vk)=gwregression(ck,c,z,Yk,Y,dmax,nmax,s,deg);
   display([yk1+yk2 zk]);
   h=scatter(c,z);
   plot!(h,ck,zk);
@@ -475,9 +474,9 @@ if isequal(funcname,"kerneldensity") || isequal(funcname,"all") println(str)
   plot!(p1,zk,gausspdf.(zk;m=0,v=1));
   display(p1);
   dk=diff(zk);dk=dk[1];
-  I=0.5*dk*sum((fk0[1:end-1]+fk0[2:end]));println(I);
-  I=0.5*dk*sum((fk1[1:end-1]+fk1[2:end]));println(I);
-  I=0.5*dk*sum((fk2[1:end-1]+fk2[2:end]));println(I);
+  A=0.5*dk*sum((fk0[1:end-1]+fk0[2:end]));println(A);
+  A=0.5*dk*sum((fk1[1:end-1]+fk1[2:end]));println(A);
+  A=0.5*dk*sum((fk2[1:end-1]+fk2[2:end]));println(A);
 
   nn=true;
   z=exp.(randn(n));
@@ -490,9 +489,9 @@ if isequal(funcname,"kerneldensity") || isequal(funcname,"all") println(str)
   plot!(p1,zk,gausspdf.(zk;m=0,v=1));
   display(p2);
   dk=diff(zk);dk=dk[1];
-  I=0.5*dk*sum((fk0[1:end-1]+fk0[2:end]));println(I);
-  I=0.5*dk*sum((fk1[1:end-1]+fk1[2:end]));println(I);
-  I=0.5*dk*sum((fk2[1:end-1]+fk2[2:end]));println(I);
+  A=0.5*dk*sum((fk0[1:end-1]+fk0[2:end]));println(A);
+  A=0.5*dk*sum((fk1[1:end-1]+fk1[2:end]));println(A);
+  A=0.5*dk*sum((fk2[1:end-1]+fk2[2:end]));println(A);
 
 end
 
@@ -665,38 +664,45 @@ if isequal(funcname,"randgaussmult") || isequal(funcname,"all") println(str)
 
 end
 
-str=("--------- Test for gaussmultcdf_MC -----------")
+str=("--------- Test for gaussmulprob_MC -----------")
 
-if isequal(funcname,"gaussmultcdf_MC") || isequal(funcname,"all") println(str)
+if isequal(funcname,"gaussmultprob_MC") || isequal(funcname,"all") println(str)
 
   n=Int(1e6);
   m=[0;0];
   V=[1 0 ; 0 1];
+  lb=[-Inf,-Inf];
   ub=[1;2];
   ndim=2;
   z=randgaussmult(n,ndim;m,V);
   idx=(z[:,1].<ub[1]) .&& (z[:,2].<ub[2]);
-  F1=sum(idx)/n;
-  F2=gaussmultcdf_MC(ub;m,V,n);
-  println("F1,F2=",(F1,F2));
+  p1=sum(idx)/n;
+  p2=gaussmultprob_MC(lb,ub;m,V,n);
+  println("p1,p2=",(p1,p2));
+  println();
 
   ndim=5;
   n=Int(1e6);
   m=zeros(ndim);
   V=diagm(ones(ndim));
+  lb=-Inf*ones(ndim);
   ub=zeros(ndim);
-  F=gaussmultcdf_MC(ub;m,V,n);
-  println("Ftheor=$(0.5^ndim), F=$F");
-
+  p=gaussmultprob_MC(lb,ub;m,V,n);
+  println("ptheor=$(0.5^ndim), p=$p");
+  println();
+  
   ndim=5;
+  lb=-Inf*ones(ndim);
   ub=zeros(ndim);
-  F=gaussmultcdf_MC(ub;verb=true);
-  println("Ftheor=$(0.5^ndim), F=$F");
+  p=gaussmultprob_MC(lb,ub;verb=true);
+  println("ptheor=$(0.5^ndim), p=$p");
+  println();
 
   ndim=1;
+  lb=-Inf*ones(ndim);
   ub=zeros(ndim);
-  F=gaussmultcdf_MC(ub;verb=true);
-  println("Ftheor=$(0.5), F=$F");
+  p=gaussmultprob_MC(lb,ub;verb=true);
+  println("ptheor=$(0.5), p=$p");
 
 end
 
@@ -2739,6 +2745,21 @@ if isequal(funcname,"randpolygon") || isequal(funcname,"all") println(str)
   h=polygonplot(x,y,h); 
   display(h);
 
+  x=[0.1,0.9,0.7,0.9,0.1,0.5]
+  y=[0.9,0.9,0.4,0.1,0.1,0.6]
+  n=1000;
+  r=randpolygon(n,x,y);
+  h=scatter(r[:,1],r[:,2];label=false); 
+  h=polygonplot(x,y,h); 
+  display(h);
+
+  x=[0.1,0.9,0.7,0.9,0.1,0.5]
+  y=[0.9,0.9,0.4,0.1,0.1,0.6]
+  n=1000; r=randpolygon(n,x,y;algo="quasi");
+  h=scatter(r[:,1],r[:,2];label=false); 
+  h=polygonplot(x,y,h); 
+  display(h);
+
 end
 
 str=("--------- Test for randsobol -----------")
@@ -2797,6 +2818,120 @@ y=[1,1,0,0,1];
 display([x y])
 (x,y,n)=UT_polygon("UT_polygon",x,y);
 display([x y])
+
+end
+
+str=("--------- Test for pcaplot -----------")
+
+if isequal(funcname,"pcaplot") || isequal(funcname,"all") println(str)
+
+n=100; p=5; A=randn(p,p); C=A'*A;  
+L=cholesky(C).L;                   
+X=Array{Float64}(undef,n,p);
+for i in 1:n xi=L*randn(p,1); X[i,:]=xi'; end
+
+L=cholesky(C).L;                   
+X=Array{Float64}(undef,n,p);
+for i in 1:n xi=L*randn(p,1); X[i,:]=xi'; end
+
+colname=["a","b","c","d","e"];
+(Y,ratio,h)=pcaplot(X;colname); 
+display(h);
+
+(Y,ratio,h)=pcaplot(X;minratio=0.8); 
+display(size(Y)); display(ratio);
+
+end
+
+str=("--------- Test for crossvalid -----------")
+
+if isequal(funcname,"crossvalid") || isequal(funcname,"all") println(str)
+
+c=rand(10,2); z=randn(10); dmax=Inf; nmax=Inf; s=1; deg=[1 0; 0 1];
+
+(zcross,rmse)=crossvalid(nearestneigh,[],c,z;st=true,sc=1);
+display([z zcross]); display(rmse);
+
+(zcross,rmse)=crossvalid(invdist,[],c,z,dmax,nmax,2;verb=true);
+display([z zcross]); display(rmse);
+
+(zcross,rmse)=crossvalid(kernelsmoothing,[],c,z,dmax,nmax,1);
+display([z zcross]); display(rmse);
+
+(zcross,rmse)=crossvalid(localregression,[],c,z,dmax,nmax,s,deg); 
+display([z zcross]); display(rmse);
+
+Y=rand(10,2); 
+(zcross,rmse)=crossvalid(gwregression,[],c,z,[],Y,dmax,nmax,1,deg);
+display([z zcross]); display(rmse);
+
+modname=["nugC","expoC"]; modpar=[1,[1,1]];
+(zcross,rmse)=crossvalid(kriging,[],c,z,modname,modpar,dmax,nmax);
+display([z zcross]); display(rmse);
+
+v=rand(10);
+(zcross,rmse)=crossvalid(krigingME,[],c,z,v,modname,modpar,dmax,nmax);
+display([z zcross]); display(rmse);
+
+end
+
+str=("--------- Test for cdf2pdf -----------")
+
+if isequal(funcname,"cdf2pdf") || isequal(funcname,"all") println(str)
+
+z1=collect(0:0.1:1);z2=collect(1.1:0.1:2);
+z=[z1;z2];  
+ftrue=[z1;2 .- z2];
+F=pdf2cdf(z,ftrue);
+f=cdf2pdf(z,F);
+h=plot(z,[f ftrue],label=["estimated" "true"]); 
+display(h);
+
+z1=collect(-4:0.2:4); z2=collect(-5:0.2:5); 
+F1=gausscdf.(z1); F2=gausscdf.(z2);
+f1=cdf2pdf(z1,F1); f2=cdf2pdf(z2,F2); 
+ftrue1=gausspdf.(z1); ftrue2=gausspdf.(z2);
+h1=plot(z1,[f1 ftrue1],label=["estimated1" "true"]); 
+h2=plot(z2,[f2 ftrue2],label=["estimated2" "true"]); 
+display(h1); display(h2);
+
+end
+
+str=("--------- Test for gausstransform -----------")
+
+if isequal(funcname,"gausstransform") || isequal(funcname,"all") println(str)
+
+f=x->x*sqrt(5);
+m=0; v=0.2;
+out=gausstransform(f,m,v);
+h=plot(out.y,out.fy;title="transformed pdf",legend=:none);
+display(h);
+
+f=x->exp.(x)
+m=0; v=0.2;
+out=gausstransform(f,m,v);
+h=plot(out.y,out.fy;title="transformed pdf",legend=:none);
+display(h);
+
+end
+
+str=("--------- Test for polygonaverage -----------")
+
+if isequal(funcname,"polygonaverage") || isequal(funcname,"all") println(str)
+
+xp=[0.1,0.9,0.7,0.9,0.1,0.5]; yp=[0.9,0.9,0.4,0.1,0.1,0.6];
+c=rand(20,2); modname="expoC"; modpar=[1,0.5]; 
+z=simuchol(c,modname,modpar); 
+h1=scatter(c[:,1],c[:,2];markercolor=:red,legend=:none); 
+h1=polygonplot(xp,yp,h1;colorin=:blue,alphain=0.1,legend=:none); 
+plot!(h1;xlims=(0,1),ylims=(0,1)); display(h1); 
+
+(mp,vp)=polygonaverage(xp,yp,c,z,modname,modpar)
+display([mp vp]);
+
+idxp=1; idx=Int.(ones(size(c,1))); A=[1 0;0 1]; 
+(mp,vp)=polygonaverage(xp,yp,c,z,modname,modpar;idxp,idx,A);
+display([mp vp]);
 
 end
 

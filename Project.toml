@@ -4,6 +4,7 @@ version = "0.3.0"
 authors = ["Patrick Bogaert"]
 
 [deps]
+BenchmarkTools = "6e4b80f9-dd63-53aa-95a3-0cdb28fa8baf"
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
 DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
 Format = "1fa38f19-a742-5d3f-a2b9-30dd87b9d5f8"
@@ -16,13 +17,14 @@ SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
 StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
 
 [compat]
-CSV = "0.10.16"
-DataFrames = "1.8.2"
+BenchmarkTools = "1.8.0"
+CSV = "1.3.0"
+DataFrames = "1.8.3"
 Format = "1.3.7"
-LinearAlgebra = "1.12.0"
+LinearAlgebra = "1.13.0"
 Markdown = "1.11.0"
 Measures = "0.3.3"
-Plots = "1.41.6"
+Plots = "1.41.7"
 Sobol = "1.5.0"
-SpecialFunctions = "2.8.0"
-StatsBase = "0.34.12"
+SpecialFunctions = "2.9.1"
+StatsBase = "0.34.13"

@@ -371,6 +371,6 @@ function datastats(c,z;idx=missing,verb=true)
     #-----------------------------------------------------------
     ### end of cases
 
-    out=NamedTuple{tuple(keys(out)...)}(values(out))
+    out=NamedTuple{tuple(keys(out)...)}(values(out))    # convert to named tuple
     return out
 end

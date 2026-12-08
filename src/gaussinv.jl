@@ -42,7 +42,7 @@ julia> a1=gaussinv(1e-17); a2=gaussinv(1e-16);
 
 ### Dates & authors
 
-* Modified April 21, 2026 -- Created February 10, 2026
+* Modified November 28, 2026 -- Created February 10, 2026
 * Patrick Bogaert
 
 """ 
@@ -60,13 +60,13 @@ function gaussinv(p;m=0,v=1)
         return
     end
 
-    if v==0
+    if isequal(v,0)
         @error("gaussinv : indeterminate result as variance is null.")
         return
     else
-
-    q=sqrt(2)*erfinv(2*p-1);
-
+        q=sqrt(2)*erfinv(2*p-1);    # get the quantile from the standard Gaussian (0,1)
+        q=q*sqrt(v)+m               # get the quantile of the Gaussian (m,v)
     end
+
     return q
 end

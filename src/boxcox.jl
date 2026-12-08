@@ -70,7 +70,7 @@ function boxcox(z,pow)
 
     ### Do the transform
 
-    if pow==0
+    if isequal(pow,0)
         zbox=log.(z)
     else
         zbox=(z.^pow .-1)/pow

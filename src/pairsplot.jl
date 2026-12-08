@@ -85,7 +85,7 @@ function pairsplot(c,dmin,dmax;amin=missing,amax=missing,kwargsplot...)
     (c,n,ndim)=UT_c("pairsplot",c,[])
 
     if ndim!==2
-        @error("pairsplot : only 2D coordinates can be used.")
+        @error("pairsplot : only 2D coordinates in space can be used.")
         return
     end
 

@@ -90,7 +90,7 @@ function modelfit(d,vaco,o,modname,modpari;w=missing,r=0.2,tol=1e-6,nit=200,verb
         w=o./d
     end
 
-    if isinf(w[1]) && d[1]==0
+    if isinf(w[1]) && isequal(d[1],0)    d[1]==0
         w[1]=w[2]
     end
 

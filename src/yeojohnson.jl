@@ -62,7 +62,7 @@ function yeojohnson(z,pow)
 
     ### Case when z<0
  
-    if pow==2
+    if isequal(pow,2)
         zyeo[isneg]=-log.(-z[isneg].+1)
     else
         zyeo[isneg]=-((-z[isneg].+1).^(2-pow).-1)./(2-pow)
@@ -70,7 +70,7 @@ function yeojohnson(z,pow)
 
     ### Case when z>=0
 
-    if pow==0
+    if isequal(pow,0)
         zyeo[ispos]=log.(z[ispos].+1)
     else
         zyeo[ispos]=((z[ispos].+1).^pow.-1)./pow
